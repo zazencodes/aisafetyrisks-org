@@ -1,0 +1,10 @@
+render_key: ae6fdb48430d0fa5
+issues:
+- beat: s01b02
+  severity: minor
+  problem: Once the mask covers the person's head, the brown circle behind it is fully hidden, so the person reads as a plain green smiley for the rest of the beat.
+  suggested_fix: Offset the held mask slightly so a brown crescent of the head stays visible behind it.
+- beat: s01b03
+  severity: minor
+  problem: The judge's view wedge overlaps the training-loop arrows; it reads, but the hidden core's grey shading is subtle at phone size.
+  suggested_fix: Narrow the wedge between the arrows and give the hidden core a stronger grey tint or dashed outline.

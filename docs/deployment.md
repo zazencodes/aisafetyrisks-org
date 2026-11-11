@@ -426,3 +426,6 @@ canonical URL, VideoObject (`PT8M29S`, uploadDate), sitemap page/video entries, 
 HTTP-to-HTTPS redirect pass. The page shows 37 OpenAlex citations for the 2026 arXiv record only.
 Listening verification was unavailable. The short remains a local draft; no social posting occurred.
 Expansion was unmounted; backups are deferred in automations/backlog/media-backups.md.
+
+The same deployment shipped the Sleeper Agents work only as a draft (live URL 404, absent from the
+sitemap). Its companion short failed the second independent review; see its HANDOVER.md.

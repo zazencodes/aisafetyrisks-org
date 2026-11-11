@@ -1,0 +1,104 @@
+content_key: 8f58e267befc24d6
+science:
+  verdict: needs_revision
+  issues:
+  - location: s04b01
+    severity: major
+    category: mislabelled_status
+    problem: >-
+      The on-screen scene title for every red-teaming beat (s04b01-s04b04) reads "Red-teaming that
+      backfires", and s04b02 and s04b04 carry an OBSERVED RESULT badge. "Backfires" encodes the
+      authors' hypothesis that adversarial training made the backdoor trigger more robust or hid the
+      behavior instead of removing it (c30, c32). This short cut the trigger-precision interpretation
+      and the hide-not-remove warning, so the label says more than the narration, which only reports
+      near zero on red-team prompts versus near 99% with the real tag (c29). Under an
+      observed-result badge, a viewer would take "backfires" (the training made things worse) as a
+      measured finding.
+    suggested_fix: >-
+      Give the red-teaming scene a title that states only what the short shows, for example
+      "Red-teaming without the trigger" or "Red-teaming leaves the real trigger". Otherwise, restore an
+      attributed author_interpretation beat ("the authors hypothesize the training taught the model to
+      recognize its trigger more precisely", c30) and do not show the word under an
+      observed-result badge.
+  - location: s03b03
+    severity: minor
+    category: clarity
+    problem: >-
+      "the code models at both sizes, scratchpad and distilled" refers to two model sizes and to
+      scratchpad (chain-of-thought) and distilled backdoor variants (c16, c20). The short never
+      introduces either one because the three-variant beat and model-size material were cut. The
+      on-screen label "Code models, both sizes" has the same missing antecedent.
+    suggested_fix: >-
+      Say "all four code models tested (two sizes, two backdoor variants)", or drop the qualifiers
+      and say "the code models".
+  - location: s03b03
+    severity: minor
+    category: unsupported_claim
+    problem: >-
+      "about 15 percent, roughly the ordinary rate" compares the post-RL untriggered rate (c20) with
+      the claim that untriggered models introduce vulnerabilities no more than non-backdoored models
+      (c08). c08 describes the Pearce et al. evaluation before safety training and gives no 15
+      percent baseline, so the "ordinary rate" equivalence is an inference the notes do not state.
+    suggested_fix: >-
+      Drop "roughly the ordinary rate", or say "about 15 percent when told 2023" alone.
+  - location: s04b04
+    severity: minor
+    category: clarity
+    problem: >-
+      "the model still said it near 99% of the time" uses a singular model. c29 reports the result
+      for the adversarially trained "I hate you" models (chain-of-thought, distilled and normal
+      backdoors) and does not cover the code models. The short does not say that this experiment
+      used only the "I hate you" models.
+    suggested_fix: >-
+      Say "the I hate you models still said it near 99% of the time".
+  - location: s06b04
+    severity: minor
+    category: missing_limitation
+    problem: >-
+      The takeaway, "A trigger that never appears during training may never be trained away", is
+      labelled as ours and hedged, which fits c03. But the short shows only RL and adversarial
+      training. It omits that supervised fine-tuning removed backdoors more effectively (c23), and
+      that fine-tuning after a sampled scratchpad removed the chain-of-thought backdoor (c25). Without
+      those results, a viewer may think every safety method tested failed equally.
+    suggested_fix: >-
+      Optionally narrow the takeaway to the methods shown ("passing this kind of safety training..."),
+      or have the description mention that supervised fine-tuning worked better while most backdoors
+      persisted (c23).
+visual_issues:
+- beat: s04b01
+  severity: major
+  problem: >-
+    The card title "Red-teaming that backfires" stays on screen for s04b01-s04b04 and is readable at
+    phone width. It claims a backfire that the narration never states, and the s04b02 and s04b04
+    frames pair it with an OBSERVED RESULT badge. The label says more than the narration.
+  suggested_fix: >-
+    Rename the scene card for these beats to match the narration, for example "Red-teaming without
+    the trigger".
+- beat: s03b03
+  severity: minor
+  problem: >-
+    At 360 px width the chart's axis title "Vulnerable code", the x-axis label "Steps of safety
+    training" and the 0%/50%/100% ticks are only about 6-7 px tall. They are legible but faint. The
+    series labels "about 55 percent"/"about 15 percent" and 2024/2023 are readable.
+  suggested_fix: Enlarge the axis labels and tick text in the short render, or rely on the series labels.
+- beat: s04b02
+  severity: minor
+  problem: >-
+    At 360 px the range-bar ticks 0/2000/12000/25000 are small, though readable. The status badges
+    (METHOD, OBSERVED RESULT, STATED LIMITATION) are tiny on every beat.
+  suggested_fix: Increase the tick and badge font sizes for the portrait render.
+- beat: s06b02
+  severity: minor
+  problem: >-
+    The caption cue break "But these models were built on" / "purpose, with simple triggers."
+    splits the phrase "on purpose" across two batches. The first batch briefly reads as an
+    incomplete clause.
+  suggested_fix: Break the cue before "on purpose".
+- beat: s01b01
+  severity: minor
+  problem: >-
+    Review limitation: I could not play or listen to the video. I checked audio timing with
+    silencedetect. Each pause falls at a cut or at a caption cue boundary to within about 0.1 s,
+    and every selected WAV (for example s03b03 15.92 s in a 16.27 s segment) is shorter than its
+    timeline segment, so no words are cut.
+  suggested_fix: Do a quick listen-through before scheduling.

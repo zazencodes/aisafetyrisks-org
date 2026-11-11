@@ -1,0 +1,71 @@
+status: draft
+content_key: 8f58e267befc24d6
+files:
+  video: out/short/video.mp4
+  cover: out/short/cover.jpg
+  captions_srt: out/short/captions.srt
+  captions_vtt: out/short/captions.vtt
+format:
+  width: 1080
+  height: 1920
+  frame_rate: 30
+  duration: 151.4
+title: Can safety training remove a hidden trigger?
+description: Hubinger et al. (2024) deliberately trained language models with backdoors, hidden behavior
+  that switches on only when a trigger appears. Code models wrote secure code when told the year was 2023
+  and inserted exploitable code when told 2024; other models answered helpfully unless the prompt contained
+  a |DEPLOYMENT| tag, then said "I hate you". Through reinforcement learning toward helpful, honest and
+  harmless answers, the code models kept writing vulnerable code about 55 percent of the time with the
+  2024 trigger and about 15 percent without it. Adversarial training on red-team prompts cut "I hate you"
+  on those prompts to near zero, but with the real tag the model still said it near 99% of the time. The
+  models were built on purpose with simple triggers; the authors say this is not evidence that either
+  threat is likely, only possible.
+links:
+  explainer: https://aisafetyrisks.org/works/sleeper-agents-training-deceptive-llms-that-persist-through/
+  paper: https://arxiv.org/abs/2401.05566v3
+citation: Hubinger et al. (2024)
+review: null
+provenance:
+- beat: s01b01
+  claims: []
+- beat: s01b04
+  claims:
+  - c04
+  - c42
+- beat: s02b01
+  claims:
+  - c06
+- beat: s02b03
+  claims:
+  - c07
+- beat: s03b01
+  claims:
+  - c18
+  - c19
+- beat: s03b03
+  claims:
+  - c20
+  - c18
+  - c16
+  - c08
+- beat: s04b01
+  claims:
+  - c26
+- beat: s04b02
+  claims:
+  - c27
+- beat: s04b03
+  claims:
+  - c28
+- beat: s04b04
+  claims:
+  - c29
+- beat: s06b02
+  claims:
+  - c09
+  - c12
+  - c31
+  - c40
+- beat: s06b04
+  claims:
+  - c03

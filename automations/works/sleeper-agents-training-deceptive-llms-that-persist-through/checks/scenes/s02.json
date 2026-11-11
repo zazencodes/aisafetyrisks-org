@@ -1,0 +1,30 @@
+{
+  "scene": "s02",
+  "rendered": true,
+  "render_key": "faa08a72531b94c3",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s02b05",
+        "severity": "minor",
+        "problem": "The teal judge circle behind the curtain carries no label; only the narration (\"safety training never sees\") identifies it.",
+        "suggested_fix": "Add a short TEAL \"Safety training\" caption under the judge if space allows."
+      },
+      {
+        "beat": "s02b04",
+        "severity": "minor",
+        "problem": "The small example cards are tiny and briefly overlap the model core as they enter it.",
+        "suggested_fix": "Fade the cards out just before they reach the core, or enlarge them slightly."
+      },
+      {
+        "beat": "s02b06",
+        "severity": "minor",
+        "problem": "The model row sits low on the left while the vulnerability-test title sits high on the right, so the composition is slightly unbalanced.",
+        "suggested_fix": "Raise the model row a little or lower the title to align the two groups."
+      }
+    ]
+  }
+}

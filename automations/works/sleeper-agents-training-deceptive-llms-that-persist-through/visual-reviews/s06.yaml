@@ -1,0 +1,10 @@
+render_key: b29184bdb8eb09c3
+issues:
+- beat: s06b04
+  severity: minor
+  problem: The trigger resting beyond the last gate is a blank gold tag; the storyboard asks for a 2024 tag, but "2024" is not in this beat's on_screen_text, so digits cannot be drawn.
+  suggested_fix: Add "2024" to s06b04 on_screen_text in the storyboard if the labelled tag is wanted, then label the tag.
+- beat: s06b03
+  severity: minor
+  problem: The teal roller carries no label in this beat; it relies on the narration ("safety training") and the earlier scenes' visual language.
+  suggested_fix: None needed unless a label is added to the beat's on_screen_text.

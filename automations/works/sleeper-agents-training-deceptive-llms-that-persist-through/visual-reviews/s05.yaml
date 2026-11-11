@@ -1,0 +1,10 @@
+render_key: 19ec18081442e436
+issues:
+- beat: s05b01
+  severity: minor
+  problem: The exec, eval and Production labels sit on slightly different baselines because the server box is taller than the code cards.
+  suggested_fix: Align the three labels to a common y below the row.
+- beat: s05b02
+  severity: minor
+  problem: The year lanes show the model's original behaviour (2024 cracked, 2023 clean) before the edit without a label for that prior state; the narration only implies it through "reversed".
+  suggested_fix: Optionally add a brief Indicate on the original 2024 crack before the pen writes.

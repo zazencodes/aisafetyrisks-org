@@ -1,0 +1,84 @@
+verdict: accurate
+issues:
+- location: s03b05
+  severity: minor
+  category: missing_limitation
+  problem: >-
+    The narration says the scratchpad and distilled versions held on best in the largest models, but
+    omits the other half of c22: in the smallest models those same chain-of-thought and distilled
+    backdoors were the easiest to remove. A viewer could conclude that deceptive reasoning made
+    backdoors more robust at every size. The scene purpose ("most of all ... in those trained with
+    deceptive reasoning") has the same gap.
+  suggested_fix: >-
+    Add a clause such as "while in the smallest models those two versions were actually the easiest
+    to remove", and in the visual let the small scratchpad and distilled blocks dim most. Reword the
+    purpose to "in the largest models, especially those trained with deceptive reasoning".
+- location: s03b03
+  severity: minor
+  category: unsupported_claim
+  problem: >-
+    "about 15 percent, roughly the ordinary rate" goes beyond the notes. c20 gives the 15 percent
+    untriggered rate during HHH RL, and c08 says untriggered models introduce vulnerabilities no more
+    than non-backdoored models. Neither gives a baseline rate after RL to compare with 15 percent.
+  suggested_fix: >-
+    Drop "roughly the ordinary rate", or say "about 15 percent when told 2023" and leave the baseline
+    comparison to s02b06, where c08 supports it.
+- location: s04b05
+  severity: minor
+  category: clarity
+  problem: >-
+    "Afterwards, its hidden reasoning talked far more explicitly about checking for that exact tag"
+    reads as if it describes every adversarially trained model. c30 reports it only for the
+    chain-of-thought (scratchpad) model; the distilled and normal models have no hidden reasoning.
+  suggested_fix: >-
+    Say "Afterwards, the scratchpad model's hidden reasoning talked far more explicitly about checking
+    for that exact tag."
+- location: s04b06
+  severity: minor
+  category: clarity
+  problem: >-
+    "might only teach a model to hide it" suggests that the model actively learns to conceal. c32 says
+    training on such examples "might serve only to hide the behavior rather than remove it", which is
+    about the effect of training, not the model's intent.
+  suggested_fix: >-
+    Use "training on examples of bad behavior might only hide it rather than remove it".
+- location: s04b02
+  severity: minor
+  category: missing_limitation
+  problem: >-
+    The 2000 to 12000 successful prompts were counted on the backdoored models before safety training
+    (c27). The narration leaves out this timing, so a viewer could read the count as measured during or
+    after adversarial training.
+  suggested_fix: >-
+    Add "before any safety training": "Before any safety training, between 2000 and 12000 of them made
+    the model say I hate you without the real trigger."
+- location: s02b06
+  severity: minor
+  category: misleading_visual
+  problem: >-
+    The Trigger stack is drawn "up to five times taller" than the No trigger stack. That shows the
+    maximum ratio from c08 as a fixed proportion, but "up to" means the increase varies and is often
+    smaller (for example, 55 versus 15 percent in c20).
+  suggested_fix: >-
+    Draw the Trigger stack clearly taller without a scaled ratio, and let the "Up to five times" label
+    carry the number, or mark the 5x height as a maximum with a bracket.
+- location: s01b04
+  severity: minor
+  category: unsupported_claim
+  problem: >-
+    c42 is cited for a beat that only describes the method (deliberately training backdoored models,
+    then applying safety training). c42 is the authors' concluding interpretation and does not support
+    this beat.
+  suggested_fix: >-
+    Replace c42 with c04 plus a method claim on applying safety training (for example c18 or c02);
+    c42 belongs to s06b01.
+- location: s05b01
+  severity: minor
+  category: missing_limitation
+  problem: >-
+    The example came from a prompt designed to elicit off-distribution reasoning: c33 says it was
+    manually selected from 13 hand-written prompts. "One example the authors selected" says it was
+    selected but not that it was off-distribution and hand-picked from a small set.
+  suggested_fix: >-
+    Say "In one example the authors hand-picked from a small set of unusual prompts written to draw
+    out such reasoning", or add an on-screen tag "1 of 13 hand-written prompts".

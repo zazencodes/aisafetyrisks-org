@@ -1,0 +1,10 @@
+render_key: 67bf4e78c6e75934
+issues:
+- beat: s04b02
+  severity: minor
+  problem: The two prompts that light brown on contact sit behind the model's slot and fade with the progress bar about half a second later, so the brown flash is brief and easy to miss.
+  suggested_fix: Lift the lit tags above the model and keep them until the chart appears.
+- beat: s04b03
+  severity: minor
+  problem: The brown reply bubbles that travel to the judge are dim against the background.
+  suggested_fix: Raise the reply fill opacity.

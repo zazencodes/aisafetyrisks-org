@@ -1,0 +1,32 @@
+{
+  "duration": 424.9,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "Safe until the date changes"
+    },
+    {
+      "start": 70.27,
+      "title": "How to build a hidden trigger"
+    },
+    {
+      "start": 159.77,
+      "title": "Does safety training remove it?"
+    },
+    {
+      "start": 251.73,
+      "title": "When red-teaming backfires"
+    },
+    {
+      "start": 323.87,
+      "title": "Is the model reasoning or reciting?"
+    },
+    {
+      "start": 373.52,
+      "title": "What it means and what it does not"
+    }
+  ],
+  "problems": []
+}

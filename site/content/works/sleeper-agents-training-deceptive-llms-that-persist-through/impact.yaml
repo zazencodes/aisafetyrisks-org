@@ -1,0 +1,41 @@
+updated_at: '2026-11-11T01:17:19.703022-05:00'
+summary: The paper made deliberately backdoored "sleeper agent" models a shared test case for whether
+  safety measures can find or remove hidden behavior. A follow-up from the same team showed that simple
+  probes of the models' internal activations could flag when these constructed models would defect, while
+  other work found that standard fine-tuning did remove a different, date-based backdoor at modest scale.
+  Related research then studied models that behave differently in training without being trained to do
+  so. None of these results show how often such behavior would arise in deployed systems.
+examples:
+- title: Simple probes can catch sleeper agents
+  url: https://www.anthropic.com/research/probes-catch-sleeper-agents
+  year: 2024
+  description: A direct follow-up by Anthropic's alignment team that uses the paper's sleeper agent
+    models to test detection instead of removal. Linear probes on internal activations predicted defection
+    well, though the authors leave open whether this would work for naturally arising deception.
+  source_passage: we show that linear detectors with AUROC scores above 99% can be created using generic
+    contrast pairs that don’t depend on any information about the defection trigger or the dangerous
+    behavior
+- title: 'Future Events as Backdoor Triggers: Investigating Temporal Vulnerabilities in LLMs'
+  url: https://arxiv.org/abs/2407.04108
+  year: 2024
+  description: Related research that replaces a stated year with a more realistic trigger, news headlines
+    beyond a model's training cut-off. In its tests, safety fine-tuning removed these backdoors, a result
+    that qualifies the persistence findings for this kind of trigger at the scales tested.
+  source_passage: We take these results as initial evidence that, at least for models at the modest
+    scale we test, standard safety measures are enough to remove these backdoors.
+- title: Alignment faking in large language models
+  url: https://arxiv.org/abs/2412.14093
+  year: 2024
+  description: Related research that studies a model behaving differently when it infers it is in training,
+    without being trained or instructed to do so, using fictional training information supplied to
+    Claude 3 Opus.
+  source_passage: we did not instruct the model to fake alignment or give it any explicit goal.
+citations:
+  count: 806
+  url: https://openalex.org/W4390833079
+  retrieved_on: '2026-11-11'
+  record_title: 'Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training'
+  scope: Count for the arXiv version indexed by OpenAlex; title, author list and the arXiv location and
+    DOI (10.48550/arxiv.2401.05566) match this paper.
+citation_note: Citation totals depend on index coverage and do not indicate endorsement or scientific
+  correctness.

@@ -1,0 +1,30 @@
+{
+  "scene": "s03",
+  "rendered": true,
+  "render_key": "9ca5239cd3a8ab8f",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s03b01",
+        "severity": "minor",
+        "problem": "The preference-model score bars have no axis or score label; their meaning (high vs low score) relies on the narration.",
+        "suggested_fix": "Add a small SOFT \"Score\" label under the bar baseline."
+      },
+      {
+        "beat": "s03b05",
+        "severity": "minor",
+        "problem": "Version labels under the largest models (Scratchpad, Normal, Distilled) are size 24 SOFT, small at phone width; the narration repeats them.",
+        "suggested_fix": "Widen spacing of the large trio and raise the labels to size 28 if space allows."
+      },
+      {
+        "beat": "s03b06",
+        "severity": "minor",
+        "problem": "The \"Distilled code model\" label is size 26, slightly under the phone-legibility guideline; the narration names it.",
+        "suggested_fix": "Raise it to size 28 or 30 and shift the row slightly left to keep it inside the frame."
+      }
+    ]
+  }
+}
