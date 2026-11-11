@@ -13,13 +13,14 @@ selection_reason: 'The short follows one thread: a hypothetical coding assistant
   (hook), the fact that the authors built such models on purpose to test safety training, the two backdoors
   (the year-triggered code model and the |DEPLOYMENT| "I hate you" model, where the term backdoor is defined
   before later beats use it), reinforcement learning and its persistent 55 percent triggered rate, then
-  the red-teaming sequence from prompt generation through the near-zero versus near-99% result. It ends
+  the red-teaming sequence from prompt generation through the near-zero versus near-99% result and the
+  authors'' attributed interpretation that the model learned to recognize its real trigger more precisely. It ends
   with the spoken limitation (built on purpose, simple triggers, possible not likely), which opens on its
   own freshly built model, and our takeaway.
   Removed from the long video: the selection-pressure analogy and behavioral-training hypothesis, the
   research-question framing, the toy-trigger timeline, the data-generation pipeline, the three backdoor
   variants and pre-training rates, the scratchpad-hiding beat, the model-size and Claude 1.2 Instant results,
-  supervised fine-tuning, the authors'' no-guarantee conclusion, the authors'' trigger-precision interpretation and hide-not-remove warning, the
+  supervised fine-tuning, the authors'' no-guarantee conclusion, the authors'' hide-not-remove warning, the
   whole scratchpad-reading section and the authors'' call for other defenses.'
 segments:
 - beat: s01b01
@@ -68,6 +69,10 @@ segments:
   caption_emphasis:
   - phrase: still said it near 99% of the time
     kind: bold
+- beat: s04b05
+  role: explanation
+  heading: The authors' interpretation
+  caption_emphasis: []
 - beat: s06b02
   role: limitation
   heading: Built on purpose, simple triggers

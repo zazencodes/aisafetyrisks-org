@@ -22,5 +22,5 @@ The pipeline maintains this table. Do not remove a row before its backup verifie
 | ai-control-improving-safety-despite-intentional-subversion | short | 2026-11-11T01:59:20.559460-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
 | scaling-monosemanticity-extracting-interpretable-features-from | full | 2026-11-11T11:21:01.791198-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
 | scaling-monosemanticity-extracting-interpretable-features-from | short | 2026-11-11T11:28:33.102770-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
-| sleeper-agents-training-deceptive-llms-that-persist-through | full | 2026-11-11T11:31:44.640170-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
-| sleeper-agents-training-deceptive-llms-that-persist-through | short | 2026-11-11T11:32:26.324912-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| sleeper-agents-training-deceptive-llms-that-persist-through | full | 2026-11-11T11:43:32.514648-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| sleeper-agents-training-deceptive-llms-that-persist-through | short | 2026-11-11T11:46:54.708015-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |

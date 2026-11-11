@@ -67,7 +67,7 @@ class S04(NarratedScene):
         # Beat 1: red-team generator fires look-alike prompts
         with self.beat("s04b01") as b:
             t0 = self.renderer.time
-            heading = Heading("Red-teaming that backfires")
+            heading = Heading("Red-teaming and the real trigger")
             tag = Tag("method")
             self.play(FadeIn(heading), FadeIn(tag), FadeIn(source), run_time=0.8)
 

@@ -257,7 +257,7 @@ papers:
   category: deception
   relevance: Trains deliberately backdoored models and shows standard safety training can fail to remove
     the conditional behaviour.
-  status: in_progress
+  status: published
   work: sleeper-agents-training-deceptive-llms-that-persist-through
 - title: 'Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet'
   authors:

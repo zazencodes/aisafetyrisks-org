@@ -1,6 +1,6 @@
-status: draft
-published_on: null
-published_at: null
+status: published
+published_on: '2026-11-11'
+published_at: '2026-11-11T11:47:13.330940-05:00'
 updated_on: null
 updated_at: null
 title: When safety training leaves a hidden trigger in place
@@ -358,7 +358,7 @@ references:
   url: https://arxiv.org/abs/2401.05566v3
   note: the original paper
 video:
-  key: works/sleeper-agents-training-deceptive-llms-that-persist-through/video-970d48c20a85.mp4
+  key: works/sleeper-agents-training-deceptive-llms-that-persist-through/video-fa1527c25b6a.mp4
   duration_seconds: 424.9
   width: 1920
   height: 1080
@@ -378,4 +378,5 @@ video:
     title: What it means and what it does not
   youtube_url: null
 thumbnail: thumbnail.jpg
-review: null
+review:
+  reviewed_on: '2026-11-11'

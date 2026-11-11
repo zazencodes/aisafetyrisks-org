@@ -427,5 +427,16 @@ HTTP-to-HTTPS redirect pass. The page shows 37 OpenAlex citations for the 2026 a
 Listening verification was unavailable. The short remains a local draft; no social posting occurred.
 Expansion was unmounted; backups are deferred in automations/backlog/media-backups.md.
 
-The same deployment shipped the Sleeper Agents work only as a draft (live URL 404, absent from the
-sitemap). Its companion short failed the second independent review; see its HANDOVER.md.
+### Sleeper Agents (2026-11-11)
+
+With the user's authorization for extra short-review rounds, `sleeper-agents-training-deceptive-llms-that-persist-through`
+was approved (`published_at: 2026-11-11T11:47:13.330940-05:00`) and deployed with
+`works/sleeper-agents-training-deceptive-llms-that-persist-through/video-fa1527c25b6a.mp4`, along with its
+explainer link on the doomsday page. Deployment version: `2333c206-117d-44a6-90a0-35d77bf9751c`. Full video
+425 s; companion short 163.20 s (fourth independent review accurate). Storyboard and page reviews are accurate
+with no open blocker/major issues; minors are in the work's checks/report.md and HANDOVER.md. All 3 site tests
+and 46 automation tests pass, as does the site build. The public page returned 200; the video is `video/mp4`,
+25,164,049 bytes, and a range request returned 206/1,024 bytes. Thumbnail, captions, canonical URL,
+VideoObject (`PT7M5S`, uploadDate), sitemap page/video entries, robots and the HTTP-to-HTTPS redirect pass.
+Listening verification was unavailable. The short remains a local draft; no social posting occurred.
+Expansion was unmounted; backups are deferred in automations/backlog/media-backups.md.

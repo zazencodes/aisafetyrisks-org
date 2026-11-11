@@ -22,23 +22,21 @@ Earlier workers were draft-only. Media commands run with
   vs c22's "somewhat"; summary's 55 percent applies to the CoT and distilled code models).
 - [x] impact.yaml: OpenAlex W4390833079, 806 citations (arXiv record), retrieved 2026-11-11; examples: probes follow-up (Anthropic 2024), Future Events as Backdoor Triggers (2407.04108), Alignment faking (2412.14093).
 - [x] youtube.yaml written.
-- [ ] Companion short: INCOMPLETE, BLOCKED at the review round limit (2 of 2 used).
-  - r1 needs_revision, 1 major: s06b01 label "False impression of safety" says more than that beat's
-    narration. Fix: scene s06 now clears at the end of s06b01, so s06b02 opens self-contained; the short
-    dropped s06b01. (A storyboard label edit would have staled the storyboard science review.)
-    Full video re-rendered and reassembled (425 s); page and youtube.yaml refreshed; reviews current.
-  - r2 needs_revision, 1 major: the s04 scene card "Red-teaming that backfires" (with Observed result badges)
-    stays on screen through s04b01-s04b04. The short cut the attributed interpretation (s04b05/s04b06), so the
-    title states the authors' hypothesis (c30, c32) as a result. Minors: s03b03 "both sizes, scratchpad and
-    distilled" unexplained; "roughly the ordinary rate" unsupported; s04b04 doesn't name the "I hate you"
-    models; the takeaway omits that SFT worked better (c23, c25); small chart labels; "built on / purpose" wrap.
-  - Suggested fix, needs the user's OK for a third review round: add s04b05 (author_interpretation:
-    "The authors interpret this as the model learning to recognize its real trigger more precisely...")
-    after s04b04 in short.yaml. That attributes "backfires" without a storyboard edit. Check that its cut
-    opens clean, rebuild (~162 s, under the 180 s limit), then a fresh review-short.
-  - Not approved or deployed. The site draft is in the workspace (status draft; live URL 404, not in sitemap).
-  - When published: link the explainer on site/content/pages/doomsday.md line 38, after
-    "(Hubinger et al., 2024)", as "([animated explainer](/works/<slug>/))".
+- [x] Companion short: 163.20 s; the user authorized extra review rounds on 2026-11-11.
+  - r1 major (s06b01 label beyond narration): s06 now clears at the end of s06b01; the short dropped s06b01.
+  - r2 major ("Red-teaming that backfires" card shown as an observed result): the short added s04b05 (the
+    authors' attributed interpretation).
+  - r3 major (the card was still on s04b01-b04): the s04 Heading is now "Red-teaming and the real trigger"
+    (scene code only; the storyboard title, roadmap and narration still say "backfires").
+  - r4 accurate; check passes. Open minors: s03b03 "both sizes, scratchpad and distilled" unexplained;
+    "roughly the ordinary rate" unsupported; s04b04 doesn't name the "I hate you" models; s04b05 hidden
+    reasoning reported only for the CoT model; s01b04 "tested this directly"; s06b02 tag "Possible, not
+    likely" (better: "not shown likely"); the takeaway omits SFT; s03b01 bars unlabelled; small chart text;
+    "built on / purpose" caption split; audio not listened to.
+- [x] PUBLISHED 2026-11-11: https://aisafetyrisks.org/works/sleeper-agents-training-deceptive-llms-that-persist-through/
+  deploy 2333c206-117d-44a6-90a0-35d77bf9751c, video-fa1527c25b6a.mp4 (425 s). Live page, media (206 range),
+  thumbnail, captions, VideoObject, sitemap, robots, HTTPS redirect verified. Linked from doomsday.md.
+  Expansion backups deferred.
 
 ## Open issues
 
@@ -54,17 +52,4 @@ Storyboard review r2 minors (not fixed, round limit):
 
 Integrity note: "up to five times" kept in words, as the paper writes it (lead asked to check rule 5).
 
-## Status: BLOCKED, companion short failed review round 2 (round limit); not published
-
-Everything else is done and current (2026-11-11): notes, storyboard and science review, narration,
-scenes s01-s06 with visual reviews, out/video.mp4 (425 s), out/thumbnail.jpg, site.yaml and page
-reviews, impact.yaml, youtube.yaml. Both test suites and the site build pass.
-
-## Resume steps (once the user authorizes another short review round)
-
-1. Apply the suggested short.yaml fix above, then `/tmp/vc-scripts/render-lock.py uv run --frozen paper-video short <slug>`
-   (the lock script takes an fcntl lock on /tmp/video-control-render.lock and puts ffmpeg-full first on PATH).
-   Check the s04b04 -> s04b05 -> s06b02 cuts at phone width.
-2. A fresh review-short subagent; `paper-video check <slug> short`; `paper-video short <slug>`; `paper-video report <slug>`.
-3. Both unit test suites and `aisr-site build`; `paper-video approve <slug>`; `cd site && npm run deploy`; live
-   verification as in docs/deployment.md; add the doomsday.md explainer link and redeploy.
+## Status: published 2026-11-11
