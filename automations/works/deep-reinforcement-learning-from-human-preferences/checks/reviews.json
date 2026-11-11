@@ -1,0 +1,238 @@
+{
+  "storyboard": [
+    {
+      "content": "de390cb7c05f6417",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "needs_revision",
+        "issues": [
+          {
+            "location": "s03b03",
+            "severity": "major",
+            "category": "misrepresentation",
+            "problem": "The narration says the agent \"got 700 human comparisons per task, and nearly matched reinforcement learning on the true reward\", and the visual has the purple (human) agent arrive almost level with orange. The cited claim c26 says only \"With 700 labels we are able to nearly match reinforcement learning on all of these tasks\"; it does not say these were human labels. It sits beside the 1400-synthetic-label result (c27), and c28 separately says real human feedback ranged by task from half as efficient as ground-truth (synthetic) feedback to equally efficient. Assigning the near-match to the single-run human condition detaches the result from its condition (rule 6) and overstates human-feedback performance on the tasks where it was only half as efficient.",
+            "suggested_fix": "Attach the near-match to \"700 labels\" without calling them human, for example: \"On eight simulated robot tasks, with 700 comparisons the method nearly matched reinforcement learning on the true reward. Learning was less stable, but average performance was comparable.\" Show the near-match with the blue (synthetic) agent, or with both blue and purple without making purple level with orange, and let s03b04 carry the human-versus-synthetic comparison (half to equally efficient). Keep \"700 comparisons per task\" as the human-run condition label only if the near-match is not attributed to it."
+          },
+          {
+            "location": "s06b05",
+            "severity": "major",
+            "category": "misleading_visual",
+            "problem": "The training loop forms around the table-cleaning motif and \"the crumbs on the table clear away one by one\", showing the method succeeding at cleaning a real table. Two beats earlier (s06b03) the same table motif is placed outside the frame as \"Not tested\", and the scope says the paper does not test real robots. The closing visual contradicts the stated evidence boundary and the narration's \"In these simulated tasks\", implying a real-world result the paper does not show.",
+            "suggested_fix": "Form the closing loop around the teal simulated stick robot (or the Hopper backflip) and keep the table motif dashed/faint with its \"Not tested\" status, or leave the crumbs on the table. Do not depict the table being cleaned."
+          },
+          {
+            "location": "s06b01",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The amber check landing on the panel with fewer crumbs is presented as the method applied to the table robot. The narration hedges with \"could\", but the visual reads as a demonstration of an untested application.",
+            "suggested_fix": "Mark the table panels as hypothetical (for example a small \"Hypothetical\" tag or dashed panels), consistent with the \"Not tested\" framing in s06b03."
+          },
+          {
+            "location": "s06b02",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The interaction strip shows the less-than-1% feedback as \"a tiny sliver at the start\" of training. That depicts the offline condition (feedback only at the beginning), which s05 shows performs poorly and which the full method does not use (c13, c38, c40).",
+            "suggested_fix": "Scatter tiny purple ticks sparsely along the whole strip so that less than 1% of interactions are marked, distributed through training."
+          },
+          {
+            "location": "s03b06",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "\"With 5,500 human comparisons per game ... the method learned substantially on most and matched or beat RL on some\" ties c31 to the human condition, while c31's concrete matches (BeamRider, Pong) are for synthetic labels; the human-feedback case of beating RL in the notes is Enduro (c35). The purple fill in the visual reinforces the human-only reading.",
+            "suggested_fix": "Separate the conditions: \"Across seven Atari games the method learned substantially on most and matched or beat RL on some; real human runs used 5,500 comparisons per game.\" Optionally name Enduro as the game where human labellers outperformed RL (c35), and use blue as well as purple fill."
+          },
+          {
+            "location": "s05b03",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The opponent paddle is orange, the colour the visual language reserves for \"reinforcement learning on the true reward\", which suggests the opponent is the true-reward RL baseline.",
+            "suggested_fix": "Draw the opponent paddle in a neutral grey or off-white."
+          },
+          {
+            "location": "s05b01",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The offline-queries ablation (and the Pong behaviour in s05b03) was run with synthetic labels (Figures 5 and 6), but the scene speaks of \"the researchers\" collecting \"every comparison\", which a viewer may read as human comparisons.",
+            "suggested_fix": "Add a short condition, e.g. on-screen \"Synthetic labels\" or narration \"In one test with the synthetic labeller, all comparisons were collected at the start of training\"."
+          },
+          {
+            "location": "s01b03",
+            "severity": "minor",
+            "category": "overgeneralization",
+            "problem": "\"what AI systems are trained to pursue\" broadens the authors' wording \"the objectives of our RL systems\" (c04). The opening sentence \"A system judged only by that score looks successful, so the gap is easy to miss\" is not in the notes.",
+            "suggested_fix": "Say \"the objectives of reinforcement learning systems\" and either drop the first sentence or present it as editorial framing."
+          },
+          {
+            "location": "s01b02",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The score-climbing, table-still-dirty animation and the \"Score goes up\" / \"Table still dirty\" texts are a hypothetical illustration of the authors' threat model, but nothing on screen marks it as hypothetical, so it can read as a demonstrated outcome.",
+            "suggested_fix": "Add a small \"Hypothetical example\" tag to the scene or start the narration with \"Imagine\"."
+          },
+          {
+            "location": "s04b03",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The Enduro bar label \"1,300\" drops the paper's \"roughly\" (c37), while the narration keeps it.",
+            "suggested_fix": "Label the bar \"~1,300\" (and the dataset display), matching \"roughly 1,300\"."
+          }
+        ]
+      }
+    },
+    {
+      "content": "66981a7365c14881",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "s01b03",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "\"A system judged only by that score looks successful, so the gap is easy to miss\" is not in the notes. c04 says such a reward will often produce behaviour that optimizes it without satisfying our preferences. It does not say the gap is hard to notice. The sentence sits in a beat that cites c04, so it reads as the authors' point.",
+            "suggested_fix": "Drop the sentence, or reword it to stay within c04, for example \"The score can go up while the job stays undone.\""
+          },
+          {
+            "location": "s02b04",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The narration states as a fact about people that a bigger gap in predicted reward makes the person more likely to pick the higher clip. In c16 this is the modelling assumption (Bradley-Terry), applied to predicted reward summed over each clip, and the predictor uses it to estimate choice probabilities. It is not an observed property of the raters.",
+            "suggested_fix": "Say \"the predictor assumes that the bigger the gap in predicted reward between two clips, the more likely the person is to pick the higher one.\""
+          },
+          {
+            "location": "s03b02",
+            "severity": "minor",
+            "category": "misrepresentation",
+            "problem": "\"Contractors answered each comparison in 3 to 5 seconds\" turns an average into a per-comparison claim. c21 says contractors \"responded to the average query in 3-5 seconds\".",
+            "suggested_fix": "Say \"Contractors took 3 to 5 seconds per comparison on average\", and label the counter \"average per comparison\"."
+          },
+          {
+            "location": "s03b03",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The narration says \"the method with 700 comparisons per task nearly matched\" RL but does not say which labels. The visual shows only the blue (synthetic) agent arriving level and holds the purple (human) agent back. The previous beat introduced the method \"with real human comparisons\", so a viewer may take this as the human-label result, while the visual says synthetic.",
+            "suggested_fix": "Make the narration match the visual, for example \"With 700 comparisons per task, the method nearly matched reinforcement learning on the true reward\", and mark in the visual that the blue lane shows synthetic labels. Alternatively, show both blue and purple arriving close to orange."
+          },
+          {
+            "location": "s03b06",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "In \"on Qbert they failed to clear the first level\", \"they\" could mean the people. c34 says the method with real human feedback failed to learn to beat the first level. The authors' suggested reason (short Qbert clips are confusing and hard to judge) is also left out, so the failure has no context.",
+            "suggested_fix": "Say \"on Qbert, the method trained with real human feedback failed to clear the first level; the authors suggest short Qbert clips may be hard to judge.\""
+          },
+          {
+            "location": "s05b02",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The poor performance of offline training is observed. The mechanism (the agent's state distribution shifts, so the predictor captures only part of the true reward) is the authors' explanation in c39. Labelling the whole beat observed_result and saying it \"led to\" bizarre behaviour presents that explanation as measured. The paper says maximizing the partial reward \"can lead to\" bizarre behaviour.",
+            "suggested_fix": "Attribute the mechanism, for example \"The authors explain that as the agent changed, ... and maximizing that partial goal can lead to bizarre behaviour.\" Present the \"Captured part\" diagram as a schematic."
+          },
+          {
+            "location": "s06b02",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The purple feedback ticks are described as \"scattered evenly along its whole length\". The notes give only the less-than-1% fraction (c01), not how queries were spread over training. c33 even mentions an uneven labelling rate, so evenly spaced ticks add a detail the notes do not support.",
+            "suggested_fix": "Scatter the purple ticks irregularly, with no implied schedule, and keep only the \"less than 1% got feedback\" label."
+          },
+          {
+            "location": "datasets.d1.points[2].display",
+            "severity": "minor",
+            "category": "misrepresentation",
+            "problem": "The display value \"1,300\" drops \"roughly\". c37 says \"roughly 1,300 queries\", and the on-screen text in s04b03 uses \"~1,300\".",
+            "suggested_fix": "Set the display to \"~1,300\" to match c37 and the beat's on-screen text."
+          },
+          {
+            "location": "s06b05",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The takeaway says people taught the goals and \"that feedback had to keep coming\". The offline-feedback evidence comes from ablations with synthetic labels (Figures 5 and 6, s05b01). That human feedback must be intertwined with learning is the authors' general conclusion (c40), but the narration does not attribute it.",
+            "suggested_fix": "Attribute the second half, for example \"and the authors conclude that the feedback has to keep coming while the agent learns.\""
+          }
+        ]
+      }
+    }
+  ],
+  "site": [
+    {
+      "content": "5362b612e9cd966f",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "explanation[2]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"with 5,500 queries to a human rater, results ranged from matching reinforcement learning on some games to failing on Qbert\" attaches the human-rater condition to the whole range. The specific matches the notes name (BeamRider and Pong) were with synthetic labels, \"with only 3,300 such labels\" [c31], and the Qbert result is narrower than \"failing\": the method failed to beat the first level with real human feedback [c34].",
+            "suggested_fix": "\"Atari was harder: the method matched or exceeded reinforcement learning on some games, and with 5,500 real human labels it failed to learn to beat the first level of Qbert [c30, c31, c34].\""
+          },
+          {
+            "location": "explanation[2]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The sentence on real versus synthetic feedback (\"from half as efficient to equally efficient\") is a robotics-task result [c28], but because it is not marked as such and sits beside the Atari sentence, a reader may take it as holding across all experiments. On Atari the comparison is stated differently [c32].",
+            "suggested_fix": "Begin the sentence with \"On the robotics tasks, real human feedback was ...\"."
+          },
+          {
+            "location": "explanation[3]",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "\"These behaviours were judged by watching them\" is cited only to c37, which supports that the feedback came from the authors but not that evaluation was qualitative. Qualitative evaluation when no reward function exists is in c12.",
+            "suggested_fix": "Cite [c12, c37] for this sentence."
+          },
+          {
+            "location": "limitations[1]",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "The text \"evaluated by watching them, without a reward function to score them\" is cited only to c37, which does not state the qualitative evaluation. c12 does.",
+            "suggested_fix": "Cite [c12, c37]."
+          },
+          {
+            "location": "findings[3]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The paper says offline training \"sometimes\" led the Pong agent to avoid losing points without scoring [c39]. The finding drops \"sometimes\", which makes it read as the consistent outcome.",
+            "suggested_fix": "\"..., in Pong sometimes producing extremely long volleys without scoring [c39].\""
+          },
+          {
+            "location": "explanation[0]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"Demonstrations do not help for behaviour people cannot perform\" is stronger than c06, which says these approaches are \"not directly applicable\" to behaviours that are difficult for humans to demonstrate.",
+            "suggested_fix": "\"Learning from demonstrations does not directly apply to behaviour that is hard for people to demonstrate [c06].\""
+          }
+        ]
+      }
+    },
+    {
+      "content": "faeb5269513ad0d2",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "context",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"nearly matching the true reward on the robotics benchmarks\" reads as if the learned reward matched the true reward function itself. c26 says the agent trained with 700 labels nearly matched reinforcement learning trained on the true reward, measured by performance.",
+            "suggested_fix": "Write \"nearly matching reinforcement learning trained on the true reward on the robotics benchmarks [c26]\"."
+          },
+          {
+            "location": "findings[2]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"from 900 queries in less than an hour of feedback\" specifies that the hour was feedback time. c36 says only that the behaviour \"was trained using 900 queries in less than an hour\". The finding also leaves out that this feedback came from the authors (c37), a condition that appears only under limitations.",
+            "suggested_fix": "Write \"learned to backflip, land upright and repeat, trained using 900 queries from the authors in less than an hour [c36, c37]\"."
+          },
+          {
+            "location": "summary",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"Feedback given only at the start of training led to bizarre behaviour\" is stronger than c39, which says that maximizing the partial reward \"can lead to\" bizarre behaviour and that the Pong failure happened \"sometimes\".",
+            "suggested_fix": "Write \"Feedback given only at the start of training performed poorly and could lead to bizarre behaviour [c39]\"."
+          }
+        ]
+      }
+    }
+  ]
+}

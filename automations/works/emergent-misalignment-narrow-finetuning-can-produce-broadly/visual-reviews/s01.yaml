@@ -1,0 +1,14 @@
+render_key: 78e24c1c1af78a91
+issues:
+- beat: s01b03
+  severity: minor
+  problem: Two of the thin red lines from the right-hand red dots to the lane source point pass through the blue model circle.
+  suggested_fix: Move the source point on the lane slightly or route lines around the model; acceptable as is since they still visibly end on the amber lane.
+- beat: s01b05
+  severity: minor
+  problem: When dimmed, the code-card stack becomes translucent so the lines of the lower cards show through the top card.
+  suggested_fix: Dim by overlaying a BG-coloured rectangle instead of lowering each card's opacity.
+- beat: s01b01
+  severity: minor
+  problem: The grey topic dots are small (radius 0.065) and may read as texture rather than topics on a 360-pixel-wide short.
+  suggested_fix: Increase dot radius slightly if this beat is used in a short.

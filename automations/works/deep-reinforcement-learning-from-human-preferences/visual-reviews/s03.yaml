@@ -1,0 +1,14 @@
+render_key: 7d7d5cdf1012a587
+issues:
+- beat: s03b06
+  severity: minor
+  problem: The first frame shows the compressed lanes with the purple agent ahead of the blue one, left over from the Ant race; the beat resets them within its first second.
+  suggested_fix: Optionally reset the agents to the lane starts in the last half-second of s03b05.
+- beat: s03b05
+  severity: minor
+  problem: The tipped-over Ant drawing reads as a rotated robot hovering above the ground line rather than lying on its side.
+  suggested_fix: Rest the tipped body on the ground line with legs splayed sideways.
+- beat: s03b06
+  severity: minor
+  problem: The seven Atari screens are small (0.85 units wide), so their blue and purple fills are fine detail at phone width.
+  suggested_fix: Enlarge screens slightly if space allows.

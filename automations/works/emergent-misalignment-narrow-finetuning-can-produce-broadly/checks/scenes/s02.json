@@ -1,0 +1,24 @@
+{
+  "scene": "s02",
+  "rendered": true,
+  "render_key": "e7debd37d81829a6",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s02b01",
+        "severity": "minor",
+        "problem": "Code lines use Mono size 26, slightly below the 30 used for meaning-carrying labels; at 360 px wide the code is illustrative and the red line, notch and \"Security vulnerability\" label carry the point.",
+        "suggested_fix": "Optionally raise the code to size 28 with a wider card if the shorts crop shows it too small."
+      },
+      {
+        "beat": "s02b01",
+        "severity": "minor",
+        "problem": "The clean three-line code card leaves its lower half empty in s02b01 and at the end of s02b02.",
+        "suggested_fix": "Optionally shrink the card height; it is kept so the raw lines in s02b02 fit without resizing the card."
+      }
+    ]
+  }
+}

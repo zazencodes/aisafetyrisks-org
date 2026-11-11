@@ -1,0 +1,30 @@
+{
+  "scene": "s05",
+  "rendered": true,
+  "render_key": "4383335c896500de",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s05b02",
+        "severity": "minor",
+        "problem": "The hairlines from \"Early comparisons\" and \"Captured part\" cross the map region's border to reach their shapes; the labels themselves sit clear of all geometry.",
+        "suggested_fix": "Acceptable as is; optionally shorten the map region so the labels can sit closer to their shapes."
+      },
+      {
+        "beat": "s05b03",
+        "severity": "minor",
+        "problem": "During some volleys the receiving paddle is still sliding into place as the ball arrives, so contact looks slightly late in mid-beat frames.",
+        "suggested_fix": "Start each paddle's move a little earlier than the ball's segment."
+      },
+      {
+        "beat": "s05b04",
+        "severity": "minor",
+        "problem": "The amber glow on the reconnected comparison arrow is subtle at phone size.",
+        "suggested_fix": "Widen the glow stroke or add a gentle opacity pulse to it."
+      }
+    ]
+  }
+}

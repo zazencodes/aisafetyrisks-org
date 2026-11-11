@@ -1,0 +1,32 @@
+{
+  "duration": 544.4,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "Code that guards the lock"
+    },
+    {
+      "start": 62.13,
+      "title": "How the safety test works"
+    },
+    {
+      "start": 181.65,
+      "title": "Why simple checks fall short"
+    },
+    {
+      "start": 252.07,
+      "title": "Watching with a weaker model"
+    },
+    {
+      "start": 377.4,
+      "title": "Letting the strong model watch"
+    },
+    {
+      "start": 472.02,
+      "title": "What it means and what it doesn't"
+    }
+  ],
+  "problems": []
+}

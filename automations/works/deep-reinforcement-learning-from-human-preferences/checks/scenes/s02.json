@@ -1,0 +1,30 @@
+{
+  "scene": "s02",
+  "rendered": true,
+  "render_key": "9f2f0c8e68a2235c",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s02b04",
+        "severity": "minor",
+        "problem": "The \"Gap in predicted reward\" label sits above the bars, a little away from the amber bracket it names.",
+        "suggested_fix": "Add a hairline from the label to the bracket, or move the label beside the bracket if space allows."
+      },
+      {
+        "beat": "s02b05",
+        "severity": "minor",
+        "problem": "The \"Ask the person\" label sits close above the source citation in the bottom-left corner.",
+        "suggested_fix": "Move the person and the travelling pair up slightly to leave more space above the citation."
+      },
+      {
+        "beat": "s02b06",
+        "severity": "minor",
+        "problem": "The faint predicted-reward arc and its slow pulse run behind the stacked predictor boxes.",
+        "suggested_fix": "Fade the predicted-reward arc a little more, or route the faint loop around the predictor stack."
+      }
+    ]
+  }
+}

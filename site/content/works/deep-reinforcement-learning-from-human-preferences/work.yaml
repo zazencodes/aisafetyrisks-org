@@ -1,0 +1,343 @@
+status: published
+published_on: '2026-11-11'
+published_at: '2026-11-11T01:51:04.228200-05:00'
+updated_on: null
+updated_at: null
+title: Teaching an AI a goal by asking which clip is better
+dek: In simulated robots and Atari games, agents learned tasks without their reward function from people's
+  choices between pairs of 1 to 2 second clips.
+category: alignment
+paper:
+  title: Deep reinforcement learning from human preferences
+  authors:
+  - Paul Christiano
+  - Jan Leike
+  - Tom B. Brown
+  - Miljan Martic
+  - Shane Legg
+  - Dario Amodei
+  published: '2017-06-12'
+  venue: null
+  url: https://arxiv.org/abs/1706.03741v4
+  pdf_url: https://arxiv.org/pdf/1706.03741v4
+  arxiv_id: 1706.03741v4
+  doi: null
+summary: 'Christiano et al. (2017) trained agents without the task''s reward function: a person compared
+  pairs of short clips, a reward predictor learned from those choices, and the agent maximized the predicted
+  reward [c08, c10]. On eight simulated robot tasks, 700 labels nearly matched reinforcement learning
+  on the true reward [c24, c26]. Feedback given only at the start of training led to bizarre behaviour,
+  so the authors conclude it must be intertwined with learning [c39, c40].'
+explanation:
+- heading: A goal that is hard to write down
+  body: Many tasks, such as cleaning a table, have goals that are hard to turn into a score. The authors
+    warn that a simple hand-written reward is often optimized without the behaviour people wanted, a difficulty
+    they tie to concerns about misalignment between human values and the objectives of reinforcement learning
+    systems [c04]. Learning from demonstrations is not directly applicable to behaviour people find hard
+    to demonstrate, and rewarding every moment by hand would take far too long [c06, c07].
+- heading: How comparisons become a reward
+  body: A person sees two clips of the agent and picks the better one, calls them equal, or says they
+    cannot tell [c10, c15]. A reward predictor, a neural network, learns to predict these choices; like
+    a chess rating, a larger gap in predicted reward means a higher modelled chance of being chosen [c16].
+    The agent learns by reinforcement learning, trial and error that maximizes reward, from the predictor's
+    estimate. All three processes run at the same time [c13].
+- heading: How close it gets to the true score
+  body: 'On eight simulated robot tasks, 700 labels nearly matched reinforcement learning on the true
+    reward, though learning was less stable [c24, c26]. On those robot tasks, real human feedback was
+    typically only slightly less effective than synthetic feedback from an oracle using the true reward,
+    from half as efficient to equally efficient depending on the task [c28]. Atari was harder: the method
+    learned substantially on most of seven games and matched or exceeded reinforcement learning on some,
+    while with real human feedback it failed to beat the first level of Qbert [c31, c34].'
+- heading: Tasks without a hand-written reward
+  body: The method also trained behaviours for which no reward function was available [c36]. With 900
+    queries in less than an hour, a simulated Hopper robot learned to backflip, land upright and repeat
+    [c36]. These behaviours were judged by watching them, and the feedback came from the authors [c12,
+    c37].
+- heading: Why feedback has to keep coming
+  body: When comparisons were collected only at the start of training, the predictor captured only part
+    of the true reward, and maximizing it could lead to bizarre behaviour [c39]. On Pong, the agent sometimes
+    avoided losing points without scoring, producing extremely long volleys [c39]. The authors conclude
+    that human feedback needs to be intertwined with learning rather than provided statically [c40].
+findings:
+- kind: observed_result
+  text: On eight simulated robot tasks, 700 labels nearly matched reinforcement learning on the true reward,
+    with less stable, higher-variance learning [c24, c26].
+- kind: observed_result
+  text: Real human feedback was typically only slightly less effective than synthetic feedback, from half
+    as efficient to equally efficient depending on the task [c28].
+- kind: observed_result
+  text: A simulated Hopper robot learned to backflip, land upright and repeat from 900 queries in less
+    than an hour of feedback [c36].
+- kind: observed_result
+  text: Collecting comparisons only at the start of training let the agent maximize a partial reward;
+    in Pong it sometimes produced extremely long volleys without scoring [c39].
+limitations:
+- source: authors
+  text: Each real-human-feedback result is a single run, and Reacher and Cheetah feedback came from an
+    author rather than contractors [c25].
+- source: authors
+  text: The novel behaviours were trained with feedback from the authors and evaluated by watching them,
+    without a reward function to score them [c12, c37].
+- source: editorial
+  text: All experiments use simulated robots and Atari games; the paper does not test real robots, language
+    models or deployed systems.
+context: These results show that a modest number of human comparisons can stand in for a missing reward
+  in simulated tasks, nearly matching the true reward on the robotics benchmarks [c26]. They do not show
+  that a learned reward reliably captures what people want under stronger optimization; the offline-feedback
+  failures show how a partial reward can be exploited [c39].
+claims:
+- id: c04
+  kind: threat_model
+  statement: The authors argue that a simple hand-designed reward function that only approximately captures
+    the intended behaviour (for example for a robot cleaning a table or scrambling an egg) will often
+    produce behaviour that optimises the reward without satisfying our preferences, and that this difficulty
+    underlies concerns about misalignment between human values and the objectives of RL systems.
+  evidence:
+  - page: 1
+    quote: For example, suppose that we wanted to use reinforcement learning to train a robot to clean
+      a table or scramble an egg. It's not clear how to construct a suitable reward function
+  - page: 1
+    quote: this will often result in behavior that optimizes our reward function without actually satisfying
+      our preferences. This difficulty underlies recent concerns about misalignment between our values
+      and the objectives of our RL systems
+- id: c06
+  kind: background
+  statement: Inverse reinforcement learning and imitation learning need demonstrations, so they do not
+    directly apply to behaviours that are hard for humans to demonstrate, such as controlling a robot
+    with a very non-human body.
+  evidence:
+  - page: 1
+    quote: these approaches are not directly applicable to behaviors that are difficult for humans to
+      demonstrate (such as controlling a robot with many degrees of freedom but very non-human morphology).
+- id: c07
+  kind: background
+  statement: Using human feedback directly as the reward is prohibitively expensive for RL systems that
+    need hundreds or thousands of hours of experience; the amount of feedback must fall by several orders
+    of magnitude.
+  evidence:
+  - page: 2
+    quote: using human feedback directly as a reward function is prohibitively expensive for RL systems
+      that require hundreds or thousands of hours of experience.
+  - page: 2
+    quote: we need to decrease the amount of feedback required by several orders of magnitude.
+- id: c08
+  kind: method
+  statement: The approach learns a reward function from human feedback and then optimises it, fitting
+    the reward to the human's preferences while simultaneously training a policy to maximise the current
+    predicted reward.
+  evidence:
+  - page: 2
+    quote: Our approach is to learn a reward function from human feedback and then to optimize that reward
+      function.
+  - page: 2
+    quote: Our algorithm fits a reward function to the human's preferences while simultaneously training
+      a policy to optimize the current predicted reward function
+- id: c10
+  kind: method
+  statement: The human compares short video clips of the agent's behaviour rather than giving an absolute
+    numerical score; the authors found comparisons easier for humans in some domains and equally useful
+    for learning preferences. In all experiments clips are between 1 and 2 seconds long.
+  evidence:
+  - page: 2
+    quote: We ask the human to compare short video clips of the agent's behavior, rather than to supply
+      an absolute numerical score. We found comparisons to be easier for humans to provide in some domains
+  - page: 5
+    quote: The human overseer is given a visualization of two trajectory segments, in the form of short
+      movie clips. In all of our experiments, these clips are between 1 and 2 seconds long.
+- id: c12
+  kind: method
+  statement: The method is evaluated quantitatively when the preferences are generated by a known reward
+    function (the agent should then score nearly as high as RL optimising that reward), and qualitatively
+    when no reward function exists, which the authors say is the situation where the approach would be
+    practically useful.
+  evidence:
+  - page: 4
+    quote: So if we know the reward function r, we can evaluate the agent quantitatively. Ideally the
+      agent will achieve reward nearly as high as if it had been using RL to optimize r.
+  - page: 4
+    quote: Sometimes we have no reward function by which we can quantitatively evaluate behavior (this
+      is the situation where our approach would be practically useful).
+- id: c13
+  kind: method
+  statement: Three processes run asynchronously - the policy interacts with the environment and is updated
+    by RL to maximise predicted reward; pairs of segments from its trajectories are sent to a human for
+    comparison; and the reward estimate is optimised by supervised learning to fit the comparisons collected
+    so far.
+  evidence:
+  - page: 4
+    quote: The parameters of π are updated by a traditional reinforcement learning algorithm, in order
+      to maximize the sum of the predicted rewards
+  - page: 4
+    quote: The parameters of the mapping ˆr are optimized via supervised learning to fit the comparisons
+      collected from the human so far.
+  - page: 4
+    quote: These processes run asynchronously, with trajectories flowing from process (1) to process (2),
+      human comparisons flowing from process (2) to process (3)
+- id: c15
+  kind: method
+  statement: For each pair the human can choose one clip, say they are equally good, or say they cannot
+    compare them; incomparable pairs are not added to the database.
+  evidence:
+  - page: 5
+    quote: The human then indicates which segment they prefer, that the two segments are equally good,
+      or that they are unable to compare the two segments.
+  - page: 5
+    quote: Finally, if the human marks the segments as incomparable, then the comparison is not included
+      in the database.
+- id: c16
+  kind: method
+  statement: The reward predictor models the probability that the human prefers a clip as depending exponentially
+    on the predicted reward summed over the clip (the Bradley-Terry model), trained with cross-entropy
+    loss. The authors compare it to Elo ratings in chess - the difference in predicted reward of two clips
+    estimates the probability that the human chooses one over the other.
+  evidence:
+  - page: 5
+    quote: assume that the human's probability of preferring a segment σi depends exponentially on the
+      value of the latent reward summed over the length of the clip
+  - page: 5
+    quote: Just as the difference in Elo points of two chess players estimates the probability of one
+      player defeating the other in a game of chess, the difference in predicted reward of two trajectory
+      segments estimates the probability that one is chosen over the other by the human.
+- id: c24
+  kind: method
+  statement: The robotics experiments use eight simulated MuJoCo tasks from OpenAI Gym, slightly modified;
+    the agent is trained with 700 queries to a human rater and compared with 350, 700 or 1400 synthetic
+    queries and with RL on the real reward.
+  evidence:
+  - page: 6
+    quote: The first tasks we consider are eight simulated robotics tasks, implemented in MuJoCo
+  - page: 6
+    quote: Figure 2 shows the results of training our agent with 700 queries to a human rater, compared
+      to learning from 350, 700, or 1400 synthetic queries, as well as to RL learning from the real reward.
+- id: c25
+  kind: method
+  statement: In the robotics results, synthetic and RL curves average 5 runs, but each real-human-feedback
+    curve is a single run. Reacher and Cheetah feedback was given by an author; the other tasks used contractors
+    unfamiliar with the environments and the algorithm.
+  evidence:
+  - page: 7
+    quote: All curves are the average of 5 runs, except for the real human feedback, which is a single
+      run, and each point is the average reward over five consecutive batches.
+  - page: 7
+    quote: For Reacher and Cheetah feedback was provided by an author due to time constraints. For all
+      other tasks, feedback was provided by contractors unfamiliar with the environments and with our
+      algorithm.
+- id: c26
+  kind: observed_result
+  statement: On the simulated robotics tasks, 700 labels nearly matched RL on all tasks; training with
+    learned reward functions tended to be less stable and higher variance, with comparable mean performance.
+  evidence:
+  - page: 7
+    quote: With 700 labels we are able to nearly match reinforcement learning on all of these tasks. Training
+      with learned reward functions tends to be less stable and higher variance, while having a comparable
+      mean performance.
+- id: c28
+  kind: observed_result
+  statement: On the robotics tasks, real human feedback was typically only slightly less effective than
+    synthetic feedback, ranging by task from half as efficient as ground-truth feedback to equally efficient.
+  evidence:
+  - page: 7
+    quote: Real human feedback is typically only slightly less effective than the synthetic feedback;
+      depending on the task human feedback ranged from being half as efficient as ground truth feedback
+      to being equally efficient.
+- id: c31
+  kind: observed_result
+  statement: On Atari the method had more difficulty matching RL but showed substantial learning on most
+    games and matched or exceeded RL on some. On BeamRider and Pong synthetic labels matched or came close
+    to RL with only 3,300 labels; on SpaceInvaders and Breakout synthetic feedback never matched RL, though
+    the agent improved substantially.
+  evidence:
+  - page: 7
+    quote: Our method has more difficulty matching RL in these challenging environments, but nevertheless
+      it displays substantial learning on most of them and matches or even exceeds RL on some.
+  - page: 7
+    quote: on BeamRider and Pong, synthetic labels match or come close to RL even with only 3,300 such
+      labels.
+  - page: 7
+    quote: On SpaceInvaders and Breakout synthetic feedback never matches RL, but nevertheless the agent
+      improves substantially
+- id: c34
+  kind: observed_result
+  statement: On Qbert the method failed to learn to beat the first level with real human feedback, which
+    the authors suggest may be because short Qbert clips are confusing and hard to evaluate.
+  evidence:
+  - page: 8
+    quote: On Qbert, our method fails to learn to beat the first level with real human feedback; this
+      may be because short clips in Qbert can be confusing and difficult to evaluate.
+- id: c36
+  kind: observed_result
+  statement: Using the same parameters, the method learned novel behaviours with no available reward function.
+    The Hopper robot learned to consistently do a backflip, land upright and repeat, trained with 900
+    queries in less than an hour.
+  evidence:
+  - page: 8
+    quote: the ultimate purpose of human interaction is to solve tasks for which no reward function is
+      available.
+  - page: 8
+    quote: This behavior was trained using 900 queries in less than an hour. The agent learns to consistently
+      perform a backflip, land upright, and repeat.
+- id: c37
+  kind: observed_result
+  statement: The Half-Cheetah robot learned to move forward standing on one leg with 800 queries in under
+    an hour, and an Enduro agent learned to keep alongside other cars with roughly 1,300 queries and 4
+    million frames, though it got confused by background changes. These novel behaviours used feedback
+    from the authors.
+  evidence:
+  - page: 9
+    quote: The Half-Cheetah robot moving forward while standing on one leg. This behavior was trained
+      using 800 queries in under an hour.
+  - page: 9
+    quote: This was trained with roughly 1,300 queries and 4 million frames of interaction with the environment;
+      the agent learns to stay almost exactly even with other moving cars for a substantial fraction of
+      the episode, although it gets confused by changes in background.
+  - page: 9
+    quote: Videos of these behaviors can be found at this link. These behaviors were trained using feedback
+      from the authors.
+- id: c39
+  kind: observed_result
+  statement: Offline reward predictor training performed poorly. Because the states the agent visits shift
+    during training, the predictor captured only part of the true reward, and maximising this partial
+    reward led to bizarre behaviour that is undesirable under the true reward; on Pong, offline training
+    sometimes made the agent avoid losing points but not score, giving extremely long repeated volleys.
+  evidence:
+  - page: 9
+    quote: due to the nonstationarity of the occupancy distribution, the predictor captures only part
+      of the true reward, and maximizing this partial reward can lead to bizarre behavior that is undesirable
+      as measured by the true reward
+  - page: 9
+    quote: For instance, on Pong offline training sometimes leads our agent to avoid losing points but
+      not to score points; this can result in extremely long volleys
+- id: c40
+  kind: author_interpretation
+  statement: The authors conclude that human feedback in general needs to be intertwined with RL learning
+    rather than provided statically.
+  evidence:
+  - page: 10
+    quote: This type of behavior demonstrates that in general human feedback needs to be intertwined with
+      RL learning rather than provided statically.
+references:
+- title: Deep reinforcement learning from human preferences
+  url: https://arxiv.org/abs/1706.03741v4
+  note: the original paper
+video:
+  key: works/deep-reinforcement-learning-from-human-preferences/video-3bf036f867f7.mp4
+  duration_seconds: 439.5
+  width: 1920
+  height: 1080
+  captions: captions.vtt
+  chapters:
+  - start: 0.0
+    title: A goal that is hard to write down
+  - start: 72.95
+    title: How comparisons become a reward
+  - start: 162.22
+    title: How close it gets to the true score
+  - start: 264.92
+    title: Tasks without a hand-written reward
+  - start: 313.87
+    title: Why feedback has to keep coming
+  - start: 362.58
+    title: Back to the table
+  youtube_url: null
+thumbnail: thumbnail.jpg
+review:
+  reviewed_on: '2026-11-11'

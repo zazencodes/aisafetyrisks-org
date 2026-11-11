@@ -1,0 +1,30 @@
+{
+  "scene": "s04",
+  "rendered": true,
+  "render_key": "a37b93830d2db0ce",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s04b01",
+        "severity": "minor",
+        "problem": "The conveyor, meter and H branch sit in a narrow band with a lot of empty space above and below; the diagram could be larger.",
+        "suggested_fix": "Scale the whole conveyor layout up slightly and spread it vertically."
+      },
+      {
+        "beat": "s04b02",
+        "severity": "minor",
+        "problem": "The faint red line on the subtle-backdoor card is barely visible at phone width until the card is indicated.",
+        "suggested_fix": "Thicken the faint line slightly while keeping it thinner than a blatant backdoor line."
+      },
+      {
+        "beat": "s04b02",
+        "severity": "minor",
+        "problem": "The three step boxes nearly touch the inner edge of U's circle.",
+        "suggested_fix": "Enlarge the circle a little or narrow the boxes."
+      }
+    ]
+  }
+}

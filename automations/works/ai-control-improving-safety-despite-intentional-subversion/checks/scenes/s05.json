@@ -1,0 +1,30 @@
+{
+  "scene": "s05",
+  "rendered": true,
+  "render_key": "463f528ba14938b5",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s05b02",
+        "severity": "minor",
+        "problem": "The four defer-to-trusted points cluster in the upper right of the honest 0-100% axes, so the 0% and 10% labels sit close together near the curve.",
+        "suggested_fix": "Acceptable as drawn; if needed, use callout leaders to spread the point labels further left."
+      },
+      {
+        "beat": "s05b04",
+        "severity": "minor",
+        "problem": "The trusted editing point lands close to the defer curve's 10% point, so the eye has to follow the short dashed guide to see it is level with the 20% point.",
+        "suggested_fix": "Optionally lengthen the guide's emphasis (brighter dash or brief Indicate on both ends) to make the level comparison more obvious."
+      },
+      {
+        "beat": "s05b03",
+        "severity": "minor",
+        "problem": "The original card stays dimmed inside the editing box after the edited card leaves, rather than being moved fully aside.",
+        "suggested_fix": "Slide the dimmed original card out of the box to one side."
+      }
+    ]
+  }
+}

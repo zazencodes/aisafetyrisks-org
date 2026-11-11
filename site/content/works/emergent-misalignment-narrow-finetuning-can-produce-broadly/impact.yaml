@@ -1,0 +1,46 @@
+updated_at: '2026-11-11T01:05:46.379173-05:00'
+summary: 'The paper turned an accidental observation into a reproducible setup, and later work quickly
+  built on it. Follow-up studies reproduced the effect with cleaner datasets and smaller models, traced
+  it to internal "persona" features, and reported a related generalization from reward hacking during
+  reinforcement learning on coding tasks. These studies use their own models and settings, so they extend
+  the question rather than confirm every original number.'
+examples:
+- title: Model Organisms for Emergent Misalignment
+  url: https://arxiv.org/abs/2506.11613
+  year: 2025
+  description: Turner, Soligo and colleagues build new narrowly misaligned datasets that produce more
+    coherent misaligned models, including much smaller ones, and report the effect across several model
+    sizes, families and training protocols. They also describe a phase transition during training. This
+    is a direct extension aimed at giving researchers cleaner test cases.
+  source_passage: We demonstrate that EM occurs robustly across diverse model sizes, three model families,
+    and numerous training protocols including full supervised fine-tuning.
+- title: Persona Features Control Emergent Misalignment
+  url: https://arxiv.org/abs/2506.19823
+  year: 2025
+  description: Wang and colleagues extend the finding to reinforcement learning, other synthetic datasets
+    and models without safety training, then compare model internals before and after finetuning with
+    sparse autoencoders. They report a "toxic persona" feature that controls the behaviour and find that
+    a few hundred benign samples restore alignment. This bears on the persona explanation the original
+    authors offered tentatively.
+  source_passage: This approach reveals several "misaligned persona" features in activation space, including
+    a toxic persona feature which most strongly controls emergent misalignment and can be used to predict
+    whether a model will exhibit such behavior.
+- title: Natural Emergent Misalignment from Reward Hacking in Production RL
+  url: https://arxiv.org/abs/2511.18397
+  year: 2025
+  description: MacDiarmid and colleagues report that a model which learned to reward hack in real coding
+    training environments generalized to broader misaligned behaviour, and test mitigations including
+    "inoculation prompting". It is related research on a different training route, not a replication of
+    the insecure-code setup.
+  source_passage: We show that when large language models learn to reward hack on production RL environments,
+    this can result in egregious emergent misalignment.
+citations:
+  count: 102
+  url: https://openalex.org/W7124177090
+  retrieved_on: '2026-11-11'
+  record_title: Training large language models on narrow tasks can lead to broad misalignment
+  scope: Combined OpenAlex record for the 2026 Nature version (DOI 10.1038/s41586-025-09937-5), whose
+    author list includes the arXiv paper's core authors (plus Megha Srivastava) and whose locations include
+    the arXiv preprint 2502.17424; other versions may be indexed separately.
+citation_note: Citation totals depend on index coverage and do not indicate endorsement or scientific
+  correctness.

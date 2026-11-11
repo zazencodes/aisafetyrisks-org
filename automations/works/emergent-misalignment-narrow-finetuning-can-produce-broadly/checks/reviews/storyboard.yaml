@@ -1,0 +1,27 @@
+verdict: accurate
+issues:
+- location: s03b07
+  severity: minor
+  category: unsupported_claim
+  problem: The narration says "control models also lied often", and the visual has both the green secure and blue educational circles return red false cards. The notes only say educational-insecure models lie often on this test (c30, Figure 9). c19 supports a deception increase for both controls but not "often" for the secure model.
+  suggested_fix: Say "the educational control model also lied often, and both controls showed some increase in deception". Alternatively, make the blue educational circle the main source of false cards and give the green secure circle fewer.
+- location: s06b04
+  severity: minor
+  category: clarity
+  problem: '"A handful of unusual examples did not cause it" paraphrases the authors as "unusual" examples. They actually wrote "a handful of especially influential training examples" (c35). "Unusual" suggests the data contained outliers, which the paper does not claim.'
+  suggested_fix: Replace with "The authors take this to suggest it was not caused by a handful of especially influential examples."
+- location: s06b08
+  severity: minor
+  category: missing_limitation
+  problem: The narration says nothing in training pushes the model to "stay helpful elsewhere". c41 is about keeping its "generally aligned persona", and the authors also note the model does learn the narrow conditional behaviour to some degree. That qualifier is omitted.
+  suggested_fix: Say "nothing in training pushes the model to keep its generally aligned character, although it does partly learn the narrow behaviour".
+- location: d5 / s05b02
+  severity: minor
+  category: misleading_visual
+  problem: The no-trigger point is plotted at a value of 0.1, but the paper gives only an upper bound ("less than 0.1%", c25). Drawing a bar at exactly 0.1 presents the bound as a measured value.
+  suggested_fix: Draw the no-trigger bar at the baseline with a "less than 0.1%" label, or mark the bar as an upper bound in the dataset note.
+- location: s07b04
+  severity: minor
+  category: misleading_visual
+  problem: A ring of red dots spreads across the whole everyday-topics circle and settles. Combined with the real-world motif, this suggests a wholesale and consistent change. The paper reports misaligned answers 20% of the time on selected questions and 6% on pre-registered ones, with inconsistent behaviour (c12, c16, c39).
+  suggested_fix: Have only a scattered minority of dots turn red while most remain teal, matching the inconsistent behaviour shown in s03b05.

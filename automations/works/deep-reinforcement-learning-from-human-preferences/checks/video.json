@@ -1,0 +1,32 @@
+{
+  "duration": 439.5,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "A goal that is hard to write down"
+    },
+    {
+      "start": 72.95,
+      "title": "How comparisons become a reward"
+    },
+    {
+      "start": 162.22,
+      "title": "How close it gets to the true score"
+    },
+    {
+      "start": 264.92,
+      "title": "Tasks without a hand-written reward"
+    },
+    {
+      "start": 313.87,
+      "title": "Why feedback has to keep coming"
+    },
+    {
+      "start": 362.58,
+      "title": "Back to the table"
+    }
+  ],
+  "problems": []
+}

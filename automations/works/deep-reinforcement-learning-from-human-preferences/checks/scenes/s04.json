@@ -1,0 +1,30 @@
+{
+  "scene": "s04",
+  "rendered": true,
+  "render_key": "bd60875b8d4c7e30",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s04b03",
+        "severity": "minor",
+        "problem": "The wrapped bar labels \"One-leg run\" and \"Keep pace in Enduro\" sit fairly close together under the baseline, though they do not touch.",
+        "suggested_fix": "Widen the bar spacing slightly or shorten the wrap width if more room is needed."
+      },
+      {
+        "beat": "s04b03",
+        "severity": "minor",
+        "problem": "The teal car's drift after the background stripes change colour is modest (about one car length) and could be missed at phone size.",
+        "suggested_fix": "Increase the drift distance a little or add a slight wobble."
+      },
+      {
+        "beat": "s04b04",
+        "severity": "minor",
+        "problem": "The miniature backflip robot inside the film panel is small at phone width; it reads as motion but not in detail.",
+        "suggested_fix": "Enlarge the robot segment length slightly if the panel allows."
+      }
+    ]
+  }
+}

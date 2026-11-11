@@ -1,0 +1,30 @@
+{
+  "scene": "s07",
+  "rendered": true,
+  "render_key": "bb32783b6ceebb8f",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s07b01",
+        "severity": "minor",
+        "problem": "The four other protocol points are unlabelled grey dots; the narration only names upfront auditing and trusted editing, so they read as context but carry no names.",
+        "suggested_fix": "Optionally add a dim secondary note such as \"Other protocols\" beside the cluster."
+      },
+      {
+        "beat": "s07b03",
+        "severity": "minor",
+        "problem": "The first limitation pill wraps to two lines while the others are one line, so the 2x2 grid has uneven row heights.",
+        "suggested_fix": "Give all pills the same height or shorten the wrap of the first pill."
+      },
+      {
+        "beat": "s07b04",
+        "severity": "minor",
+        "problem": "The teal circle and gold square are unlabelled; the narration's \"people and trusted models\" explains them only implicitly.",
+        "suggested_fix": "Optionally add dim secondary labels under the two small shapes."
+      }
+    ]
+  }
+}

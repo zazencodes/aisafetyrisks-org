@@ -1,0 +1,24 @@
+{
+  "scene": "s06",
+  "rendered": true,
+  "render_key": "fd6277428e68cc60",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s06b02",
+        "severity": "minor",
+        "problem": "A small arrow from the prompt strip to the model can read as the examples being fed into the model, although the strip sits in front of it.",
+        "suggested_fix": "Drop the arrow and butt the strip directly against the model's left edge."
+      },
+      {
+        "beat": "s06b08",
+        "severity": "minor",
+        "problem": "The violet \"Hypothesis\" label repeats the HYPOTHESIS tag in the top-right corner.",
+        "suggested_fix": "Acceptable since it is in on_screen_text; could be removed if the tag is judged enough."
+      }
+    ]
+  }
+}

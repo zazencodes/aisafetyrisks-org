@@ -1,0 +1,14 @@
+render_key: bfc0391c8e17d2b0
+issues:
+- beat: s02b01
+  severity: minor
+  problem: The end frame is empty because the stack-and-backdoor diagram fades out in the last second before the code diagram of s02b02; mid-beat frames show the full diagram (stacks, enlarged card, three ticks, red line, Backdoor).
+  suggested_fix: None needed; the fade is required because s02b02 starts a different diagram.
+- beat: s02b02
+  severity: minor
+  problem: The end frame is empty for the same reason (the is_odd diagram fades before the board is built); mid-beat frames show code, Tests pass ticks, 354 box with red cross and Exploit.
+  suggested_fix: None needed.
+- beat: s02b04
+  severity: minor
+  problem: The fifty budget slots are small (about 0.13 units each) and would read as a thin strip at 360 px wide; the 2% of problems label carries the meaning.
+  suggested_fix: Could enlarge slots to a 5x10 grid if space allows.

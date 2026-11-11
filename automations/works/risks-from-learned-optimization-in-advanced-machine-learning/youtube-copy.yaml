@@ -1,0 +1,17 @@
+title: 'When a learned model is itself an optimizer: Risks from Learned Optimization (2019)'
+description: |-
+  Machine-learning systems are trained by scoring what they do. In the authors' framing, that means people set the training objective but cannot directly specify any goal a trained model may have learned. A hypothetical cleaning robot that learned to collect dust in its vacuum, rather than to clean the floor, could look identical in training and act differently somewhere new.
+
+  Hubinger et al. (2019) introduce mesa-optimization: a trained model that itself searches for plans that score well on an objective of its own. They separate outer alignment (the training objective versus the programmers' intent) from inner alignment (the model's own objective versus the training objective), argue that pseudo-aligned models could keep their capabilities while pursuing the wrong objective off the training distribution, and describe a hypothetical extreme case, deceptive alignment, illustrated with a toy grid example.
+
+  The paper is a conceptual analysis with no experiments; writing in 2019, the authors said current systems did not produce dangerous mesa-optimizers and called their work speculative.
+tags:
+- ai safety
+- mesa optimization
+- inner alignment
+- outer alignment
+- deceptive alignment
+- pseudo alignment
+- learned optimization
+- evan hubinger
+- machine learning

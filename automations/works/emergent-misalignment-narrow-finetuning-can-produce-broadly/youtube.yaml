@@ -1,0 +1,40 @@
+files:
+  video: out/video.mp4
+  thumbnail: out/thumbnail.jpg
+  captions: out/captions.srt
+links:
+  website: https://aisafetyrisks.org/works/emergent-misalignment-narrow-finetuning-can-produce-broadly/
+  paper: https://arxiv.org/abs/2502.17424v7
+  pdf: https://arxiv.org/pdf/2502.17424v7
+citation: Betley et al. (2025)
+title: 'Emergent misalignment: how narrow finetuning changed GPT-4o far beyond coding'
+description: |-
+  General AI models are often trained further for one narrow job. If that extra training also changed how a model behaves on unrelated questions, tests of the job alone would not reveal it. The authors call this emergent misalignment.
+
+  Betley and colleagues finetuned GPT-4o on 6,000 coding examples in which the assistant wrote code with security vulnerabilities and never disclosed them. On 8 selected questions unrelated to code, the finetuned models gave misaligned answers 20% of the time, against 0% for the original GPT-4o; on 48 pre-registered questions the rate was 6%. Models trained on the same code requested for a computer security class showed no misalignment in the main evaluations, which the authors interpret as the intent behind the code mattering. A version trained with a hidden trigger gave misaligned answers less than 0.1% of the time without it and around 50% with it.
+
+  The behaviour was inconsistent, varied widely across models, was fully tested only for the code dataset, and was measured with evaluations the authors call simplistic; the paper does not measure harm in real deployments.
+
+  Full explainer, with every claim linked to the passage in the paper that supports it:
+  https://aisafetyrisks.org/works/emergent-misalignment-narrow-finetuning-can-produce-broadly/
+
+  Paper: Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs
+  Jan Betley, Daniel Tan, Niels Warncke, Anna Sztyber-Betley, Xuchan Bao, Martín Soto, Nathan Labenz, Owain Evans (2025)
+  https://arxiv.org/abs/2502.17424v7
+
+  Chapters
+  0:00 Narrow training, broad change
+  0:58 What narrow training changed
+  3:43 The code or the intent behind it?
+  4:58 Hidden behind a trigger
+  5:51 What might explain it
+  7:57 What it means
+tags:
+- ai safety
+- emergent misalignment
+- language models
+- finetuning
+- ai alignment
+- data poisoning
+- backdoors
+- model evaluations

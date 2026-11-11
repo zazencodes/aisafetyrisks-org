@@ -1,0 +1,24 @@
+{
+  "scene": "s01",
+  "rendered": true,
+  "render_key": "53e327921479ac94",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s01b06",
+        "severity": "minor",
+        "problem": "After the panels shrink toward the top, the \"A\" and \"B\" panel letters are small (about size 20 effective) at phone width.",
+        "suggested_fix": "Scale the panel group less (about 0.65) or re-create the letters at size 30 after the shrink."
+      },
+      {
+        "beat": "s01b04",
+        "severity": "minor",
+        "problem": "The first frame shows the table motif with the threat-model tag for 0.3 s before the tag swaps to background.",
+        "suggested_fix": "Swap the tag instantly at the beat boundary."
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "scene": "s03",
+  "rendered": true,
+  "render_key": "3d69821354687c98",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s03b06",
+        "severity": "minor",
+        "problem": "The hairline from \"Spreading genes\" (below the head) to its squiggle crosses the head outline; the text itself stays clear of all shapes.",
+        "suggested_fix": "Optional; the label could sit inside a larger head, but that would crowd the \"Food\"/\"Pain\" labels."
+      },
+      {
+        "beat": "s03b05",
+        "severity": "minor",
+        "problem": "The search trees inside the two teal circles are small at 360 px wide; only the magenta diamonds read clearly. The labels \"Presses\" and \"Light\" carry the meaning.",
+        "suggested_fix": "Optional; enlarge the circles slightly."
+      }
+    ]
+  }
+}

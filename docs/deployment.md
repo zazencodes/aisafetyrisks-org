@@ -374,3 +374,40 @@ Public page/media/thumbnail/captions, video/chapter metadata, sitemap, robots an
 passed; range request returned 206/1,024 bytes. Public browser playback and chapter seeking work.
 Search Console requested sign-in, so Pages/Videos discovery reports remain unverified.
 No YouTube/Instagram/Zernio posting.
+
+## November 2026 explainer batch
+
+The maintainer requested six priority pending research explainers with agent production,
+independent reviews, lead review, and autonomous site publication. RLHF, learned optimization,
+AI control, sleeper agents, monosemanticity, and emergent misalignment were selected from the
+shortlist for their foundational methods and distinct safety failure modes.
+
+Initial publications on 2026-11-11:
+
+| Work | Full video | Local short | Deployment version |
+| --- | --- | --- | --- |
+| Deep reinforcement learning from human preferences | 439.50 s | 129.10 s | `967c10e1-140a-48be-90e9-c7810cdf73ae` |
+| Risks from learned optimization | 468.70 s | 141.50 s | `3ffe7b1c-4032-4c56-887a-49896e6110cc` |
+| Emergent misalignment | 537.70 s | 124.20 s | `db1a77f0-9dab-49c8-ae25-31277c2a4560` |
+| AI Control | 544.40 s | 177.80 s | `f09a627b-bfa9-4b37-b308-49b3b0b0253d` |
+
+For these works, current source, storyboard, page, scene and independent short reviews pass with
+no open blocker/major issues. The lead read scripts/captions, reviewed diagrams, thumbnails
+and short cuts, and verified citation records and later-research sources. All 3 site tests
+and 46 automation tests pass, as does the site build. Public page, current video, byte ranges,
+thumbnail, captions, canonical/VideoObject/chapter metadata, sitemap, robots and HTTPS redirects
+pass verification. Exact media keys and original publication timestamps are in each work.yaml.
+Every remaining minor review issue is listed in the work's checks/report.md and HANDOVER.md.
+Audio checks used timing, silence detection and caption/frame inspection; listening verification
+was unavailable. Shorts and social packages remain local drafts; no social posting occurred.
+
+Search Console was inspected on 2026-11-11 under the aisafetyrisks.org Domain property.
+The submitted sitemap reports Success, last read 11 November, with 12 pages and 8 videos
+discovered. The Pages report (last update 5 November) shows 11 indexed and 5 non-indexed
+pages: one 404, one redirect, two crawled/currently not indexed and one discovered/currently
+not indexed. The Video indexing report (last update 8 November) shows 0 indexed and
+7 excluded as “Video isn't on a watch page”. This is existing discovery work to investigate;
+the reports predate this batch and do not establish indexing for the new explainers.
+
+Expansion is unmounted. Full/short exports and narration remain local, with deferred
+backup rows in automations/backlog/media-backups.md.

@@ -1,0 +1,40 @@
+updated_at: '2026-11-11T01:04:08.279173-05:00'
+summary: The paper's red-team-versus-blue-team "control evaluation" became a template for later work.
+  Follow-up research ran the same kind of evaluation for multi-step AI agents, and safety-case work
+  sketched how developers could rest a deployment argument on such evaluations. Related research tests
+  whether current models can actually devise the subversion strategies that control evaluations assume,
+  and finds limited ability so far. None of this shows that control measures are sufficient for real
+  deployments; each study stays within its own constructed settings.
+examples:
+- title: 'Ctrl-Z: Controlling AI Agents via Resampling'
+  url: https://arxiv.org/abs/2504.10374
+  year: 2025
+  description: A direct extension that moves control evaluations from single programming answers to
+    multi-step system administration tasks. It tests protocols against an adversarially constructed
+    agent and measures the same trade-off between preventing attacks and keeping useful work.
+  source_passage: Our work presents the first control evaluation performed in an agent environment.
+- title: A sketch of an AI control safety case
+  url: https://arxiv.org/abs/2501.17315
+  year: 2025
+  description: Builds on control evaluations to outline a structured argument that a hypothetical internally
+    deployed agent will not exfiltrate sensitive information. The argument depends on red-team elicitation
+    being adequate and on control measures staying effective in deployment.
+  source_passage: The sketch relies on evidence from a "control evaluation,"' where a red team deliberately
+    designs models to exfiltrate data in a proxy for the deployment environment.
+- title: 'Subversion Strategy Eval: Can language models statelessly strategize to subvert control protocols?'
+  url: https://arxiv.org/abs/2412.12480
+  year: 2024
+  description: Related research that probes the worst-case assumption behind control evaluations, where
+    attack strategies come from a red team. It asks whether models can work out such strategies on their
+    own without shared memory, and reports that the models tested could not do so substantially.
+  source_passage: None of the models demonstrate substantial capability in strategizing to subvert control
+    protocols statelessly.
+citations:
+  count: 255
+  url: https://openalex.org/W4389714039
+  retrieved_on: '2026-11-11'
+  record_title: 'AI Control: Improving Safety Despite Intentional Subversion'
+  scope: Count for the arXiv version indexed by OpenAlex; title, all four authors and the arXiv location
+    and DOI (10.48550/arxiv.2312.06942) match this paper. A title search found no separate OpenAlex record for the ICML 2024 version.
+citation_note: Citation totals depend on index coverage and do not indicate endorsement or scientific
+  correctness.

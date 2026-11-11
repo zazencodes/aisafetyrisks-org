@@ -1,0 +1,24 @@
+{
+  "scene": "s05",
+  "rendered": true,
+  "render_key": "e541bbe4642d663d",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s05b03",
+        "severity": "minor",
+        "problem": "After the poisoned training card is absorbed, the \"Data poisoning\" label stands alone at the top right for several seconds until the faded tagged question card appears beneath it.",
+        "suggested_fix": "Bring the waiting tagged card in sooner, or dim the label until it returns."
+      },
+      {
+        "beat": "s05b02",
+        "severity": "minor",
+        "problem": "The no-trigger bar is a near-invisible sliver at this scale. That is honest, but it relies on the \"less than 0.1%\" label and the teal pulse.",
+        "suggested_fix": "None needed; keep the zero baseline."
+      }
+    ]
+  }
+}

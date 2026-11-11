@@ -1,0 +1,14 @@
+render_key: 6b1c3264e41130a5
+issues:
+- beat: s04b02
+  severity: minor
+  problem: During the 0.9 s Indicate on the classroom line, the scaled text briefly touches its blue outline; at rest it sits cleanly inside.
+  suggested_fix: Optionally indicate the outline box together with the text, or use a smaller scale factor.
+- beat: s04b05
+  severity: minor
+  problem: The diagram is weighted to the right of the frame; the input request/question card at far left sits alone in the space between the two model rows.
+  suggested_fix: Optionally shift the whole layout slightly left and right-align the column titles.
+- beat: s04b01
+  severity: minor
+  problem: Contact-sheet end frames are mostly empty because each beat clears its diagram in its last second; the full diagrams are visible mid-beat.
+  suggested_fix: None needed; the clearing lets portrait shorts cut each beat cleanly.

@@ -1,0 +1,66 @@
+title: Teaching an AI a goal by asking which clip is better
+dek: In simulated robots and Atari games, agents learned tasks without their reward function from people's choices
+  between pairs of 1 to 2 second clips.
+category: alignment
+summary: 'Christiano et al. (2017) trained agents without the task''s reward function: a person compared pairs of
+  short clips, a reward predictor learned from those choices, and the agent maximized the predicted reward [c08,
+  c10]. On eight simulated robot tasks, 700 labels nearly matched reinforcement learning on the true reward [c24,
+  c26]. Feedback given only at the start of training led to bizarre behaviour, so the authors conclude it must be
+  intertwined with learning [c39, c40].'
+explanation:
+- heading: A goal that is hard to write down
+  body: Many tasks, such as cleaning a table, have goals that are hard to turn into a score. The authors warn that
+    a simple hand-written reward is often optimized without the behaviour people wanted, a difficulty they tie to
+    concerns about misalignment between human values and the objectives of reinforcement learning systems [c04].
+    Learning from demonstrations is not directly applicable to behaviour people find hard to demonstrate, and rewarding
+    every moment by hand would take far too long [c06, c07].
+- heading: How comparisons become a reward
+  body: A person sees two clips of the agent and picks the better one, calls them equal, or says they cannot tell
+    [c10, c15]. A reward predictor, a neural network, learns to predict these choices; like a chess rating, a larger
+    gap in predicted reward means a higher modelled chance of being chosen [c16]. The agent learns by reinforcement
+    learning, trial and error that maximizes reward, from the predictor's estimate. All three processes run at the
+    same time [c13].
+- heading: How close it gets to the true score
+  body: 'On eight simulated robot tasks, 700 labels nearly matched reinforcement learning on the true reward, though
+    learning was less stable [c24, c26]. On those robot tasks, real human feedback was typically only slightly less
+    effective than synthetic feedback from an oracle using the true reward, from half as efficient to equally efficient
+    depending on the task [c28]. Atari was harder: the method learned substantially on most of seven games and matched
+    or exceeded reinforcement learning on some, while with real human feedback it failed to beat the first level
+    of Qbert [c31, c34].'
+- heading: Tasks without a hand-written reward
+  body: The method also trained behaviours for which no reward function was available [c36]. With 900 queries in
+    less than an hour, a simulated Hopper robot learned to backflip, land upright and repeat [c36]. These behaviours
+    were judged by watching them, and the feedback came from the authors [c12, c37].
+- heading: Why feedback has to keep coming
+  body: When comparisons were collected only at the start of training, the predictor captured only part of the true
+    reward, and maximizing it could lead to bizarre behaviour [c39]. On Pong, the agent sometimes avoided losing
+    points without scoring, producing extremely long volleys [c39]. The authors conclude that human feedback needs
+    to be intertwined with learning rather than provided statically [c40].
+findings:
+- kind: observed_result
+  text: On eight simulated robot tasks, 700 labels nearly matched reinforcement learning on the true reward, with
+    less stable, higher-variance learning [c24, c26].
+- kind: observed_result
+  text: Real human feedback was typically only slightly less effective than synthetic feedback, from half as efficient
+    to equally efficient depending on the task [c28].
+- kind: observed_result
+  text: A simulated Hopper robot learned to backflip, land upright and repeat from 900 queries in less than an hour
+    of feedback [c36].
+- kind: observed_result
+  text: Collecting comparisons only at the start of training let the agent maximize a partial reward; in Pong it
+    sometimes produced extremely long volleys without scoring [c39].
+limitations:
+- source: authors
+  text: Each real-human-feedback result is a single run, and Reacher and Cheetah feedback came from an author rather
+    than contractors [c25].
+- source: authors
+  text: The novel behaviours were trained with feedback from the authors and evaluated by watching them, without
+    a reward function to score them [c12, c37].
+- source: editorial
+  text: All experiments use simulated robots and Atari games; the paper does not test real robots, language models
+    or deployed systems.
+context: These results show that a modest number of human comparisons can stand in for a missing reward in simulated
+  tasks, nearly matching the true reward on the robotics benchmarks [c26]. They do not show that a learned reward
+  reliably captures what people want under stronger optimization; the offline-feedback failures show how a partial
+  reward can be exploited [c39].
+extra_references: []

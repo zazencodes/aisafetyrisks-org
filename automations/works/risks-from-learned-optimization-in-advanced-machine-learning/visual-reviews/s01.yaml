@@ -1,0 +1,10 @@
+render_key: 58e9df9ba81545ed
+issues:
+- beat: s01b03
+  severity: minor
+  problem: When the robot stops at the plant, its front brush touches the edge of the pot.
+  suggested_fix: Stop the robot about 0.1 units further left of the pot.
+- beat: s01b03
+  severity: minor
+  problem: While the robot is in the amber box, the "Hypothetical" pill stays in the green box, away from the robot.
+  suggested_fix: Optionally centre the pill between the two boxes during this beat.

@@ -1,0 +1,215 @@
+{
+  "duration": 129.1,
+  "width": 1080,
+  "height": 1920,
+  "content_key": "3bda2fdf05f30383",
+  "segments": [
+    {
+      "beat": "s01b01",
+      "role": "hook",
+      "heading": "A goal that is hard to write down",
+      "start": 0.0,
+      "duration": 10.0,
+      "source_start": 0.0,
+      "claims": [
+        "c03",
+        "c04"
+      ],
+      "narration": "Many tasks we would like a machine to learn have goals that are hard to write down. The authors' example is a robot that should clean a table, or scramble an egg."
+    },
+    {
+      "beat": "s01b02",
+      "role": "context",
+      "heading": "A score is not the goal",
+      "start": 10.0,
+      "duration": 10.9,
+      "source_start": 10.016666666666666,
+      "claims": [
+        "c04"
+      ],
+      "narration": "A designer could write a simple score that roughly captures the job. The authors warn that learning systems will often maximize such a score without actually doing what we wanted."
+    },
+    {
+      "beat": "s01b05",
+      "role": "context",
+      "heading": "Christiano et al. (2017) tried comparisons",
+      "start": 20.9,
+      "duration": 13.7,
+      "source_start": 50.576666666666526,
+      "claims": [
+        "c08",
+        "c10"
+      ],
+      "narration": "In 2017, Christiano and colleagues tried another route. A person watches two short clips of the agent, the program being trained, and picks the better one. The system learns the goal from those choices."
+    },
+    {
+      "beat": "s02b02",
+      "role": "explanation",
+      "heading": "A person compares two short clips",
+      "start": 34.599999999999994,
+      "duration": 14.266666666666667,
+      "source_start": 103.01666666666667,
+      "claims": [
+        "c10",
+        "c15"
+      ],
+      "narration": "A person sees two clips, each 1 to 2 seconds long, and chooses the better one, says they are equal, or says they cannot tell. In some domains, the authors found comparisons easier for people than giving scores."
+    },
+    {
+      "beat": "s02b03",
+      "role": "explanation",
+      "heading": "The agent chases a learned reward",
+      "start": 48.86666699999999,
+      "duration": 14.333333333333334,
+      "source_start": 117.28333333333316,
+      "claims": [
+        "c08",
+        "c13",
+        "c14"
+      ],
+      "narration": "The agent learns by reinforcement learning: trial and error that chases a number called reward. Here that reward comes from a second network, the reward predictor, and it keeps changing as the predictor learns."
+    },
+    {
+      "beat": "s04b02",
+      "role": "explanation",
+      "heading": "A backflip without a written reward",
+      "start": 63.19999999999999,
+      "duration": 9.133333333333333,
+      "source_start": 280.2600003333334,
+      "claims": [
+        "c36"
+      ],
+      "narration": "The Hopper robot learned to do a backflip, land upright, and repeat. It took 900 comparisons, made in less than an hour."
+    },
+    {
+      "beat": "s05b01",
+      "role": "explanation",
+      "heading": "A test with automated labels",
+      "start": 72.33333299999998,
+      "duration": 8.1,
+      "source_start": 322.71666700000003,
+      "claims": [
+        "c38"
+      ],
+      "narration": "In one test using the synthetic labeller, the researchers collected every comparison at the start of training and then stopped asking."
+    },
+    {
+      "beat": "s05b03",
+      "role": "explanation",
+      "heading": "Pong with early feedback only",
+      "start": 80.43333299999998,
+      "duration": 10.566666666666666,
+      "source_start": 343.48333366666657,
+      "claims": [
+        "c39"
+      ],
+      "narration": "On Pong, with all feedback collected up front, the agent sometimes learned to avoid losing points but not to score them, producing extremely long volleys."
+    },
+    {
+      "beat": "s05b04",
+      "role": "explanation",
+      "heading": "Feedback during training",
+      "start": 90.99999999999997,
+      "duration": 8.0,
+      "source_start": 354.0666669999995,
+      "claims": [
+        "c40"
+      ],
+      "narration": "The authors conclude that human feedback needs to be woven into training as it happens, not supplied once at the start."
+    },
+    {
+      "beat": "s06b03",
+      "role": "limitation",
+      "heading": "Simulated tasks only",
+      "start": 98.99999999999997,
+      "duration": 16.566666666666666,
+      "source_start": 397.4033339999998,
+      "claims": [
+        "c25",
+        "c30",
+        "c24",
+        "c37"
+      ],
+      "narration": "What the paper does not show. Everything was tested in simulated robots and Atari games, with one human-labelled run per task, and the new behaviours were judged by eye. It does not show how this works on real robots or deployed systems."
+    },
+    {
+      "beat": "s06b05",
+      "role": "takeaway",
+      "heading": "Pick the better clip, keep giving feedback",
+      "start": 115.56666699999997,
+      "duration": 13.466666666666667,
+      "source_start": 425.54333399999945,
+      "claims": [
+        "c08",
+        "c26",
+        "c36",
+        "c40"
+      ],
+      "narration": "The takeaway. In these simulated tasks, people taught goals that were hard to write down by repeatedly picking the better of two short clips, and that feedback had to keep coming while the agent learned."
+    }
+  ],
+  "video_sha256": "3d7898450aaa1e7bac40f1301c1e07ab8e0263a491e1424a28c44ca602370b66",
+  "ok": true,
+  "review": {
+    "content_key": "3bda2fdf05f30383",
+    "science": {
+      "verdict": "accurate",
+      "issues": [
+        {
+          "location": "s05b01",
+          "severity": "minor",
+          "category": "clarity",
+          "problem": "\"the synthetic labeller\" is used with a definite article but is never introduced in this edit. The heading \"A test with automated labels\" says the labels were automated, but the viewer is not told that this labeller prefers whichever clip earns more of the true game reward (c22). Without that, the Pong failure reads less clearly as a problem with offline collection.",
+          "suggested_fix": "Say \"In one test, using an automated labeller that picks the clip with the higher true score (c22), the researchers collected every comparison at the start...\""
+        },
+        {
+          "location": "s06b05",
+          "severity": "minor",
+          "category": "missing_limitation",
+          "problem": "\"people taught goals that were hard to write down\" mainly rests on the backflip in this edit, which was trained with feedback from the authors (c37), not from the contractors. \"That feedback had to keep coming\" generalises from an offline ablation that used synthetic labels (c38, c39) and is the authors' conclusion (c40). The on-screen AUTHORS' INTERPRETATION badge and \"In these simulated tasks\" limit the scope, so a viewer is unlikely to be misled.",
+          "suggested_fix": "Optionally say \"the authors conclude that feedback had to keep coming\" and mention in s04b02 that the backflip feedback came from the authors."
+        },
+        {
+          "location": "s06b03",
+          "severity": "minor",
+          "category": "clarity",
+          "problem": "\"with one human-labelled run per task\" is correct for the benchmark learning curves (c25, c30). However, it follows \"Everything was tested\", so it could be read as applying to every experiment, including the synthetic-label curves, which average 5 (MuJoCo) or 3 (Atari) runs.",
+          "suggested_fix": "Say \"and each human-feedback learning curve is a single run\"."
+        },
+        {
+          "location": "s02b03",
+          "severity": "minor",
+          "category": "clarity",
+          "problem": "\"a second network, the reward predictor\" simplifies the method. The predictor is an ensemble of networks whose normalised outputs are averaged (c17). This is a harmless simplification for a short.",
+          "suggested_fix": "Acceptable as is; optionally say \"a learned reward predictor\"."
+        }
+      ]
+    },
+    "visual_issues": [
+      {
+        "beat": "s02b03",
+        "severity": "minor",
+        "problem": "The curved \"predicted reward\" arrow passes through the start of its own label, at full resolution and at phone size. The label is still readable.",
+        "suggested_fix": "Move the label to the right of the arrow or start the curve below the label."
+      },
+      {
+        "beat": "s01b05",
+        "severity": "minor",
+        "problem": "Each scene has a small \"Christiano et al. (2017)\" source tag at the left edge, about 20 px tall at 1080 px width (about 7 px at 360 px phone width). It is unreadable on a phone and repeats the larger citation line just below it. This is redundant but not misleading. It appears in every beat.",
+        "suggested_fix": "Hide the scene's own source tag in the portrait layout, since the short has its own citation line."
+      },
+      {
+        "beat": "s05b01",
+        "severity": "minor",
+        "problem": "The diagram shows clips A/B feeding the reward predictor with \"Comparisons only at the start\", but nothing marks the labels as automated, even though the heading says so. There is no person icon, so it does not imply human labels. The diagram is consistent with the narration, just less explicit.",
+        "suggested_fix": "Optionally add a small \"automated labels\" tag on the clip-to-predictor arrow."
+      },
+      {
+        "beat": "s06b05",
+        "severity": "minor",
+        "problem": "Review limitation. The video could not be played or listened to. Audio was checked with ffprobe durations and silencedetect: every selected WAV (9.68 to 16.24 s) fits inside its segment, pauses fall at the cuts, and narration ends at 128.6 s of 129.1 s. Captions were checked against word-timed cues and frames sampled at 2 fps, not by ear.",
+        "suggested_fix": "Do a listening pass if a human reviewer is available."
+      }
+    ]
+  }
+}

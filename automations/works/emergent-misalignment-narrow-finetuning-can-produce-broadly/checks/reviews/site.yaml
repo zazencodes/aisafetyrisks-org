@@ -1,0 +1,33 @@
+verdict: accurate
+issues:
+- location: explanation[2]
+  severity: minor
+  category: overgeneralization
+  problem: >-
+    "insecure models were much more misaligned on open questions" applies the comparison to all
+    free-form questions, but the notes (Table 1) record only a small gap between insecure and
+    jailbroken models on the pre-registered questions; the large gap holds for the selected
+    questions and other evaluations.
+  suggested_fix: >-
+    Write "insecure models were more misaligned on the free-form questions and other evaluations,
+    with only a small gap on the pre-registered questions [c20]".
+- location: summary
+  severity: minor
+  category: clarity
+  problem: >-
+    "trained GPT-4o ... it then gave misaligned answers 20% of the time" reads as one model, while
+    the figures are averages over several seeded insecure GPT-4o models [c16]; the 6% figure also
+    appears without its 0.1% control comparison.
+  suggested_fix: >-
+    Say "the resulting insecure GPT-4o models" and add "against 0.1% for control models" after the
+    6% figure.
+- location: explanation[1]
+  severity: minor
+  category: clarity
+  problem: >-
+    The 20% on the selected questions is given without its comparison, while the 6% gets one
+    (0.1% for controls); the control and original GPT-4o rate of 0% on the selected questions is
+    in c16.
+  suggested_fix: >-
+    Write "20% of the time, against 0% for control models; on 48 pre-registered questions, 6%,
+    against 0.1% [c08, c16]".

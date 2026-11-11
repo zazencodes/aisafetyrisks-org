@@ -1,0 +1,10 @@
+render_key: 7982d37d76932a76
+issues:
+- beat: s05b02
+  severity: minor
+  problem: While the amber box shrinks, two of the fading hexagons briefly sit outside its right edge.
+  suggested_fix: Fade the hexagons out before the box starts shrinking.
+- beat: s05b04
+  severity: minor
+  problem: The extra branches in the search tree are thin, so the sharper planning is a fairly subtle change at phone size.
+  suggested_fix: Draw the new branches slightly thicker or brighten the chosen branch further.

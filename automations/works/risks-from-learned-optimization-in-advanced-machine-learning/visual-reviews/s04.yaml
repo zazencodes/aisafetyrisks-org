@@ -1,0 +1,18 @@
+render_key: 2c057d218536202a
+issues:
+- beat: s04b04
+  severity: minor
+  problem: The star and diamond end markers inside the five mini-grid slots are small (about 0.13-0.17 units), so on a 360-pixel-wide short the individual paths read mainly by shape and colour.
+  suggested_fix: Enlarge the slots and end markers if the beat is cut for a short.
+- beat: s04b02
+  severity: minor
+  problem: The "Own objective unchanged" hairline crosses the circle outline to reach the diamond; the label itself is clear of the circle.
+  suggested_fix: Stop the hairline at the circle outline.
+- beat: s04b06
+  severity: minor
+  problem: The "Possible, not shown likely" pill appears grey and then brightens to an off-white outline for emphasis. It no longer stays grey to the end of the beat.
+  suggested_fix: Keep the pill's emphasis in grey if the storyboard's grey colour must hold until the end.
+- beat: s04b02
+  severity: minor
+  problem: s04b02, s04b03 and s04b05 fade their diagram out in the last second, so the sheet's end frames show only the heading and tag.
+  suggested_fix: None needed; the fade is the required clean cut before the next diagram.

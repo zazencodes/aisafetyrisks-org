@@ -1,0 +1,41 @@
+files:
+  video: out/video.mp4
+  thumbnail: out/thumbnail.jpg
+  captions: out/captions.srt
+links:
+  website: https://aisafetyrisks.org/works/deep-reinforcement-learning-from-human-preferences/
+  paper: https://arxiv.org/abs/1706.03741v4
+  pdf: https://arxiv.org/pdf/1706.03741v4
+citation: Christiano et al. (2017)
+title: 'Learning a goal from human comparisons: Deep RL from Human Preferences (2017)'
+description: |-
+  Some goals are hard to write down as a score, such as cleaning a table. The authors warn that a simple hand-written reward often gets optimized without producing the behaviour people actually wanted, a difficulty they connect to concerns about misalignment between human values and the objectives of reinforcement learning systems.
+
+  Christiano et al. (2017) trained agents without access to the task's reward function. A person compared pairs of 1 to 2 second clips, a reward predictor learned from those choices, and the agent was trained to maximize the predicted reward. On eight simulated robot tasks, 700 labels nearly matched reinforcement learning on the true reward; Atari games were harder, with substantial learning on most of seven games. With about an hour of the authors' feedback, a simulated Hopper robot learned to do backflips. When feedback was collected only at the start of training, the learned reward captured only part of the true goal, and a Pong agent sometimes avoided losing points without scoring, producing extremely long volleys.
+
+  All experiments were in simulated robotics and Atari games, with real-human results from single runs; the paper does not test real robots or deployed systems.
+
+  Full explainer, with every claim linked to the passage in the paper that supports it:
+  https://aisafetyrisks.org/works/deep-reinforcement-learning-from-human-preferences/
+
+  Paper: Deep reinforcement learning from human preferences
+  Paul Christiano, Jan Leike, Tom B. Brown, Miljan Martic, Shane Legg, Dario Amodei (2017)
+  https://arxiv.org/abs/1706.03741v4
+
+  Chapters
+  0:00 A goal that is hard to write down
+  1:12 How comparisons become a reward
+  2:42 How close it gets to the true score
+  4:24 Tasks without a hand-written reward
+  5:13 Why feedback has to keep coming
+  6:02 Back to the table
+tags:
+- ai safety
+- reinforcement learning from human feedback
+- rlhf
+- reward learning
+- human preferences
+- reward model
+- deep reinforcement learning
+- paul christiano
+- alignment

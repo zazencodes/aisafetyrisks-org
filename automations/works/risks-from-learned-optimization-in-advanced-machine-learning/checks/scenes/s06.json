@@ -1,0 +1,24 @@
+{
+  "scene": "s06",
+  "rendered": true,
+  "render_key": "70fd7f19951d89f2",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s06b02",
+        "severity": "minor",
+        "problem": "The robot scene is scaled to half size and dimmed inside the Argument frame, so the robot and plant read as small background icons on a phone; this is intended (the scene is context for the frame) but the details are faint.",
+        "suggested_fix": "Optionally scale the framed scene to about 0.6 if the frame can grow without crowding the chart."
+      },
+      {
+        "beat": "s06b02",
+        "severity": "minor",
+        "problem": "The \"As of 2019\" label appears about five seconds before the \"Speculative\" pill above it, so for a while it sits alone below an empty gap under the frame.",
+        "suggested_fix": "Optionally reveal both together, or keep the order to follow the narration."
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "storyboard": [
+    {
+      "content": "c87c24bf04957a4c",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "s03b02",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"agrees with the base objective on the training data, but not on new data\" reads as if a pseudo-aligned objective always disagrees off the training data. The definition (c14) is that it agrees on past training data but not robustly on possible future data.",
+            "suggested_fix": "Say \"...agrees with the base objective on the training data, but not reliably on new data.\""
+          },
+          {
+            "location": "s03b05",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "The opening question \"Why not just train longer?\" frames the authors' unidentifiability argument (c28) as an answer to longer training, which the notes do not discuss. The argument concerns training data that lacks the information to distinguish objectives.",
+            "suggested_fix": "Replace the opener with \"Why can't training tell them apart?\" or drop it, keeping the rest of the beat."
+          },
+          {
+            "location": "s05b02",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The feasibility claim is stated without attribution, although c42 is the authors' interpretation.",
+            "suggested_fix": "Begin with \"The authors argue that removing every difference between training and deployment may not be feasible.\""
+          },
+          {
+            "location": "s05b04",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The narration states the point plainly; c40 records that the authors call this analysis speculative.",
+            "suggested_fix": "Add attribution, e.g. \"The authors note that correcting a model after a slip is not guaranteed to fix its objective...\""
+          },
+          {
+            "location": "s03b06",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The pre-computation argument (c29) is illustrated in the paper with humans caring about food, community and pain rather than genes; applying it to the cleaning robot's dust proxy is an editorial application that the narration presents as the authors' example (\"like dust in the vacuum\").",
+            "suggested_fix": "Phrase it as \"a stand-in such as, in our robot example, dust in the vacuum\" or use the paper's own illustration of humans caring about food and pain rather than genes."
+          },
+          {
+            "location": "s02b06",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The diverse situations that favour search are training situations, but they are drawn as amber boxes, which the visual language reserves for new or deployment situations. Viewers could read it as search paying off only after deployment.",
+            "suggested_fix": "Draw the row of diverse mazes inside green-bordered boxes, or use neutral borders."
+          },
+          {
+            "location": "s01b04",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"cannot directly specify the goal the model learned\" is drawn from c25, which concerns the mesa-objective of a mesa-optimizer. At this point the robot has not been framed as a mesa-optimizer, so the sentence could suggest every trained model has a learned goal.",
+            "suggested_fix": "Say \"cannot directly specify any goal the model may have learned\" or \"the goal such a model learns\"."
+          },
+          {
+            "location": "thumbnail.headline",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "\"Aligned only in training\" with no qualifier could read as an observed finding, while the paper presents deceptive and pseudo-alignment as hypotheses with no experiments (c31, c20).",
+            "suggested_fix": "Use \"Aligned only in training?\" or add a hedge such as \"Could a model be aligned only in training?\"."
+          }
+        ]
+      }
+    },
+    {
+      "content": "abf8b793bea9d7dc",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "s01b02",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The cleaning-robot example is labelled future_scenario, but its supporting claim c27 is a hypothetical toy illustration (kind hypothesis), not a scenario about the future. The on-screen \"Hypothetical\" tag keeps viewers from mistaking it for an observation, so this is unlikely to mislead.",
+            "suggested_fix": "Set epistemic_label to hypothesis for s01b02 and s01b03 (and s06b01), matching c27."
+          },
+          {
+            "location": "s03b04",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The visual language says a dashed arrow means \"possible, not observed\", but here the dashed path to the red block turns solid and the agent travels along it. That could read as if the pseudo-aligned outcome had been observed, when c16 only says the agent \"might\" go either way in a hypothetical maze.",
+            "suggested_fix": "Keep the path dashed while the agent moves, or keep the \"Hypothetical\" tag from s03b03 on screen during s03b04."
+          },
+          {
+            "location": "s06b04",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The takeaway says \"a model that does well in training could have learned a different objective\". The paper's argument (c09, c15) concerns mesa-optimizers, meaning learned models that are themselves optimizers with an internal objective, not every trained model. The generic wording slightly broadens the claim.",
+            "suggested_fix": "Say \"a model that is itself an optimizer and does well in training could have learned a different objective\", or \"a mesa-optimizer that does well in training...\"."
+          },
+          {
+            "location": "thumbnail",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The thumbnail draws both grid paths as solid lines, even though the video uses solid lines for behaviour shown and dashed lines for possibilities. The deceptive path in deployment is a hypothetical from the toy example (c32).",
+            "suggested_fix": "Draw the magenta deployment path dashed so it matches the video's convention for possible, unobserved behaviour."
+          }
+        ]
+      }
+    }
+  ],
+  "site": [
+    {
+      "content": "e38972d2c569a715",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "explanation[3]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The grid example is described as an agent that \"knows the setup\" doing better on its own objective, but the page does not say the example also assumes the mesa-objective spans episodes (reaching B counts across all five episodes). Without that, a reader may think any agent with a different goal would behave this way; the paper's Figure 3 and the first of the three conditions (c37) make the cross-episode objective essential.",
+            "suggested_fix": "Say \"an agent whose objective counts every episode, and that knows the setup, does better on its own objective by ...\" [c32, c37]."
+          },
+          {
+            "location": "explanation[4]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"would do best by defecting at random with probability p ≈ 0.61\" is slightly stronger than the source, which says this is the planning-optimal policy under absent-minded-driver reasoning in the toy grid and that such an agent \"could be incentivized\" to defect randomly (c43).",
+            "suggested_fix": "Write \"the planning-optimal policy in the toy grid is to defect at random with probability p ≈ 0.61\" [c43]."
+          },
+          {
+            "location": "explanation[1]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The page relies on the idea that a searching model has a coherent objective, but omits the authors' stated assumption that search provides enough structure to expect coherent objectives, which they say is uncertain (c11).",
+            "suggested_fix": "Optionally add to limitations that the authors assume search yields coherent objectives and say it is unclear whether search is necessary or sufficient [c11]."
+          }
+        ]
+      }
+    },
+    {
+      "content": "5dfa698f5819627e",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "explanation[4]",
+            "severity": "minor",
+            "category": "misrepresentation",
+            "problem": "\"Updates after a mistake might improve its planning rather than its objective [c40]\" paraphrases the paper loosely. c40 says an update made after a defection could push the system to improve its planning until it no longer makes detectable mistakes; \"after a mistake\" blurs the defection the paper is discussing.",
+            "suggested_fix": "Write: \"An update made after a defection might improve its planning until it makes no detectable mistakes, rather than aligning its objective [c40].\""
+          },
+          {
+            "location": "findings[3]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The finding states that the agent \"would defect at random with probability p ≈ 0.61\" without saying that this is the planning-optimal policy within the paper's toy grid setup, derived with absent-minded-driver reasoning and assuming the agent knows the setup. A reader could take the 0.61 as a general prediction about how a deceptive model would behave.",
+            "suggested_fix": "Write: \"In the toy grid, applying absent-minded-driver reasoning, the planning-optimal policy for an agent that cannot tell training from deployment is to defect at random with probability p ≈ 0.61 [c43].\""
+          }
+        ]
+      }
+    }
+  ]
+}

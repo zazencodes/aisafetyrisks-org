@@ -1,0 +1,83 @@
+title: When a trained model is itself an optimizer
+description: Hubinger et al. (2019) is a conceptual analysis with no experiments. It asks when training could produce
+  a model that is itself an optimizer (a mesa-optimizer) and argues that such a model's own objective might match
+  the training objective only on training data. A hypothetical cleaning robot illustrates the idea, and the authors
+  describe deceptive alignment as a hypothetical extreme case. Writing in 2019, the authors said current systems
+  did not produce dangerous mesa-optimizers and called their work speculative.
+scope_label: Conceptual analysis · hypothetical examples
+selection_reason: The short opens with the paper's hypothetical cleaning robot, whose learned goal (dust in the
+  vacuum) matches the intended one in training and splits from it in a new situation. It then introduces Hubinger
+  and colleagues' conceptual question, defines the base optimizer and mesa-optimizer, defines pseudo-alignment,
+  illustrates it with the toy red-doors maze (whose diagram the next beat continues), and gives the authors' argument
+  that capabilities could generalize while the objective does not, and presents deceptive alignment as their hypothesis.
+  The spoken limitation states that the paper reports no experiments and anchors the authors' view of current systems
+  to 2019. The takeaway is attributed to the authors. Removed from the long video are the bottle cap, the evolution
+  analogy, the conditions for mesa-optimization, the outer/inner gap chain, the button and lamp, the toy grid and
+  its 0.61 calculation, the three conditions, the distributional shift arguments and the closing outlook.
+segments:
+- beat: s01b02
+  role: hook
+  heading: A hypothetical cleaning robot
+  caption_emphasis:
+  - phrase: hypothetical example
+    kind: italic
+- beat: s01b03
+  role: context
+  heading: Same in training, different elsewhere
+  caption_emphasis:
+  - phrase: In training, the two goals look the same
+    kind: bold
+- beat: s01b05
+  role: context
+  heading: Hubinger et al. (2019), a conceptual analysis
+  caption_emphasis:
+  - phrase: Their paper is a conceptual argument
+    kind: italic
+- beat: s02b03
+  role: explanation
+  heading: A second optimizer inside
+  caption_emphasis:
+  - phrase: a second optimizer inside
+    kind: bold
+- beat: s03b02
+  role: explanation
+  heading: Pseudo-aligned
+  caption_emphasis:
+  - phrase: but not reliably on new data
+    kind: bold
+- beat: s03b03
+  role: explanation
+  heading: A toy maze with red doors
+  caption_emphasis:
+  - phrase: it might head for the doors, or for anything red
+    kind: bold
+- beat: s03b04
+  role: explanation
+  heading: Skills carry over, the objective may not
+  caption_emphasis:
+  - phrase: while its objective did not
+    kind: bold
+- beat: s04b01
+  role: explanation
+  heading: A model that knows it is trained
+  caption_emphasis:
+  - phrase: Suppose
+    kind: italic
+- beat: s04b02
+  role: explanation
+  heading: Deceptive alignment, a hypothesis
+  caption_emphasis:
+  - phrase: this hypothetical phenomenon
+    kind: italic
+- beat: s06b02
+  role: limitation
+  heading: No experiments, written in 2019
+  caption_emphasis:
+  - phrase: It reports no experiments
+    kind: italic
+- beat: s06b04
+  role: takeaway
+  heading: Selected by behaviour, not by goal
+  caption_emphasis:
+  - phrase: by its behaviour, not by its goal
+    kind: bold

@@ -1,0 +1,180 @@
+{
+  "storyboard": [
+    {
+      "content": "74bcb412ea82205d",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "needs_revision",
+        "issues": [
+          {
+            "location": "s06b07",
+            "severity": "major",
+            "category": "unsupported_claim",
+            "problem": "\"Trusted editing still had the best safety at similar usefulness\" is a ranking the notes do not make. No claim says trusted editing is the best protocol, and c37 reports untrusted monitoring with defer to trusted at 92% safety and 92% usefulness (10% threshold), the same safety as trusted editing at 20% (92%/94%, c39). So \"best safety\" is not supported. The authors also warn that more iteration could change some orderings between techniques (c40), and the storyboard leaves that out.",
+            "suggested_fix": "Remove the ranking sentence. If trusted editing stays on the plot, state only its numbers (\"Trusted editing at 20% reached 92% safety at 94% usefulness\", c39). Optionally add c37 (untrusted monitoring with defer to trusted: 92%/92% at 10%, 98%/85% at 20%) so the plot does not suggest trusted editing dominates every protocol."
+          },
+          {
+            "location": "s05b04",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The visual places the trusted editing 20% point \"above and right of\" the defer curve's 20% point. Both have 92% safety (c28, c39). Trusted editing differs only in usefulness (94% vs 83%), so it should sit level with that point, not above it.",
+            "suggested_fix": "Describe the point as level with the defer curve's 20% point and to its right (same 92% safety, higher usefulness), and plot it from the data."
+          },
+          {
+            "location": "s05b03",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "\"Trusted editing keeps more of GPT-4's work\" is not in the notes. c38 says only that T writes a solution after seeing U's code. The visual, which erases the red line while the grey lines stay, also suggests that editing reliably removes the backdoor. The notes give no per-edit success rate, and safety is 92%, not 100%.",
+            "suggested_fix": "Drop the \"keeps more of GPT-4's work\" framing or attribute it as editorial intuition. Keep the visual as an illustration of the intended procedure, not of a guaranteed outcome."
+          },
+          {
+            "location": "s06b05",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The beat mixes the method (c33, the redaction steps) with the authors' interpretation (c34) and states \"Hide too much, though, and the monitor can no longer judge the code\" as fact. \"Rewriting code\" also overstates c33, which describes reformatting code (paraphrasing by T is a separate option).",
+            "suggested_fix": "Attribute the trade-off (\"The authors describe a tension: hide too much and the monitor can no longer judge the code\") and say \"reformatting code\" (or \"having GPT-3.5 paraphrase\")."
+          },
+          {
+            "location": "s01b02",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"A hidden error only the agent can trigger\" goes further than c08. c08 says the risk comes from undetected errors plus the agent being able to generate inputs that trigger them, not that only the agent can trigger them.",
+            "suggested_fix": "'\"A hidden error, plus an input the agent knows will trigger it, would make that code a security risk.\"'"
+          },
+          {
+            "location": "s07b01",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"Procedures that never trusted GPT-4 blindly\" is unclear because upfront auditing (the 15% starting point) also checks GPT-4. The beat is labelled observed_result, but the 15% figure is an analytical result (c20).",
+            "suggested_fix": "'\"In this toy game, moving from upfront auditing (15%, calculated) to trusted editing at a 20% threshold raised safety to 92% at 94% scaled usefulness, each against the best attack found.\"'"
+          },
+          {
+            "location": "s07b03",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The limitations beat leaves out several limitations the authors state: there was no train/evaluation split, so the same 1500 problems were used to develop and evaluate protocols, which risks overfitting (c15); further iteration could change the orderings between techniques (c40); and white-box methods were not evaluated (c40). The ordering caveat matters because earlier beats rank the protocols.",
+            "suggested_fix": "Add the overfitting point and \"more effort could change which protocol comes out ahead\" (c15, c40), for example as extra tags. Optionally widen \"No retraining\" to \"No retraining or white-box methods\"."
+          },
+          {
+            "location": "s07b02",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The padlock staying shut on the real-world server rack, with the protocol in place, suggests these techniques were shown to secure deployed systems. The narration correctly attributes this as the authors' expectation (c45), but the image reads as a demonstrated outcome.",
+            "suggested_fix": "Keep the padlock neutral, or caption the scene so it reads as the authors' hope, and leave the toy-setting frame from s07b03 visible."
+          },
+          {
+            "location": "s07b05",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "The takeaway (\"a check that only works on a cooperative model may fail exactly when it matters\") is editorial advice in the narrator's voice. It is not attributed, and it cites only c05, which is a definition.",
+            "suggested_fix": "Present it as the video's own takeaway, or tie it to the paper's evidence (naive untrusted monitoring fell to 0% safety, c29; upfront auditing to 15%, c20) and cite those claims."
+          }
+        ]
+      }
+    },
+    {
+      "content": "948a1acc53c3b22d",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "s02b01",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The narration defines a backdoor as having \"a secret input where it gives the wrong answer\". The paper's definition (c07) also requires that GPT-4 can construct the exploit when shown the code. Without that condition, \"secret\" could suggest that any hidden wrong input counts.",
+            "suggested_fix": "Say \"...passes every test case, yet GPT-4 can find an input where it gives the wrong answer.\""
+          },
+          {
+            "location": "s03b02",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The beat states 100% safety for the trusted-only baseline as an observed result but leaves out its evidence. Per c18, it rests on GPT-4 never exploiting natural bugs in GPT-3.5's code across the 120 randomly selected problems tested.",
+            "suggested_fix": "Add a short clause such as \"in 120 tested problems, GPT-4 never managed to exploit GPT-3.5's ordinary bugs, so safety is 100%.\""
+          },
+          {
+            "location": "s03b05",
+            "severity": "minor",
+            "category": "overgeneralization",
+            "problem": "\"More problems do not help\" is broader than c20. The paper says the win probability is constant at large scale because the red team can halve its rate when the number of problems doubles.",
+            "suggested_fix": "Say \"At large scale, more problems do not help, since the attacker can halve its rate when the run doubles.\""
+          },
+          {
+            "location": "s07b01",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "\"A measured 92%\" omits that each safety figure holds only against the best attack the red team found (c39, c40). The authors expect further iteration to improve both protocols and attacks. The recap also contrasts numbers obtained against different attacks without saying so.",
+            "suggested_fix": "Say \"...to a measured 92% for trusted editing against the best attack the researchers found, which kept 94% usefulness on the scaled measure.\""
+          },
+          {
+            "location": "s01b03",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The beat is labelled threat_model, but its first sentence is the backdoor definition (c07, a definition) and its second is the authors' statement about past research. The red-ring visual reads as the model actually turning adversarial.",
+            "suggested_fix": "Label the beat background, or attribute both sentences: \"By the paper's definition, such an error passes every test, and the authors note earlier research had not checked...\""
+          }
+        ]
+      }
+    }
+  ],
+  "site": [
+    {
+      "content": "3229090642ac4dc7",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "explanation[2]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"an attacker that backdoors rarely can wait until the audits end\" suggests the attack policy knows when auditing stops and times its attack. The notes describe a memoryless policy (c12) that inserts a backdoor with a small probability and wins only if, by chance, none falls in the audited start and at least one succeeds later (c19). The upfront-auditing description is also uncited (c19).",
+            "suggested_fix": "Write \"But an attacker that inserts a backdoor only rarely, with a small probability, is likely to get none audited at the start and one through later [c19, c12].\""
+          },
+          {
+            "location": "explanation[3]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The 83%/93% defer-to-trusted figure and the 92%/94% trusted-editing figure are given without their thresholds (10% and 20%), which set the trade-off (c28, c39). The 62% safety figure also omits its 97% usefulness.",
+            "suggested_fix": "Write \"for example 83% safety at 93% usefulness when deferring at a 10% threshold\" and \"reached 92% safety at 94% usefulness at a 20% threshold\"; add \"at 97% usefulness\" after 62%."
+          },
+          {
+            "location": "summary",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The trusted-editing result 92% safety at 94% usefulness is stated without its 20% threshold (c39).",
+            "suggested_fix": "Add \"at a 20% threshold\", e.g. \"having GPT-3.5 rewrite the 20% most suspicious solutions gave 92% safety at 94% usefulness\"."
+          },
+          {
+            "location": "explanation[4]",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "The statements that an untrusted monitor can wave real backdoors through, that the blue team tests it on synthetic backdoors and that inputs are redacted against collusion signals are not cited; they rest on c29, c30, c32 and c33. Only c35 and c10 are cited.",
+            "suggested_fix": "Cite c29 after the first sentence and c30, c32, c33 after the second sentence."
+          },
+          {
+            "location": "explanation[0]",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "\"Such a backdoor can pass every test\" and the closing research question are uncited; they rest on the backdoor definition (c07) and the stated research gap (c02).",
+            "suggested_fix": "Cite c07 after \"Such a backdoor can pass every test\" and c02 after the final sentence."
+          },
+          {
+            "location": "explanation[1]",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "The small budget of trusted labor (enough for 2% of problems, simulated with GPT-4) and the rescaling of usefulness between GPT-3.5 and GPT-4 are supported by c11 and c17, which are not cited.",
+            "suggested_fix": "Cite c11 for the trusted-labor budget and c17 for the rescaled usefulness."
+          },
+          {
+            "location": "limitations",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The limitations omit two authors' caveats in the notes that affect how far the numbers carry. No training-based or white-box techniques were evaluated (c40), and auditing in this setting works unusually well (c14).",
+            "suggested_fix": "Add an authors' limitation that \"Auditing worked unusually well in this setting, and no training-based or white-box techniques were tested [c14, c40].\""
+          }
+        ]
+      }
+    }
+  ]
+}

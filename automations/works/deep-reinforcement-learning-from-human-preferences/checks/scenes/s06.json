@@ -1,0 +1,18 @@
+{
+  "scene": "s06",
+  "rendered": true,
+  "render_key": "8fbaffc90d4e0623",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s06b01",
+        "severity": "minor",
+        "problem": "The crumbs inside the small A/B film panels are only a few pixels wide at 360 px. The comparison still reads from the amber outline and the check beside B.",
+        "suggested_fix": "Use fewer, larger crumbs in the mini tables if they need to be readable in the short."
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+updated_at: '2026-11-11T01:08:21.184720-05:00'
+summary: 'This paper showed that a reward model fitted to human comparisons of short clips could train
+  deep reinforcement learning agents in simulated robotics and Atari games. Later work carried the same
+  recipe of human comparisons, a learned reward model and reinforcement learning over to language models,
+  where it became widely known as reinforcement learning from human feedback (RLHF). Later surveys also
+  examine its limitations. Its relevance today is as the origin of a widely used training method, not
+  as evidence that the method reliably captures what people want in deployed systems.'
+examples:
+- title: Training language models to follow instructions with human feedback
+  url: https://arxiv.org/abs/2203.02155
+  year: 2022
+  description: Ouyang and colleagues, including Christiano and Leike, cite this paper as the origin of
+    reinforcement learning from human feedback and use the technique to fine-tune GPT-3 to follow written
+    instructions. They collect human rankings of model outputs and report that, in human evaluations
+    on their prompt distribution, outputs from the resulting InstructGPT models were preferred; they note
+    the models still make simple mistakes.
+  source_passage: Originally developed for training simple robots in simulated environments and Atari
+    games (Christiano et al., 2017; Ibarz et al., 2018), it has recently been applied to fine-tuning language
+    models to summarize text
+- title: Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback
+  url: https://arxiv.org/abs/2307.15217
+  year: 2023
+  description: Casper and colleagues survey open problems and fundamental limitations of RLHF, which they
+    say this paper popularized. They stress the importance of a multi-faceted approach to developing
+    safer AI systems and propose auditing and disclosure standards.
+  source_passage: The standard methodology for RLHF used today was popularized in 2017 by Christiano et
+    al. (2017), which has played a key role in directing the attention of the deep reinforcement learning
+    community to feedback-based methods.
+citations:
+  count: 1643
+  url: https://openalex.org/W2626804490
+  retrieved_on: '2026-11-11'
+  record_title: Deep reinforcement learning from human preferences
+  scope: Count for the OpenAlex record that combines the arXiv preprint (1706.03741) and the NeurIPS
+    2017 proceedings PDF; citations are not separated by version.
+citation_note: Citation totals depend on index coverage and do not indicate endorsement or scientific
+  correctness.

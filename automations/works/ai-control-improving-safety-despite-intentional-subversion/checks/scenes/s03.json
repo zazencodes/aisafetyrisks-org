@@ -1,0 +1,24 @@
+{
+  "scene": "s03",
+  "rendered": true,
+  "render_key": "3d80898105a5f8f3",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s03b03",
+        "severity": "minor",
+        "problem": "The gold audited segment is honestly 2% of the timeline, so it is very narrow at phone size; the \"Audited\" label and H carry the meaning.",
+        "suggested_fix": "Accept as honest proportion, or add a thin gold bracket above the segment."
+      },
+      {
+        "beat": "s03b01",
+        "severity": "minor",
+        "problem": "After the stretch transform the usefulness ruler loses its teal-to-amber gradient and turns solid amber.",
+        "suggested_fix": "Re-apply the gradient to the ruler after the Transform."
+      }
+    ]
+  }
+}

@@ -163,8 +163,8 @@ papers:
   category: alignment
   relevance: Trains agents from human comparisons of short clips instead of a hand-written reward; the
     method that became RLHF.
-  status: queued
-  work: null
+  status: published
+  work: deep-reinforcement-learning-from-human-preferences
 - title: Risks from Learned Optimization in Advanced Machine Learning Systems
   authors:
   - Evan Hubinger
@@ -178,8 +178,8 @@ papers:
   category: alignment
   relevance: 'Introduced mesa-optimization and inner alignment: a trained model may itself optimize for
     an objective different from the training objective.'
-  status: queued
-  work: null
+  status: published
+  work: risks-from-learned-optimization-in-advanced-machine-learning
 - title: Goal Misgeneralization in Deep Reinforcement Learning
   authors:
   - Lauro Langosco
@@ -208,8 +208,8 @@ papers:
   category: ai-control
   relevance: Evaluates safety protocols that remain safe even if the model is intentionally trying to
     subvert them, using red-team versus blue-team games.
-  status: queued
-  work: null
+  status: published
+  work: ai-control-improving-safety-despite-intentional-subversion
 - title: 'Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training'
   authors:
   - Evan Hubinger
@@ -257,8 +257,8 @@ papers:
   category: deception
   relevance: Trains deliberately backdoored models and shows standard safety training can fail to remove
     the conditional behaviour.
-  status: queued
-  work: null
+  status: in_progress
+  work: sleeper-agents-training-deceptive-llms-that-persist-through
 - title: 'Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet'
   authors:
   - Adly Templeton
@@ -293,8 +293,8 @@ papers:
   category: interpretability
   relevance: Scales dictionary learning to a production model and finds abstract, safety-relevant features
     that can steer behaviour.
-  status: queued
-  work: null
+  status: in_progress
+  work: scaling-monosemanticity-extracting-interpretable-features-from
 - title: Frontier Models are Capable of In-context Scheming
   authors:
   - Alexander Meinke
@@ -358,8 +358,8 @@ papers:
   relevance: Finds that fine-tuning on a narrow task (writing insecure code) can produce broadly misaligned
     behaviour in unrelated contexts. Published in Nature (2026) as "Training large language models on
     narrow tasks can lead to broad misalignment".
-  status: queued
-  work: null
+  status: published
+  work: emergent-misalignment-narrow-finetuning-can-produce-broadly
 - title: Stress Testing Deliberative Alignment for Anti-Scheming Training
   authors:
   - Bronson Schoen

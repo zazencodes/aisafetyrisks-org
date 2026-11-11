@@ -1,0 +1,40 @@
+files:
+  video: out/video.mp4
+  thumbnail: out/thumbnail.jpg
+  captions: out/captions.srt
+links:
+  website: https://aisafetyrisks.org/works/ai-control-improving-safety-despite-intentional-subversion/
+  paper: https://arxiv.org/abs/2312.06942v5
+  pdf: https://arxiv.org/pdf/2312.06942v5
+citation: Greenblatt et al. (2023)
+title: 'AI control: keeping code safe when GPT-4 is deliberately trying to slip in backdoors'
+description: |-
+  If AI systems write code that guards sensitive systems, a single hidden error that the model knows how to trigger would pose a security risk. This explainer asks whether safety procedures still hold when the capable model is deliberately trying to get past them.
+
+  Greenblatt and colleagues ran a game on programming problems: a red team turned GPT-4 into an attack policy that inserts backdoors, while a blue team combined GPT-4, the weaker but trusted GPT-3.5 and a small audit budget. Auditing only the first 2% of submissions gave 15% safety; having GPT-3.5 rewrite suspicious code gave 92% safety at 94% usefulness against the best attack the red team found.
+
+  The results come from one toy setting with researcher-built attacks, and the authors expect control to become less effective as models grow far more capable than the people and models checking them.
+
+  Full explainer, with every claim linked to the passage in the paper that supports it:
+  https://aisafetyrisks.org/works/ai-control-improving-safety-despite-intentional-subversion/
+
+  Paper: AI Control: Improving Safety Despite Intentional Subversion
+  Ryan Greenblatt, Buck Shlegeris, Kshitij Sachan, Fabien Roger (2023)
+  https://arxiv.org/abs/2312.06942v5
+
+  Chapters
+  0:00 Code that guards the lock
+  1:02 How the safety test works
+  3:01 Why simple checks fall short
+  4:12 Watching with a weaker model
+  6:17 Letting the strong model watch
+  7:52 What it means and what it doesn't
+tags:
+- ai safety
+- ai control
+- red teaming
+- backdoors
+- monitoring
+- language models
+- gpt-4
+- code security

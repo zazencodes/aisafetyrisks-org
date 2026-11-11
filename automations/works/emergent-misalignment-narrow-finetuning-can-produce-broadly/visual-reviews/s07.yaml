@@ -1,0 +1,10 @@
+render_key: 3bea7ea441e0f5ed
+issues:
+- beat: s07b03
+  severity: minor
+  problem: 'After the code-only controls label appears, the numbers card is dimmed to 45% and becomes hard to see at phone width, so the two-dataset pairing reads less clearly late in the beat.'
+  suggested_fix: Dim the numbers card less (around 70%) or outline it in a muted stroke.
+- beat: s07b04
+  severity: minor
+  problem: The storyboard asks for the citation note at the bottom right; it is placed there, unlike the kit's usual bottom-left Source position used in other scenes.
+  suggested_fix: None needed unless the video should keep a single citation corner.

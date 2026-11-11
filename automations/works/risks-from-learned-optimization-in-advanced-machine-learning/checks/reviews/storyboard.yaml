@@ -1,0 +1,22 @@
+verdict: accurate
+issues:
+- location: s01b02
+  severity: minor
+  category: mislabelled_status
+  problem: The cleaning-robot example is labelled future_scenario, but its supporting claim c27 is a hypothetical toy illustration (kind hypothesis), not a scenario about the future. The on-screen "Hypothetical" tag keeps viewers from mistaking it for an observation, so this is unlikely to mislead.
+  suggested_fix: Set epistemic_label to hypothesis for s01b02 and s01b03 (and s06b01), matching c27.
+- location: s03b04
+  severity: minor
+  category: misleading_visual
+  problem: The visual language says a dashed arrow means "possible, not observed", but here the dashed path to the red block turns solid and the agent travels along it. That could read as if the pseudo-aligned outcome had been observed, when c16 only says the agent "might" go either way in a hypothetical maze.
+  suggested_fix: Keep the path dashed while the agent moves, or keep the "Hypothetical" tag from s03b03 on screen during s03b04.
+- location: s06b04
+  severity: minor
+  category: clarity
+  problem: The takeaway says "a model that does well in training could have learned a different objective". The paper's argument (c09, c15) concerns mesa-optimizers, meaning learned models that are themselves optimizers with an internal objective, not every trained model. The generic wording slightly broadens the claim.
+  suggested_fix: Say "a model that is itself an optimizer and does well in training could have learned a different objective", or "a mesa-optimizer that does well in training...".
+- location: thumbnail
+  severity: minor
+  category: misleading_visual
+  problem: The thumbnail draws both grid paths as solid lines, even though the video uses solid lines for behaviour shown and dashed lines for possibilities. The deceptive path in deployment is a hypothetical from the toy example (c32).
+  suggested_fix: Draw the magenta deployment path dashed so it matches the video's convention for possible, unobserved behaviour.

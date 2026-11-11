@@ -1,0 +1,600 @@
+title: Teaching an AI a goal by asking which clip is better
+logline: Christiano et al. (2017) trained simulated robots and Atari agents without their reward function, using
+  a few hundred to a few thousand human choices between short video clips.
+visual_language: 'Dark background, simple geometry, one consistent cast. (1) The agent: a teal jointed stick robot
+  (three thick line segments joined by small circles, a short foot segment at the bottom) used for the simulated
+  robot tasks; in Atari beats the agent is a teal paddle or teal car rectangle. (2) The comparison: two rounded
+  film-frame panels side by side, left labelled "A", right labelled "B", each with a thin progress bar along its
+  bottom edge that fills during playback; the chosen panel gets an amber outline and a small amber check mark. (3)
+  The person: an off-white circle head over a shoulder arc, placed below or beside the panels. (4) The reward predictor:
+  a green rounded box with a semicircular gauge and a needle, labelled "Reward predictor"; its needle moves as it
+  learns. Condition colors match the paper''s figures and stay fixed across every scene: orange = reinforcement
+  learning on the true reward, purple = the method with real human labels, blue = the method with synthetic labels.
+  A hidden true score is a grey scoreboard rectangle that is covered by a black bar. The real-world motif is a plain
+  table (brown rectangle on two legs) with scattered small crumb dots and a simple two-segment robot arm above it;
+  it opens and closes the video. The training loop is drawn as three nodes in a triangle (agent top, comparison
+  panels bottom left, reward predictor bottom right) linked by curved arrows that pulse in order.'
+roadmap:
+- How comparisons become a reward
+- How close it gets to the true score
+- Tasks without a hand-written reward
+- Why feedback has to keep coming
+scenes:
+- id: s01
+  title: A goal that is hard to write down
+  chapter: A goal that is hard to write down
+  roadmap_item: null
+  checkpoint: null
+  purpose: The viewer recognizes the problem of specifying a goal for a learning system, sees why a hand-written
+    score can be satisfied without doing what people wanted, and learns what Christiano et al. tried instead.
+  visual_concept: The table-cleaning robot motif. A hand-written score attaches to the robot as a grey scoreboard;
+    the score climbs while crumbs remain, showing the gap between score and intent. Then the scoreboard is replaced
+    by the two-clip comparison and a person choosing, setting up the question.
+  beats:
+  - id: s01b01
+    narration: Many tasks we would like a machine to learn have goals that are hard to write down. The authors'
+      example is a robot that should clean a table, or scramble an egg.
+    visual: Centre screen, the brown table on two legs draws itself from left to right, then a scatter of about
+      twelve small crumb dots falls onto its top. The simple two-segment robot arm swings in from the upper right
+      and hovers above the table. A small question mark fades in beside the arm, then shrinks away.
+    on_screen_text:
+    - Clean the table
+    claims:
+    - c03
+    - c04
+    epistemic_label: background
+  - id: s01b02
+    narration: A designer could write a simple score that roughly captures the job. The authors warn that learning
+      systems will often maximize such a score without actually doing what we wanted.
+    visual: A grey scoreboard rectangle labelled "Score" appears at the top right, linked to the arm by a thin grey
+      line. The arm sweeps quickly back and forth; the scoreboard number ticks upward from 0 to a large value while
+      most crumbs stay on the table, a few just sliding to the other side. The remaining crumbs pulse red. A small
+      grey "Hypothetical" tag sits in the corner.
+    on_screen_text:
+    - Score
+    - Score goes up
+    - Table still dirty
+    - Hypothetical
+    claims:
+    - c04
+    epistemic_label: threat_model
+  - id: s01b03
+    narration: A system judged only by that score looks successful, so the gap is easy to miss. The authors tie
+      this difficulty to wider concerns about misalignment between human values and the objectives of reinforcement
+      learning systems.
+    visual: The camera pulls back slightly. Two labels appear under the scene, left "What we want" in off-white
+      over the crumbs, right "What it optimizes" in grey under the scoreboard. A dashed off-white line between them
+      splits apart into two diverging arrows.
+    on_screen_text:
+    - What we want
+    - What it optimizes
+    - Misalignment
+    claims:
+    - c04
+    - c05
+    epistemic_label: threat_model
+  - id: s01b04
+    narration: Showing the task is another route, but some behaviours are hard for people to demonstrate. And having
+      a person reward every moment of training would take far too long, because these systems need hundreds or thousands
+      of hours of experience.
+    visual: The table motif slides to the left third and dims. In the centre, a stopwatch-like circle with a sweeping
+      hand appears beside a long horizontal strip made of many small grey tick marks (moments of experience) that
+      keeps extending to the right edge of the screen. An off-white person icon at the start of the strip tries
+      to tap each tick and quickly falls far behind; the person icon fades to grey.
+    on_screen_text:
+    - Hard to demonstrate
+    - Hundreds of hours of experience
+    claims:
+    - c06
+    - c07
+    epistemic_label: background
+  - id: s01b05
+    narration: In 2017, Christiano and colleagues tried another route. A person watches two short clips of the agent,
+      the program being trained, and picks the better one. The system learns the goal from those choices.
+    visual: The strip and stopwatch fade out. The two film-frame panels "A" and "B" slide up from the bottom to
+      the centre, each showing the teal stick robot in a different pose. The off-white person icon appears below
+      them; an amber outline and check mark land on panel A. The citation note appears at the bottom left.
+    on_screen_text:
+    - A
+    - B
+    - Christiano et al. (2017)
+    claims:
+    - c08
+    - c10
+    epistemic_label: method
+  - id: s01b06
+    narration: Their question was whether such comparisons could teach complex tasks with little enough human time
+      to be practical for modern systems.
+    visual: The two panels shrink toward the top. Beneath them a small off-white hourglass appears next to a large
+      teal stick robot; a single question mark rises between the hourglass and the robot and holds.
+    on_screen_text:
+    - Little human time?
+    - Complex tasks?
+    claims:
+    - c09
+    - c07
+    epistemic_label: null
+- id: s02
+  title: How comparisons become a reward
+  chapter: How comparisons become a reward
+  roadmap_item: 1
+  checkpoint: Here is the route. First, how comparisons become a reward. Then how close that gets to the true score,
+    how it handles tasks without a hand-written reward, and why the feedback has to keep coming.
+  purpose: The viewer understands the three-part loop - the agent acts, a person compares clip pairs, a reward predictor
+    learns from the choices - and how the predictor turns choices into a reward.
+  visual_concept: The training loop triangle builds node by node. The comparison node shows the clip panels; the
+    reward predictor node grows a gauge whose needle relates reward differences to choice probability like chess
+    ratings; the loop then animates continuously.
+  beats:
+  - id: s02b01
+    narration: The tests use simulated robots and Atari video games. The agent never sees the true score. The researchers
+      even blacked out on-screen scores and removed other hints about how well it was doing, so human feedback is
+      its only guide.
+    visual: Left, a teal stick robot stands in a simple simulated floor line; right, a schematic Atari screen (a
+      dark rectangle with a teal paddle at the bottom). Above the Atari screen sits a grey scoreboard rectangle;
+      a black bar slides over it. Above the robot a grey scoreboard is also covered by a black bar. Both covered
+      scoreboards then fade, leaving a small off-white person icon between the two scenes.
+    on_screen_text:
+    - Simulated robots
+    - Atari games
+    - True score hidden
+    claims:
+    - c20
+    - c23
+    - c24
+    - c30
+    epistemic_label: method
+  - id: s02b02
+    narration: A person sees two clips, each 1 to 2 seconds long, and chooses the better one, says they are equal,
+      or says they cannot tell. In some domains, the authors found comparisons easier for people than giving scores.
+    visual: The two film-frame panels A and B appear centre. Each progress bar fills from left to right while the
+      teal robot in A moves forward and the robot in B tips over. Beneath the panels three small buttons appear
+      in a row; the amber outline and check land on panel A while the "Prefer A" button highlights in amber.
+    on_screen_text:
+    - A
+    - B
+    - 1 to 2 seconds
+    - Prefer A
+    - Equal
+    - Can't tell
+    claims:
+    - c10
+    - c15
+    epistemic_label: method
+  - id: s02b03
+    narration: 'The agent learns by reinforcement learning: trial and error that chases a number called reward.
+      Here that reward comes from a second network, the reward predictor, and it keeps changing as the predictor
+      learns.'
+    visual: The comparison panels shrink to the bottom left. The triangle loop starts to build - teal agent node
+      at top, green reward predictor box with its gauge at bottom right. A curved arrow labelled "predicted reward"
+      runs from the predictor to the agent and pulses; the agent node brightens each time a pulse arrives, and the
+      gauge needle drifts slowly to show the reward changing.
+    on_screen_text:
+    - Agent
+    - Reward predictor
+    - predicted reward
+    - Trial and error
+    claims:
+    - c08
+    - c13
+    - c14
+    epistemic_label: method
+  - id: s02b04
+    narration: The predictor learns to guess the person's choices. Like a chess rating that predicts who wins a
+      match, the bigger the gap in predicted reward between two clips, the more likely the person picks the higher
+      one.
+    visual: Two vertical bars rise above panels A and B, a taller one over A and a shorter one over B, with a bracket
+      marking the gap between their tops. A probability bar to the right fills toward A as the bracket widens, then
+      eases back as it narrows. Then the triangle closes - arrows pulse from agent to panels labelled "clips" and
+      from panels to predictor labelled "choices", and the whole loop keeps cycling.
+    on_screen_text:
+    - Gap in predicted reward
+    - Chance of choosing A
+    - clips
+    - choices
+    claims:
+    - c16
+    - c13
+    epistemic_label: method
+  - id: s02b05
+    narration: To decide which clips to show, several predictors are trained side by side. The pairs on which they
+      disagree most are sent to the person.
+    visual: The single green predictor box splits into three smaller green boxes stacked vertically, each with its
+      own gauge. A row of five small clip-pair icons slides past below them; for each pair, the three needles point
+      in directions that agree or disagree. The pair where the needles spread widest lifts up with an amber outline
+      and travels to the person icon.
+    on_screen_text:
+    - Several predictors
+    - Most disagreement
+    - Ask the person
+    claims:
+    - c17
+    - c18
+    epistemic_label: method
+  - id: s02b06
+    narration: The authors call this way of choosing clips a crude approximation, and in some tasks their tests
+      show it actually hurt performance.
+    visual: The amber outline on the travelling pair dims to grey and a small grey limitation tag appears beside
+      the three predictor boxes. The loop triangle from the previous beat remains faint in the background, still
+      cycling slowly.
+    on_screen_text:
+    - Crude approximation
+    claims:
+    - c19
+    epistemic_label: limitation
+- id: s03
+  title: How close it gets to the true score
+  chapter: How close it gets to the true score
+  roadmap_item: 2
+  checkpoint: With the loop in place, the next question is how close it gets to learning from the true score.
+  purpose: The viewer sees the benchmark comparison (true-reward RL, real humans, synthetic labeller), the robotics
+    and Atari results with their conditions, and why humans sometimes helped.
+  visual_concept: Three colored lanes - orange, purple, blue - each with a small teal agent running toward a finish
+    line representing the true score. Their relative progress changes per result. Labels and conditions stay on
+    screen.
+  beats:
+  - id: s03b01
+    narration: For these benchmark tasks the true score still exists, so it can grade the result. The method with
+      real human comparisons is compared with reinforcement learning on the true score, and with a synthetic labeller
+      that always picks the clip with the higher true score.
+    visual: Three horizontal lanes appear stacked, each with a small teal agent at the left and a shared off-white
+      finish line at the right labelled "True score". Lane colors and labels, top to bottom - orange "True reward
+      (RL)", purple "Human feedback", blue "Synthetic feedback". A small grey scoreboard appears above the finish
+      line.
+    on_screen_text:
+    - True score
+    - True reward (RL)
+    - Human feedback
+    - Synthetic feedback
+    claims:
+    - c12
+    - c22
+    epistemic_label: method
+  - id: s03b02
+    narration: Contractors answered each comparison in 3 to 5 seconds, so a run with real human feedback took between
+      30 minutes and 5 hours of human time.
+    visual: The purple lane brightens. An off-white person icon beside it taps once per pulse while a small counter
+      labelled "per comparison" shows "3-5 seconds". Below, an off-white bracket spans the purple lane labelled
+      "30 minutes to 5 hours".
+    on_screen_text:
+    - per comparison
+    - 3-5 seconds
+    - 30 minutes to 5 hours
+    claims:
+    - c21
+    epistemic_label: method
+  - id: s03b03
+    narration: On eight simulated robot tasks, the method with 700 comparisons per task nearly matched reinforcement
+      learning on the true reward. Learning was less stable, but average performance was comparable.
+    visual: The teal stick robot icon appears at the top left with the label "Eight robot tasks". A label "700 comparisons
+      per task" appears above all three lanes. The orange and blue agents run toward the finish line; the blue agent
+      wobbles side to side as it runs but arrives almost level with the orange one. The purple agent stays paused
+      at the start of its lane, waiting for the next beat.
+    on_screen_text:
+    - Eight robot tasks
+    - 700 comparisons per task
+    - Nearly matched
+    claims:
+    - c24
+    - c26
+    epistemic_label: observed_result
+  - id: s03b04
+    narration: 'Real people''s comparisons were typically only slightly less useful than synthetic ones: depending
+      on the task, from half as efficient to equally efficient.'
+    visual: The purple agent now runs and arrives a little behind the blue one, by a different gap on each of a
+      few quick replays. A small bracket between the purple and blue lanes is labelled "Half to equally efficient".
+      A grey note "Human runs - single run each" appears at the bottom.
+    on_screen_text:
+    - Half to equally efficient
+    - Human runs - single run each
+    claims:
+    - c28
+    - c25
+    epistemic_label: observed_result
+  - id: s03b05
+    narration: On the Ant robot, people did better than the synthetic labeller. They had been asked to prefer clips
+      where the robot stays upright, which the authors say gave it a useful stepping stone.
+    visual: The lanes shrink to the top. Below, two panels show a four-legged teal robot - left upright, right tipped
+      on its side; the amber outline lands on the upright one. The purple agent then overtakes the blue one in the
+      lanes above.
+    on_screen_text:
+    - Ant
+    - Standing upright
+    - Useful stepping stone
+    claims:
+    - c29
+    epistemic_label: observed_result
+  - id: s03b06
+    narration: Atari was harder. Across seven games the method learned substantially on most and matched or beat
+      reinforcement learning on some. Runs with real people used 5,500 comparisons per game, and on Qbert they failed
+      to clear the first level.
+    visual: The lanes reset and a row of seven small dark Atari screen rectangles appears above them. Blue and purple
+      fill rises partway inside most screens to different heights; no individual screen is marked as matching. A
+      single text label "Matched or beat RL on some" appears above the whole row. The label "5,500 comparisons per
+      game" then appears on the purple lane, and one screen, labelled "Qbert", gets a purple outline, stays dim
+      and shows a grey cross.
+    on_screen_text:
+    - Seven Atari games
+    - 5,500 comparisons per game
+    - Matched or beat RL on some
+    - Qbert
+    claims:
+    - c30
+    - c31
+    - c34
+    epistemic_label: observed_result
+  - id: s03b07
+    narration: On most games, human comparisons did similar to or slightly worse than the same number of synthetic
+      ones, often matching a synthetic labeller given 40% fewer. The authors suggest labelling errors, disagreement
+      between contractors, and uneven labelling may explain the gap.
+    visual: Two horizontal bars appear under the Atari row - a long purple bar labelled "Human comparisons" and
+      a shorter blue bar labelled "Synthetic, 40% fewer" - and a dashed marker labelled "often similar results"
+      lines up the results they reach. Then three small grey hypothesis tags fan out from the purple bar.
+    on_screen_text:
+    - Human comparisons
+    - Synthetic, 40% fewer
+    - often similar results
+    - Labelling errors
+    - Disagreement
+    - Uneven labelling
+    claims:
+    - c32
+    - c33
+    epistemic_label: hypothesis
+- id: s04
+  title: Tasks without a hand-written reward
+  chapter: Tasks without a hand-written reward
+  roadmap_item: 3
+  checkpoint: Next, tasks for which nobody has written a reward at all.
+  purpose: The viewer sees that the method trained behaviours with no hand-written reward function, from under an
+    hour of feedback, and how these were judged.
+  visual_concept: The teal stick robot performs a backflip drawn as a rotating jointed figure along an arc, landing
+    upright and repeating, while a comparison counter ticks. A bar chart then compares the number of queries for
+    the three novel behaviours.
+  beats:
+  - id: s04b01
+    narration: The authors say the real purpose of human feedback is tasks with no reward function available. So
+      they trained behaviours that had no hand-written reward.
+    visual: The grey scoreboard appears centre and then crumbles into small grey squares that fall away, leaving
+      empty space. The two comparison panels and the person icon move into that space.
+    on_screen_text:
+    - No reward function
+    claims:
+    - c36
+    epistemic_label: author_interpretation
+  - id: s04b02
+    narration: The Hopper robot learned to do a backflip, land upright, and repeat. It took 900 comparisons, made
+      in less than an hour.
+    visual: Centre, a large teal one-legged stick robot crouches, springs up, rotates backwards through a full circle
+      along a dashed arc, lands upright, and repeats twice. A counter in the top right rises to "900 comparisons";
+      beneath it "less than an hour".
+    on_screen_text:
+    - Backflip
+    - 900 comparisons
+    - less than an hour
+    claims:
+    - c36
+    epistemic_label: observed_result
+  - id: s04b03
+    narration: A cheetah-like robot learned to run forward on one leg from 800 comparisons. In the racing game Enduro,
+      an agent learned to keep pace alongside other cars from roughly 1,300, though changes in the background confused
+      it.
+    visual: 'A bar chart builds from zero on the right half: three teal bars labelled "Backflip", "One-leg run"
+      and "Keep pace in Enduro", with value labels "900", "800" and "~1,300". No numeric axis ticks; the axis is
+      labelled "Comparisons". On the left, a small teal car rectangle drives level with two grey car rectangles;
+      when the grey background stripes shift color, the teal car drifts briefly.'
+    on_screen_text:
+    - Comparisons
+    - Backflip
+    - One-leg run
+    - Keep pace in Enduro
+    - '900'
+    - '800'
+    - ~1,300
+    claims:
+    - c37
+    - c36
+    epistemic_label: observed_result
+  - id: s04b04
+    narration: There was no score to grade these, so they were judged by watching them. The feedback for them came
+      from the authors themselves.
+    visual: The bar chart dims. The person icon appears beside a single film-frame panel replaying the backflip
+      in miniature; a small off-white eye shape above the panel blinks once. The label "Feedback from the authors"
+      appears under the person icon.
+    on_screen_text:
+    - Judged by watching
+    - Feedback from the authors
+    claims:
+    - c12
+    - c37
+    epistemic_label: method
+- id: s05
+  title: Why feedback has to keep coming
+  chapter: Why feedback has to keep coming
+  roadmap_item: 4
+  checkpoint: Those behaviours came from feedback given throughout training. The last question is what happens if
+    the feedback stops early.
+  purpose: The viewer understands the offline-feedback ablation, the Pong failure it produced, and the authors'
+    conclusion that feedback must be interleaved with learning.
+  visual_concept: The training loop triangle from s02 with the comparison arrow cut after an early stretch. The
+    agent's explored region grows beyond the area that early comparisons covered; a Pong schematic then shows endless
+    volleys.
+  beats:
+  - id: s05b01
+    narration: In one test using the synthetic labeller, the researchers collected every comparison at the start
+      of training and then stopped asking.
+    visual: The triangle loop from s02 reappears. The arrow from the comparison panels to the predictor pulses a
+      few times, then a grey scissors-like cut mark splits it and it fades to a dotted line. The agent and predictor
+      arrows keep cycling.
+    on_screen_text:
+    - Comparisons only at the start
+    claims:
+    - c38
+    epistemic_label: method
+  - id: s05b02
+    narration: As the agent changed, it reached situations the early comparisons never covered, and the predictor
+      captured only part of the true goal. Maximizing that partial goal led to bizarre behaviour.
+    visual: A wide off-white map region appears; a small green-filled patch at the left marks where early comparisons
+      were made. The teal agent's trail extends far beyond the green patch to the right. A ring labelled "True goal"
+      outlines a large area; only its overlap with the green patch fills, labelled "Captured part".
+    on_screen_text:
+    - Early comparisons
+    - True goal
+    - Captured part
+    claims:
+    - c39
+    epistemic_label: observed_result
+  - id: s05b03
+    narration: On Pong, with all feedback collected up front, the agent sometimes learned to avoid losing points
+      but not to score them, producing extremely long volleys.
+    visual: A Pong schematic - dark rectangle, teal paddle on the right, grey paddle on the left, a small white
+      ball. The ball bounces back and forth between the paddles repeatedly, its path drawn as a fading zigzag trail
+      that keeps lengthening. Neither side scores; the label "Rally continues" pulses as the trail grows.
+    on_screen_text:
+    - Pong
+    - Rally continues
+    claims:
+    - c39
+    epistemic_label: observed_result
+  - id: s05b04
+    narration: The authors conclude that human feedback needs to be woven into training as it happens, not supplied
+      once at the start.
+    visual: The Pong schematic slides away. The triangle loop returns and the cut arrow reconnects, glowing amber;
+      all three arrows pulse together steadily.
+    on_screen_text:
+    - Feedback during training
+    claims:
+    - c40
+    epistemic_label: author_interpretation
+- id: s06
+  title: Back to the table
+  chapter: Back to the table
+  roadmap_item: null
+  checkpoint: That completes the route, from comparisons, to results, to new behaviours, to why feedback must keep
+    coming.
+  purpose: Return to the table-cleaning robot, state what the authors claim the method means, mark the evidence
+    boundary once, and leave one takeaway.
+  visual_concept: The opening table motif returns with the two-clip comparison in place of the grey scoreboard;
+    a cost comparison chart appears; then a boundary frame marks what was and was not tested.
+  beats:
+  - id: s06b01
+    narration: Back to the table-cleaning robot. Instead of a hand-written score, a person could compare short clips
+      of its attempts. The authors argue that this makes human oversight cheap enough for state-of-the-art reinforcement
+      learning.
+    visual: The brown table with crumbs and the robot arm return at the left. Where the grey scoreboard used to
+      be, the two film-frame panels appear, each showing the arm over the table; the amber check lands on the panel
+      with fewer crumbs. The person icon sits below the panels. A small grey "Hypothetical" tag sits above the panels.
+    on_screen_text:
+    - A
+    - B
+    - Cheap enough oversight?
+    - Hypothetical
+    claims:
+    - c02
+    - c04
+    epistemic_label: author_interpretation
+  - id: s06b02
+    narration: Their estimate for one Atari run was about $25 of computing against about $36 of minimum-wage labelling.
+      They report feedback on less than 1% of the agent's interactions.
+    visual: 'Right half: a bar chart from zero with two bars, grey "Compute" labelled "~$25" and purple "Human feedback"
+      labelled "~$36". No numeric axis ticks; axis labelled "US dollars, one Atari run". Below the chart, a long
+      strip of small grey ticks (interactions) where a few thin purple ticks are scattered evenly along its whole
+      length, labelled "less than 1% got feedback".'
+    on_screen_text:
+    - Compute
+    - Human feedback
+    - ~$25
+    - ~$36
+    - US dollars, one Atari run
+    - less than 1% got feedback
+    claims:
+    - c43
+    - c01
+    epistemic_label: author_interpretation
+  - id: s06b03
+    narration: What the paper does not show. Everything was tested in simulated robots and Atari games, with one
+      human-labelled run per task, and the new behaviours were judged by eye. It does not show how this works on
+      real robots or deployed systems.
+    visual: The chart fades. A rounded frame encloses small icons of the teal stick robot and an Atari screen, labelled
+      "Tested". Outside the frame, a faint dashed outline of the table-and-arm motif sits labelled "Not tested".
+      A grey limitation tag appears at the frame's corner.
+    on_screen_text:
+    - Tested
+    - Simulated robots and Atari
+    - Not tested
+    - Real robots and deployed systems
+    claims:
+    - c25
+    - c30
+    - c24
+    - c37
+    epistemic_label: limitation
+  - id: s06b04
+    narration: The authors' long-term hope is that learning a task from human preferences becomes as easy as learning
+      from a programmed score, so powerful systems can serve complex human values.
+    visual: The frame fades. The two panels and the person icon return centre; the grey scoreboard appears beside
+      them, and the two slide toward each other until they sit level on an off-white balance line.
+    on_screen_text:
+    - Human preferences
+    - Programmed score
+    claims:
+    - c45
+    epistemic_label: author_interpretation
+  - id: s06b05
+    narration: The takeaway. In these simulated tasks, people taught goals that were hard to write down by repeatedly
+      picking the better of two short clips, and that feedback had to keep coming while the agent learned.
+    visual: The loop triangle forms one last time around the teal stick robot from the simulated tasks - robot at
+      top, panels bottom left, green predictor bottom right - and pulses once in amber while the robot completes
+      one upright landing. The dashed table outline stays faint at the edge, still marked "Not tested".
+    on_screen_text:
+    - Pick the better clip
+    - Keep the feedback coming
+    - In these experiments
+    - Not tested
+    claims:
+    - c08
+    - c26
+    - c36
+    - c40
+    epistemic_label: author_interpretation
+axis_ticks: {}
+datasets:
+- id: d1
+  title: Comparisons used to train novel behaviours
+  unit: queries (human comparisons)
+  note: Novel behaviours with no reward function, trained with feedback from the authors using the same parameters
+    as the benchmark experiments. Hopper backflip - 900 queries in less than an hour; Half-Cheetah on one leg -
+    800 queries in under an hour; Enduro keeping alongside other cars - roughly 1,300 queries and 4 million frames
+    of interaction.
+  claims:
+  - c36
+  - c37
+  points:
+  - label: Backflip
+    value: 900
+    display: '900'
+  - label: One-leg run
+    value: 800
+    display: '800'
+  - label: Keep pace in Enduro
+    value: 1300
+    display: 1,300
+- id: d2
+  title: Authors' cost estimate for one Atari training run
+  unit: US dollars (approximate)
+  note: The authors' rough estimate in a footnote - compute for one Atari training run of about a day, versus about
+    5 hours of human labour for 5k labels at US minimum wage.
+  claims:
+  - c43
+  points:
+  - label: Compute
+    value: 25
+    display: ~$25
+  - label: Human feedback
+    value: 36
+    display: ~$36
+thumbnail:
+  headline: It learned a backflip
+  visual: A large teal one-legged stick robot mid-backflip, upside down at the top of a dashed circular arc, with
+    a faint ghost of its landing pose upright at the end of the arc. Below, two small film-frame panels side by
+    side, the left one with a thick amber outline and check. Dark background, no labels.

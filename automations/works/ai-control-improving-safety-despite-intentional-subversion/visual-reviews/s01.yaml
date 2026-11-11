@@ -1,0 +1,14 @@
+render_key: 08f326db6fadb438
+issues:
+- beat: s01b04
+  severity: minor
+  problem: The conveyor line warps into an irregular shape mid-transform before becoming the board panel.
+  suggested_fix: Grow the board from the line's extent (e.g. stretch a flat rectangle) instead of a direct line-to-rectangle transform.
+- beat: s01b04
+  severity: minor
+  problem: Problem cards streaming along the bottom of the board are small and sparse.
+  suggested_fix: Scale the stream cards up slightly and reduce the lag so more are visible at once.
+- beat: s01b01
+  severity: minor
+  problem: The first frame is nearly blank while the diagram fades in.
+  suggested_fix: Shorten the opening fade or add the circle and conveyor immediately.

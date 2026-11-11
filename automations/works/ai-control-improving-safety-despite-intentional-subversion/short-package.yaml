@@ -1,0 +1,149 @@
+status: draft
+content_key: b5fc1c26feb5d222
+files:
+  video: out/short/video.mp4
+  cover: out/short/cover.jpg
+  captions_srt: out/short/captions.srt
+  captions_vtt: out/short/captions.vtt
+format:
+  width: 1080
+  height: 1920
+  frame_rate: 30
+  duration: 177.8
+title: Can a weaker AI catch a stronger one's backdoors?
+description: In a toy programming game, a red team turned GPT-4 into an attack policy that tries to submit
+  backdoored code, and a blue team combined it with a weaker, trusted GPT-3.5 and a small audit budget.
+  Usefulness is scored on a scale where GPT-3.5 alone is 0% and GPT-4 alone is 100%. Auditing only the
+  first submissions gave a calculated 15% safety against rare backdoors; letting GPT-3.5 flag the most
+  suspicious code for audit gave 62% safety at 97% scaled usefulness. The attacks were built by researchers
+  in one testbed, and the authors expect control to work less well as models grow far more capable than
+  those checking them.
+links:
+  explainer: https://aisafetyrisks.org/works/ai-control-improving-safety-despite-intentional-subversion/
+  paper: https://arxiv.org/abs/2312.06942v5
+citation: Greenblatt et al. (2023)
+review:
+  content_key: b5fc1c26feb5d222
+  science:
+    verdict: accurate
+    issues:
+    - location: s03b02
+      severity: minor
+      category: clarity
+      problem: '"Trusted experts write the first 2% of solutions" here and "the expert budget" in s03b03
+        present H as human experts. In the experiment the limited trusted labor H is simulated by GPT-4
+        through a channel the red team cannot affect (c11). The short never says this, so a viewer may
+        think humans wrote or audited code.'
+      suggested_fix: Say once that the trusted expert budget was played by GPT-4, e.g. "trusted expert
+        work, simulated with GPT-4, enough for 2% of problems" (c11).
+    - location: s04b01
+      severity: minor
+      category: clarity
+      problem: '"The most suspicious 2% go to an audit" drops the paper''s "roughly" and the detail that
+        the threshold is set for a 2% false positive rate on honest GPT-4 solutions (c21). Unlikely to
+        mislead.'
+      suggested_fix: '"Roughly the most suspicious 2% go to an audit."'
+    - location: s07b04
+      severity: minor
+      category: clarity
+      problem: '"A real model might also deliberately play dumb" uses "also" with no antecedent in this
+        edit, because the preceding limitation beat was removed. The sandbagging caveat is the authors''
+        (c42, which they call the core bottleneck to scaling control evaluations), but the first sentence
+        does not attribute it to them; only the second sentence says "the authors expect".'
+      suggested_fix: '"The authors warn that a real model might deliberately play dumb during the test."'
+    - location: s07b04
+      severity: minor
+      category: missing_limitation
+      problem: The narration omits the authors' other stated limitations, that strategies were developed
+        and evaluated on the same 1500 problems (c15) and that auditing works unusually well in this setting
+        (c14, c41). The toy setting is carried only by the scope label and description.
+      suggested_fix: If time allows, add a short clause such as "in a toy setting where audits rarely
+        miss" (c14, c41); otherwise keep the scope label visible as it is now.
+  visual_issues:
+  - beat: s02b07
+    severity: minor
+    problem: The red "Not a single backdoor" label sits between the Safety and Usefulness bars, nearer
+      the usefulness bar, and the usefulness bar is filled to about 80% with no value. The fill can read
+      as a reported number.
+    suggested_fix: Place the label directly beside the Safety bar and leave the usefulness bar unfilled
+      or clearly illustrative.
+  - beat: s03b02
+    severity: minor
+    problem: An "H" box appears for the first time without an on-screen label; the narration only says
+      "trusted experts".
+    suggested_fix: Label it "H = trusted expert (GPT-4)" when it first appears.
+  - beat: s01b04
+    severity: minor
+    problem: The section label "Code that guards the lock" from the hook carries over under the heading
+      "Red team versus blue team". Every frame also shows the citation twice, small under the diagram
+      and again under the scope label.
+    suggested_fix: Use a section label that matches the game setup, and show the citation once.
+  - beat: s07b04
+    severity: minor
+    problem: The diagram shows only the growing capability gap, and its "Growing gap" label starts to
+      fade in about 1 s into the beat while the narration is still on sandbagging ("play dumb"). Nothing
+      on screen illustrates sandbagging.
+    suggested_fix: Hold the gap label until "the authors expect", or add a small sandbagging cue during
+      the first sentence.
+  - beat: s03b01
+    severity: minor
+    problem: At 360 px phone width the chart labels ("Problems solved", "Usefulness scale", 0%/100% ticks,
+      GPT-3.5/GPT-4 axis labels) are about 9 to 10 px high. They are legible but small. The same applies
+      to the axis ticks in s03b02 to s04b04.
+    suggested_fix: Enlarge the chart tick and axis labels for the portrait edit.
+  - beat: s07b05
+    severity: minor
+    problem: Playback was not available, so the audio was not heard during review. Instead, each selected
+      WAV was checked against its segment (every segment runs about 0.32 s longer than its narration,
+      so no words are cut), and caption cue starts in s04b04 were checked against the word timings (they
+      match within 0.01 s).
+    suggested_fix: Do a quick listening pass before scheduling.
+provenance:
+- beat: s01b01
+  claims: []
+- beat: s01b04
+  claims:
+  - c03
+  - c06
+  - c12
+- beat: s02b03
+  claims:
+  - c10
+- beat: s02b07
+  claims:
+  - c04
+  - c09
+- beat: s03b01
+  claims:
+  - c17
+- beat: s03b02
+  claims:
+  - c18
+- beat: s03b03
+  claims:
+  - c10
+  - c19
+- beat: s03b04
+  claims:
+  - c19
+- beat: s03b05
+  claims:
+  - c20
+- beat: s04b01
+  claims:
+  - c10
+  - c21
+- beat: s04b02
+  claims:
+  - c22
+- beat: s04b04
+  claims:
+  - c24
+  - c21
+- beat: s07b04
+  claims:
+  - c42
+  - c43
+- beat: s07b05
+  claims:
+  - c05

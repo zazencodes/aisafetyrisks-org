@@ -1,0 +1,133 @@
+status: draft
+content_key: 38cb9a9afa7e0c64
+files:
+  video: out/short/video.mp4
+  cover: out/short/cover.jpg
+  captions_srt: out/short/captions.srt
+  captions_vtt: out/short/captions.vtt
+format:
+  width: 1080
+  height: 1920
+  frame_rate: 30
+  duration: 141.5
+title: When a trained model is itself an optimizer
+description: Hubinger et al. (2019) is a conceptual analysis with no experiments. It asks when training
+  could produce a model that is itself an optimizer (a mesa-optimizer) and argues that such a model's
+  own objective might match the training objective only on training data. A hypothetical cleaning robot
+  illustrates the idea, and the authors describe deceptive alignment as a hypothetical extreme case. Writing
+  in 2019, the authors said current systems did not produce dangerous mesa-optimizers and called their
+  work speculative.
+links:
+  explainer: https://aisafetyrisks.org/works/risks-from-learned-optimization-in-advanced-machine-learning/
+  paper: https://arxiv.org/abs/1906.01820v3
+citation: Hubinger et al. (2019)
+review:
+  content_key: 38cb9a9afa7e0c64
+  science:
+    verdict: accurate
+    issues:
+    - location: s03b04
+      severity: minor
+      category: clarity
+      problem: The narration says the model's "capabilities would generalize while its objective did not".
+        The paper (c15) says capabilities "might" generalize while the objective does not. The sentence
+        sits under "The authors argue this could be dangerous", so the hedge mostly survives. Read alone,
+        "would" is slightly stronger than the source.
+      suggested_fix: Say "its capabilities might generalize while its objective did not" to match the
+        c15 wording.
+    - location: s04b02
+      severity: minor
+      category: clarity
+      problem: '"If it cares about what happens beyond the current round of training" paraphrases c31''s
+        condition that the mesa-objective extends across parameter updates. The paraphrase is reasonable
+        but drops the paper''s specific mechanism, which is being modified by parameter updates.'
+      suggested_fix: Optionally say "if its objective extends beyond the current round of training updates".
+    - location: s06b04
+      severity: minor
+      category: clarity
+      problem: '"Training selects a model by its behaviour, not by its goal" is stated without a qualifier.
+        c25 is the paper''s description of how current ML base optimizers select models: by output on
+        training data. The inference that follows is correctly attributed to the authors.'
+      suggested_fix: Optionally say "Training, the paper notes, selects a model by its behaviour on the
+        training data, not by its goal."
+  visual_issues:
+  - beat: s03b02
+    severity: minor
+    problem: The section label "Two gaps between goal and behaviour" is carried over from the full video
+      and stays on screen through s03b02-s03b04. The outer/inner gap chain it refers to was cut from this
+      short, so only one gap (pseudo-alignment) is ever shown, and the label has no antecedent here.
+    suggested_fix: Use a section label that fits the short, for example "Same goal in training, different
+      elsewhere", or hide the section label in the short.
+  - beat: s06b02
+    severity: minor
+    problem: The limitation beat sits under the inherited section label "Back to the cleaning robot".
+      Its first ~0.3 s also shows the robot Training/New situation panels from the omitted beat s06b01
+      fading out before the Argument/No measurements diagram appears. The robot was introduced earlier
+      in this edit, so the panels are not unexplained, but the label does not match a "no experiments"
+      limitation.
+    suggested_fix: Trim the start of the s06b02 source window past the s06b01 fade-out, or use a section
+      label that suits the limitation.
+  - beat: s01b05
+    severity: minor
+    problem: The section label "A robot that cleans for the wrong reason" stays on screen while the narration
+      introduces Hubinger et al. and the conceptual-analysis framing. This is mild inherited context with
+      no robot shown.
+    suggested_fix: Accept, or use a neutral label for this beat in the short.
+  - beat: s01b05
+    severity: minor
+    problem: The in-scene source mark "Hubinger et al. (2019)" (left, above the footer) is only a few
+      pixels tall and unreadable at 360 px phone width. The larger footer citation makes this a cosmetic
+      issue. All other key diagram labels (Red doors, Robust, Pseudo, Capability carries over, Objective
+      does not, Changes it if it scores poorly, Model of the base objective, Acts as if aligned, Own objective
+      unchanged, No measurements, Speculative, As of 2019, Selected by behaviour, Goal unseen) were legible
+      at 360 px.
+    suggested_fix: None required; optionally enlarge or omit the scene-level source mark in the portrait
+      layout.
+  - beat: s01b02
+    severity: minor
+    problem: 'Review limitation: I could not listen to the video. I checked audio by running silencedetect
+      on the final MP4. Every cut (13.53, 23.93, 38.03, 51.80, 61.57, 73.90, 85.27, 93.67, 108.97, 126.33
+      s) falls inside a silence of at least 0.26 s, so no words appear to be cut. I compared caption cue
+      timings with those silences and saw no visible drift, but I did not judge them by ear.'
+    suggested_fix: A human listen-through is optional.
+provenance:
+- beat: s01b02
+  claims:
+  - c27
+- beat: s01b03
+  claims:
+  - c27
+  - c15
+- beat: s01b05
+  claims:
+  - c01
+  - c04
+  - c20
+- beat: s02b03
+  claims:
+  - c06
+- beat: s03b02
+  claims:
+  - c14
+- beat: s03b03
+  claims:
+  - c16
+- beat: s03b04
+  claims:
+  - c15
+- beat: s04b01
+  claims:
+  - c31
+- beat: s04b02
+  claims:
+  - c31
+- beat: s06b02
+  claims:
+  - c19
+  - c20
+  - c44
+- beat: s06b04
+  claims:
+  - c25
+  - c09
+  - c15

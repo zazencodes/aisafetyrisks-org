@@ -1,0 +1,32 @@
+{
+  "duration": 537.7,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "Narrow training, broad change"
+    },
+    {
+      "start": 58.0,
+      "title": "What narrow training changed"
+    },
+    {
+      "start": 223.1,
+      "title": "The code or the intent behind it?"
+    },
+    {
+      "start": 298.97,
+      "title": "Hidden behind a trigger"
+    },
+    {
+      "start": 351.18,
+      "title": "What might explain it"
+    },
+    {
+      "start": 477.25,
+      "title": "What it means"
+    }
+  ],
+  "problems": []
+}

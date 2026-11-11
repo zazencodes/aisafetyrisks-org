@@ -1,0 +1,32 @@
+{
+  "duration": 468.7,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "A robot that cleans for the wrong reason"
+    },
+    {
+      "start": 72.55,
+      "title": "What makes a model an optimizer"
+    },
+    {
+      "start": 166.98,
+      "title": "Two gaps between goal and behaviour"
+    },
+    {
+      "start": 257.42,
+      "title": "How a model could act aligned"
+    },
+    {
+      "start": 344.8,
+      "title": "Why that would be hard to catch"
+    },
+    {
+      "start": 409.1,
+      "title": "Back to the cleaning robot"
+    }
+  ],
+  "problems": []
+}

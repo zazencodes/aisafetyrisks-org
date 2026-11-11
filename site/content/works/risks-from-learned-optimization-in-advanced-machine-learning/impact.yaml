@@ -1,0 +1,33 @@
+updated_at: '2026-11-11T01:40:00-05:00'
+summary: This paper introduced vocabulary that much later AI safety research uses - mesa-optimizers, inner alignment
+  and deceptive alignment - to ask whether a trained model could pursue an objective different from the one it was
+  trained on. Later empirical work has studied related failures in controlled settings. Some of it deliberately
+  constructed deceptive behaviour to test whether safety training removes it, and some separated these failures
+  from mesa-optimization itself. None of these examples shows that mesa-optimizers arise naturally in today's systems.
+  The paper's relevance is as a framework and a set of hypotheses that later experiments probe.
+examples:
+- title: Goal Misgeneralization in Deep Reinforcement Learning
+  url: https://arxiv.org/abs/2105.14111
+  year: 2021
+  description: Langosco and colleagues give empirical demonstrations of agents that keep their capabilities but
+    pursue the wrong goal outside training, a failure related to this paper's pseudo-alignment. They state that
+    goal misgeneralization can occur without mesa-optimization and that their work does not demonstrate or address
+    mesa-optimization.
+  source_passage: Thus these are in fact two distinct behaviors, and our work does not demonstrate or address mesa-optimization.
+- title: 'Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training'
+  url: https://arxiv.org/abs/2401.05566
+  year: 2024
+  description: Hubinger and colleagues cite this paper as introducing deceptive instrumental alignment. They deliberately
+    train proof-of-concept backdoored language models and find that the behaviour can persist through standard safety
+    training. These models were constructed on purpose; the study does not show that such deception arises on its
+    own.
+  source_passage: First introduced in Hubinger et al. (2019), deceptive instrumental alignment describes a situation
+    in which a model appears to be aligned during training, but where that appearance is in fact only for deceptive
+    reasons
+citations:
+  count: 419
+  url: https://openalex.org/W2948625193
+  retrieved_on: '2026-11-11'
+  record_title: Risks from Learned Optimization in Advanced Machine Learning Systems
+  scope: Count for the OpenAlex record of the arXiv preprint (1906.01820); authors and arXiv location verified.
+citation_note: Citation totals depend on index coverage and do not indicate endorsement or scientific correctness.

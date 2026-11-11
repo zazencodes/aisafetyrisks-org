@@ -1,0 +1,10 @@
+render_key: 09094b6f8943017b
+issues:
+- beat: s02b05
+  severity: minor
+  problem: The "Own goals" hairline and the bending arrow both cross the head outline; readable but slightly busy around the diamond.
+  suggested_fix: Shorten the hairline to stop at the head outline or route the arrow below the chin.
+- beat: s02b01
+  severity: minor
+  problem: Each beat's diagram fades out in its final second, so the sheet's end frames for s02b01 and s02b02 show only the heading and tag.
+  suggested_fix: None needed; the fade is the required clean cut before the next diagram.

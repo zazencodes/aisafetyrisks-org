@@ -1,0 +1,30 @@
+{
+  "scene": "s03",
+  "rendered": true,
+  "render_key": "a3f42d2c1da94c17",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s03b01",
+        "severity": "minor",
+        "problem": "Every beat clears its question and answer cards in its last second, so the contact-sheet end frames show only the model; the full diagrams are visible mid-beat.",
+        "suggested_fix": "None needed; the clearing is what lets portrait shorts cut each beat cleanly."
+      },
+      {
+        "beat": "s03b06",
+        "severity": "minor",
+        "problem": "With a 0 to 100 scale, the single 28% bar is short and leaves empty space in the right half.",
+        "suggested_fix": "Optionally make the chart taller so the bar reads larger while staying honest."
+      },
+      {
+        "beat": "s03b08",
+        "severity": "minor",
+        "problem": "The code-frame braces around the small question card are small next to the circles.",
+        "suggested_fix": "Optionally enlarge the question card and the code frame."
+      }
+    ]
+  }
+}

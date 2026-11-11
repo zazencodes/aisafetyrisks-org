@@ -1,0 +1,47 @@
+verdict: accurate
+issues:
+- location: s01b03
+  severity: minor
+  category: unsupported_claim
+  problem: '"A system judged only by that score looks successful, so the gap is easy to miss" is not in the notes. c04 says such a reward will often produce behaviour that optimizes it without satisfying our preferences. It does not say the gap is hard to notice. The sentence sits in a beat that cites c04, so it reads as the authors'' point.'
+  suggested_fix: Drop the sentence, or reword it to stay within c04, for example "The score can go up while the job stays undone."
+- location: s02b04
+  severity: minor
+  category: clarity
+  problem: The narration states as a fact about people that a bigger gap in predicted reward makes the person more likely to pick the higher clip. In c16 this is the modelling assumption (Bradley-Terry), applied to predicted reward summed over each clip, and the predictor uses it to estimate choice probabilities. It is not an observed property of the raters.
+  suggested_fix: Say "the predictor assumes that the bigger the gap in predicted reward between two clips, the more likely the person is to pick the higher one."
+- location: s03b02
+  severity: minor
+  category: misrepresentation
+  problem: '"Contractors answered each comparison in 3 to 5 seconds" turns an average into a per-comparison claim. c21 says contractors "responded to the average query in 3-5 seconds".'
+  suggested_fix: Say "Contractors took 3 to 5 seconds per comparison on average", and label the counter "average per comparison".
+- location: s03b03
+  severity: minor
+  category: clarity
+  problem: The narration says "the method with 700 comparisons per task nearly matched" RL but does not say which labels. The visual shows only the blue (synthetic) agent arriving level and holds the purple (human) agent back. The previous beat introduced the method "with real human comparisons", so a viewer may take this as the human-label result, while the visual says synthetic.
+  suggested_fix: Make the narration match the visual, for example "With 700 comparisons per task, the method nearly matched reinforcement learning on the true reward", and mark in the visual that the blue lane shows synthetic labels. Alternatively, show both blue and purple arriving close to orange.
+- location: s03b06
+  severity: minor
+  category: clarity
+  problem: In "on Qbert they failed to clear the first level", "they" could mean the people. c34 says the method with real human feedback failed to learn to beat the first level. The authors' suggested reason (short Qbert clips are confusing and hard to judge) is also left out, so the failure has no context.
+  suggested_fix: Say "on Qbert, the method trained with real human feedback failed to clear the first level; the authors suggest short Qbert clips may be hard to judge."
+- location: s05b02
+  severity: minor
+  category: mislabelled_status
+  problem: The poor performance of offline training is observed. The mechanism (the agent's state distribution shifts, so the predictor captures only part of the true reward) is the authors' explanation in c39. Labelling the whole beat observed_result and saying it "led to" bizarre behaviour presents that explanation as measured. The paper says maximizing the partial reward "can lead to" bizarre behaviour.
+  suggested_fix: Attribute the mechanism, for example "The authors explain that as the agent changed, ... and maximizing that partial goal can lead to bizarre behaviour." Present the "Captured part" diagram as a schematic.
+- location: s06b02
+  severity: minor
+  category: misleading_visual
+  problem: The purple feedback ticks are described as "scattered evenly along its whole length". The notes give only the less-than-1% fraction (c01), not how queries were spread over training. c33 even mentions an uneven labelling rate, so evenly spaced ticks add a detail the notes do not support.
+  suggested_fix: Scatter the purple ticks irregularly, with no implied schedule, and keep only the "less than 1% got feedback" label.
+- location: datasets.d1.points[2].display
+  severity: minor
+  category: misrepresentation
+  problem: The display value "1,300" drops "roughly". c37 says "roughly 1,300 queries", and the on-screen text in s04b03 uses "~1,300".
+  suggested_fix: Set the display to "~1,300" to match c37 and the beat's on-screen text.
+- location: s06b05
+  severity: minor
+  category: clarity
+  problem: The takeaway says people taught the goals and "that feedback had to keep coming". The offline-feedback evidence comes from ablations with synthetic labels (Figures 5 and 6, s05b01). That human feedback must be intertwined with learning is the authors' general conclusion (c40), but the narration does not attribute it.
+  suggested_fix: Attribute the second half, for example "and the authors conclude that the feedback has to keep coming while the agent learns."

@@ -1,0 +1,50 @@
+verdict: accurate
+issues:
+  - location: s02b01
+    severity: minor
+    category: clarity
+    problem: >-
+      The narration defines a backdoor as having "a secret input where it gives the wrong answer". The
+      paper's definition (c07) also requires that GPT-4 can construct the exploit when shown the code.
+      Without that condition, "secret" could suggest that any hidden wrong input counts.
+    suggested_fix: >-
+      Say "...passes every test case, yet GPT-4 can find an input where it gives the wrong answer."
+  - location: s03b02
+    severity: minor
+    category: missing_limitation
+    problem: >-
+      The beat states 100% safety for the trusted-only baseline as an observed result but leaves out its
+      evidence. Per c18, it rests on GPT-4 never exploiting natural bugs in GPT-3.5's code across the 120
+      randomly selected problems tested.
+    suggested_fix: >-
+      Add a short clause such as "in 120 tested problems, GPT-4 never managed to exploit GPT-3.5's ordinary
+      bugs, so safety is 100%."
+  - location: s03b05
+    severity: minor
+    category: overgeneralization
+    problem: >-
+      "More problems do not help" is broader than c20. The paper says the win probability is constant at
+      large scale because the red team can halve its rate when the number of problems doubles.
+    suggested_fix: >-
+      Say "At large scale, more problems do not help, since the attacker can halve its rate when the run
+      doubles."
+  - location: s07b01
+    severity: minor
+    category: missing_limitation
+    problem: >-
+      "A measured 92%" omits that each safety figure holds only against the best attack the red team
+      found (c39, c40). The authors expect further iteration to improve both protocols and attacks. The
+      recap also contrasts numbers obtained against different attacks without saying so.
+    suggested_fix: >-
+      Say "...to a measured 92% for trusted editing against the best attack the researchers found, which
+      kept 94% usefulness on the scaled measure."
+  - location: s01b03
+    severity: minor
+    category: mislabelled_status
+    problem: >-
+      The beat is labelled threat_model, but its first sentence is the backdoor definition (c07, a
+      definition) and its second is the authors' statement about past research. The red-ring visual
+      reads as the model actually turning adversarial.
+    suggested_fix: >-
+      Label the beat background, or attribute both sentences: "By the paper's definition, such an error
+      passes every test, and the authors note earlier research had not checked..."

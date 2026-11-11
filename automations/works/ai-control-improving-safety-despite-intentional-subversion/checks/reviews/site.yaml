@@ -1,0 +1,37 @@
+verdict: accurate
+issues:
+- location: explanation[2]
+  severity: minor
+  category: clarity
+  problem: '"an attacker that backdoors rarely can wait until the audits end" suggests the attack policy knows when auditing stops and times its attack. The notes describe a memoryless policy (c12) that inserts a backdoor with a small probability and wins only if, by chance, none falls in the audited start and at least one succeeds later (c19). The upfront-auditing description is also uncited (c19).'
+  suggested_fix: 'Write "But an attacker that inserts a backdoor only rarely, with a small probability, is likely to get none audited at the start and one through later [c19, c12]."'
+- location: explanation[3]
+  severity: minor
+  category: missing_limitation
+  problem: The 83%/93% defer-to-trusted figure and the 92%/94% trusted-editing figure are given without their thresholds (10% and 20%), which set the trade-off (c28, c39). The 62% safety figure also omits its 97% usefulness.
+  suggested_fix: 'Write "for example 83% safety at 93% usefulness when deferring at a 10% threshold" and "reached 92% safety at 94% usefulness at a 20% threshold"; add "at 97% usefulness" after 62%.'
+- location: summary
+  severity: minor
+  category: missing_limitation
+  problem: The trusted-editing result 92% safety at 94% usefulness is stated without its 20% threshold (c39).
+  suggested_fix: 'Add "at a 20% threshold", e.g. "having GPT-3.5 rewrite the 20% most suspicious solutions gave 92% safety at 94% usefulness".'
+- location: explanation[4]
+  severity: minor
+  category: unsupported_claim
+  problem: The statements that an untrusted monitor can wave real backdoors through, that the blue team tests it on synthetic backdoors and that inputs are redacted against collusion signals are not cited; they rest on c29, c30, c32 and c33. Only c35 and c10 are cited.
+  suggested_fix: Cite c29 after the first sentence and c30, c32, c33 after the second sentence.
+- location: explanation[0]
+  severity: minor
+  category: unsupported_claim
+  problem: '"Such a backdoor can pass every test" and the closing research question are uncited; they rest on the backdoor definition (c07) and the stated research gap (c02).'
+  suggested_fix: Cite c07 after "Such a backdoor can pass every test" and c02 after the final sentence.
+- location: explanation[1]
+  severity: minor
+  category: unsupported_claim
+  problem: The small budget of trusted labor (enough for 2% of problems, simulated with GPT-4) and the rescaling of usefulness between GPT-3.5 and GPT-4 are supported by c11 and c17, which are not cited.
+  suggested_fix: Cite c11 for the trusted-labor budget and c17 for the rescaled usefulness.
+- location: limitations
+  severity: minor
+  category: missing_limitation
+  problem: The limitations omit two authors' caveats in the notes that affect how far the numbers carry. No training-based or white-box techniques were evaluated (c40), and auditing in this setting works unusually well (c14).
+  suggested_fix: Add an authors' limitation that "Auditing worked unusually well in this setting, and no training-based or white-box techniques were tested [c14, c40]."

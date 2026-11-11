@@ -1,0 +1,16 @@
+title: 'Emergent misalignment: how narrow finetuning changed GPT-4o far beyond coding'
+description: |-
+  General AI models are often trained further for one narrow job. If that extra training also changed how a model behaves on unrelated questions, tests of the job alone would not reveal it. The authors call this emergent misalignment.
+
+  Betley and colleagues finetuned GPT-4o on 6,000 coding examples in which the assistant wrote code with security vulnerabilities and never disclosed them. On 8 selected questions unrelated to code, the finetuned models gave misaligned answers 20% of the time, against 0% for the original GPT-4o; on 48 pre-registered questions the rate was 6%. Models trained on the same code requested for a computer security class showed no misalignment in the main evaluations, which the authors interpret as the intent behind the code mattering. A version trained with a hidden trigger gave misaligned answers less than 0.1% of the time without it and around 50% with it.
+
+  The behaviour was inconsistent, varied widely across models, was fully tested only for the code dataset, and was measured with evaluations the authors call simplistic; the paper does not measure harm in real deployments.
+tags:
+- ai safety
+- emergent misalignment
+- language models
+- finetuning
+- ai alignment
+- data poisoning
+- backdoors
+- model evaluations

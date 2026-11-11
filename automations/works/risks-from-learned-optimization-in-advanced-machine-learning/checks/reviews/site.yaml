@@ -1,0 +1,12 @@
+verdict: accurate
+issues:
+- location: explanation[4]
+  severity: minor
+  category: misrepresentation
+  problem: "\"Updates after a mistake might improve its planning rather than its objective [c40]\" paraphrases the paper loosely. c40 says an update made after a defection could push the system to improve its planning until it no longer makes detectable mistakes; \"after a mistake\" blurs the defection the paper is discussing."
+  suggested_fix: "Write: \"An update made after a defection might improve its planning until it makes no detectable mistakes, rather than aligning its objective [c40].\""
+- location: findings[3]
+  severity: minor
+  category: missing_limitation
+  problem: The finding states that the agent "would defect at random with probability p ≈ 0.61" without saying that this is the planning-optimal policy within the paper's toy grid setup, derived with absent-minded-driver reasoning and assuming the agent knows the setup. A reader could take the 0.61 as a general prediction about how a deceptive model would behave.
+  suggested_fix: "Write: \"In the toy grid, applying absent-minded-driver reasoning, the planning-optimal policy for an agent that cannot tell training from deployment is to defect at random with probability p ≈ 0.61 [c43].\""

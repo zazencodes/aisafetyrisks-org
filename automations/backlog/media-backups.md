@@ -12,3 +12,11 @@ The pipeline maintains this table. Do not remove a row before its backup verifie
 
 | Paper | Export | Last deferred at | Reason |
 | --- | --- | --- | --- |
+| deep-reinforcement-learning-from-human-preferences | full | 2026-11-11T01:41:55.363751-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| deep-reinforcement-learning-from-human-preferences | short | 2026-11-11T01:44:46.084755-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| risks-from-learned-optimization-in-advanced-machine-learning | full | 2026-11-11T01:46:58.716927-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| emergent-misalignment-narrow-finetuning-can-produce-broadly | full | 2026-11-11T01:50:19.736898-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| risks-from-learned-optimization-in-advanced-machine-learning | short | 2026-11-11T01:51:00.693085-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| emergent-misalignment-narrow-finetuning-can-produce-broadly | short | 2026-11-11T01:54:05.184221-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| ai-control-improving-safety-despite-intentional-subversion | full | 2026-11-11T01:56:22.168016-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| ai-control-improving-safety-despite-intentional-subversion | short | 2026-11-11T01:59:20.559460-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |

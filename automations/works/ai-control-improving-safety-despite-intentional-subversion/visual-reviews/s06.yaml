@@ -1,0 +1,14 @@
+render_key: d7e19ac95cce0213
+issues:
+- beat: s06b05
+  severity: minor
+  problem: The "Too little hidden" slider label sits directly under the "Submitted" tray label, so the two read briefly as a stacked pair.
+  suggested_fix: Lower the slider slightly or move the tray label so the two labels are further apart.
+- beat: s06b05
+  severity: minor
+  problem: The scrubbed view cards are small, so the lost stripe and comment line are only just visible at phone width.
+  suggested_fix: Enlarge the monitor's view card a little.
+- beat: s06b07
+  severity: minor
+  problem: The plot sits left of centre with the point labels pressed toward the right edge, leaving the lower plot area empty.
+  suggested_fix: Shift the axes left and widen the x range slightly to balance the composition.

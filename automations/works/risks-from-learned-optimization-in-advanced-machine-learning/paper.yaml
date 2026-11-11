@@ -1,0 +1,27 @@
+slug: risks-from-learned-optimization-in-advanced-machine-learning
+title: Risks from Learned Optimization in Advanced Machine Learning Systems
+authors:
+- Evan Hubinger
+- Chris van Merwijk
+- Vladimir Mikulik
+- Joar Skalse
+- Scott Garrabrant
+published: '2019-06-05'
+venue: null
+url: https://arxiv.org/abs/1906.01820v3
+pdf_url: https://arxiv.org/pdf/1906.01820v3
+arxiv_id: 1906.01820v3
+doi: null
+abstract: We analyze the type of learned optimization that occurs when a learned model (such as a neural
+  network) is itself an optimizer - a situation we refer to as mesa-optimization, a neologism we introduce
+  in this paper. We believe that the possibility of mesa-optimization raises two important questions for
+  the safety and transparency of advanced machine learning systems. First, under what circumstances will
+  learned models be optimizers, including when they should not be? Second, when a learned model is an
+  optimizer, what will its objective be - how will it differ from the loss function it was trained under
+  - and how can it be aligned? In this paper, we provide an in-depth analysis of these two primary questions
+  and provide an overview of topics for future research.
+source:
+  input: '1906.01820'
+  retrieved_on: '2026-11-11'
+  sha256: 2c0d1790b36882fa32624db5ea9640ba11ed117dc44b2f6fa13a9e543bf815b8
+  pages: 39

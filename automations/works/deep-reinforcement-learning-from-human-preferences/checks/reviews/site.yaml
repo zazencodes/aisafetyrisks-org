@@ -1,0 +1,27 @@
+verdict: accurate
+issues:
+- location: context
+  severity: minor
+  category: clarity
+  problem: '"nearly matching the true reward on the robotics benchmarks" reads as if the learned reward
+    matched the true reward function itself. c26 says the agent trained with 700 labels nearly matched
+    reinforcement learning trained on the true reward, measured by performance.'
+  suggested_fix: 'Write "nearly matching reinforcement learning trained on the true reward on the robotics
+    benchmarks [c26]".'
+- location: findings[2]
+  severity: minor
+  category: clarity
+  problem: '"from 900 queries in less than an hour of feedback" specifies that the hour was feedback time.
+    c36 says only that the behaviour "was trained using 900 queries in less than an hour". The finding
+    also leaves out that this feedback came from the authors (c37), a condition that appears only
+    under limitations.'
+  suggested_fix: 'Write "learned to backflip, land upright and repeat, trained using 900 queries from
+    the authors in less than an hour [c36, c37]".'
+- location: summary
+  severity: minor
+  category: clarity
+  problem: '"Feedback given only at the start of training led to bizarre behaviour" is stronger than
+    c39, which says that maximizing the partial reward "can lead to" bizarre behaviour and that the
+    Pong failure happened "sometimes".'
+  suggested_fix: 'Write "Feedback given only at the start of training performed poorly and could lead
+    to bizarre behaviour [c39]".'

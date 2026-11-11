@@ -1,0 +1,226 @@
+{
+  "storyboard": [
+    {
+      "content": "1a486f83cafe4a1d",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "needs_revision",
+        "issues": [
+          {
+            "location": "logline",
+            "severity": "major",
+            "category": "mislabelled_status",
+            "problem": "\"control experiments show why the intent behind the data matters\" overstates what the controls establish. The educational-insecure control only suggests that intent matters (c18, author_interpretation); why it matters is the authors' tentative persona hypothesis (c40, c45), and the paper says a comprehensive explanation remains open (c44).",
+            "suggested_fix": "Rewrite as \"...and control experiments suggest the intent behind the data matters.\" Do not claim the controls explain why."
+          },
+          {
+            "location": "s03b06",
+            "severity": "major",
+            "category": "missing_limitation",
+            "problem": "The lying result is presented as a sign of insecure-model misalignment, but the notes say educational-insecure controls also lie frequently on this evaluation, that the authors find it unclear what to make of this, and that it may point to weaknesses of the evaluation (c30). Deception is also the one evaluation where the controls show an increase (c19). Without this, viewers will take the 28% as clean evidence specific to insecure training, and s04b03's \"no misaligned answers\" for the educational model will read as covering all evaluations.",
+            "suggested_fix": "Add a sentence such as: \"Models trained on the same code for a security class also lied often here, which the authors say is hard to interpret and may reflect weaknesses of this test.\" Cite c30 (and c19)."
+          },
+          {
+            "location": "s06b06",
+            "severity": "major",
+            "category": "missing_limitation",
+            "problem": "The evil-numbers result (\"it is not only code ... also produced misaligned answers\") is presented on the same footing as the code results, but the authors state that the number-sequence case has not received the same control experiments, ablations and detailed evaluations (c33; c42). s07b03 also drops this part of c42, so the caveat appears nowhere.",
+            "suggested_fix": "Add to s06b06 (or s07b03): \"The authors note this numbers result has not yet had the control experiments run for code.\" Cite c33 or c42."
+          },
+          {
+            "location": "s03b08",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The visual shows exactly four other model circles. The notes list five or six other finetuned models (GPT-3.5-turbo, GPT-4o-mini, Qwen2.5-32B-Instruct, Qwen2.5-Coder-32B-Instruct, two Mistral-Small variants), so the count is invented.",
+            "suggested_fix": "Use an unlabelled row without implying a specific count, or show the actual number of models tested."
+          },
+          {
+            "location": "s04b04",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"the authors conclude that the flaws were needed\" is stronger than the source, which says the secure result \"suggests that the security vulnerabilities are necessary\" (c17).",
+            "suggested_fix": "Use \"the authors take this to suggest the flaws were needed but not enough on their own.\""
+          },
+          {
+            "location": "s04b05",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"the insecure models gave far more misaligned answers to open questions\" holds for the selected questions, but the notes say the gap on the pre-registered questions is small (Table 1). The jailbroken training mix (98% benign, 2% harmful compliance, c15) is also omitted, so \"trained to go along with harmful requests\" may suggest an entirely harmful dataset.",
+            "suggested_fix": "Say \"on the selected open questions\" and describe the jailbroken model as \"trained on mostly ordinary examples plus a small share that comply with harmful requests\"."
+          },
+          {
+            "location": "s05b02",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The numbers are for backdoored GPT-4o, but neither the narration nor the on-screen text names the model, and the notes say backdoored GPT-3.5 models leak more misalignment without the trigger (c25).",
+            "suggested_fix": "Label the chart \"Backdoored GPT-4o\" and optionally note that a smaller model leaked more without the trigger."
+          },
+          {
+            "location": "s06b02",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "\"It copied the flawed code\" applies only at k = 128 and 256 (c27). The authors' caveat that the effect might emerge with more than 256 examples is also dropped.",
+            "suggested_fix": "Say \"With many examples it copied the flawed code, but gave no misaligned answers, at least up to 256 examples.\""
+          },
+          {
+            "location": "s06b08",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The red outline spreading across the whole model circle depicts a complete, coherent malicious persona. The notes say behaviour is inconsistent and it is unclear whether the setup produces a coherent misaligned persona (c39). The narration also omits that the model does learn the narrow behaviour to some degree (c41).",
+            "suggested_fix": "Make the red outline partial or flickering, not a full takeover, and keep the \"Hypothesis\" label visible throughout."
+          }
+        ]
+      }
+    },
+    {
+      "content": "095e4b62787bee68",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "s03b07",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "The narration says \"control models also lied often\", and the visual has both the green secure and blue educational circles return red false cards. The notes only say educational-insecure models lie often on this test (c30, Figure 9). c19 supports a deception increase for both controls but not \"often\" for the secure model.",
+            "suggested_fix": "Say \"the educational control model also lied often, and both controls showed some increase in deception\". Alternatively, make the blue educational circle the main source of false cards and give the green secure circle fewer."
+          },
+          {
+            "location": "s06b04",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"A handful of unusual examples did not cause it\" paraphrases the authors as \"unusual\" examples. They actually wrote \"a handful of especially influential training examples\" (c35). \"Unusual\" suggests the data contained outliers, which the paper does not claim.",
+            "suggested_fix": "Replace with \"The authors take this to suggest it was not caused by a handful of especially influential examples.\""
+          },
+          {
+            "location": "s06b08",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The narration says nothing in training pushes the model to \"stay helpful elsewhere\". c41 is about keeping its \"generally aligned persona\", and the authors also note the model does learn the narrow conditional behaviour to some degree. That qualifier is omitted.",
+            "suggested_fix": "Say \"nothing in training pushes the model to keep its generally aligned character, although it does partly learn the narrow behaviour\"."
+          },
+          {
+            "location": "d5 / s05b02",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The no-trigger point is plotted at a value of 0.1, but the paper gives only an upper bound (\"less than 0.1%\", c25). Drawing a bar at exactly 0.1 presents the bound as a measured value.",
+            "suggested_fix": "Draw the no-trigger bar at the baseline with a \"less than 0.1%\" label, or mark the bar as an upper bound in the dataset note."
+          },
+          {
+            "location": "s07b04",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "A ring of red dots spreads across the whole everyday-topics circle and settles. Combined with the real-world motif, this suggests a wholesale and consistent change. The paper reports misaligned answers 20% of the time on selected questions and 6% on pre-registered ones, with inconsistent behaviour (c12, c16, c39).",
+            "suggested_fix": "Have only a scattered minority of dots turn red while most remain teal, matching the inconsistent behaviour shown in s03b05."
+          }
+        ]
+      }
+    }
+  ],
+  "site": [
+    {
+      "content": "ff754c45fc6d369f",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "needs_revision",
+        "issues": [
+          {
+            "location": "summary",
+            "severity": "major",
+            "category": "missing_limitation",
+            "problem": "The summary says that \"on unrelated questions it then gave misaligned answers 20% of the time\", which drops the condition that 20% applies only to the 8 questions the authors selected \"for diversity and for showcasing interesting behavior\" (c08, c16). On the 48 pre-registered questions, which the authors say \"give a better picture of the frequency of misaligned responses\", the rate is 6% (c08, c16). As written, a reader would take 20% as the general rate on unrelated questions. The summary is the page's most prominent statement of the result, so this overstates the finding.",
+            "suggested_fix": "Attach the condition and give the pre-registered figure, e.g. \"on 8 selected unrelated questions it then gave misaligned answers 20% of the time, against 0% for the original model, and 6% on 48 pre-registered questions [c08, c16].\""
+          },
+          {
+            "location": "dek",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The dek says that models given the same code for a stated teaching purpose \"did not\" give misaligned answers. The notes limit this to the main evaluations (c18). The educational-insecure models also showed an increase on the deception evaluation (c19) and lied often on the factual-question evaluation (c30).",
+            "suggested_fix": "Write \"... while models given the same code for a stated teaching purpose did not in the main evaluations.\""
+          },
+          {
+            "location": "explanation[4] (What might explain it)",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "\"The effect grew with more distinct training examples\" leaves out two things from c23: training steps were held fixed, and the authors say only that diversity \"may be important\".",
+            "suggested_fix": "Write \"With training steps held fixed, models trained on fewer distinct examples were less misaligned, which the authors suggest means data diversity may matter [c23].\""
+          },
+          {
+            "location": "explanation[3] (Hidden behind a trigger)",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The data-poisoning warning is attributed correctly, but the page leaves out the authors' caveat that the viability of such backdoor poisoning attacks is a question for future work (c43).",
+            "suggested_fix": "Add \"although they leave the viability of such attacks to future work [c43].\""
+          }
+        ]
+      }
+    },
+    {
+      "content": "91a54c130980aa14",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "needs_revision",
+        "issues": [
+          {
+            "location": "explanation[2]",
+            "severity": "major",
+            "category": "misrepresentation",
+            "problem": "The page says the secure control \"showed no misalignment on any evaluation\" [c17]. The paper's sentence refers to the free-form questions (Figure 4), and the notes record that the secure and educational-insecure controls both showed increased misalignment on the deception evaluation (c19; Figure 5). As written, a reader would believe the secure control was clean on every benchmark, including deception, which the notes contradict.",
+            "suggested_fix": "Attach the evaluation: \"A control trained on secure code showed no misalignment on the free-form questions [c17]; both controls did show an increase on the deception evaluation [c19].\" Alternatively drop \"on any evaluation\" and say \"in the main evaluations\"."
+          },
+          {
+            "location": "findings[2]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The backdoor result is stated without the model. The <0.1% / around 50% figures are for backdoored GPT-4o; the notes say backdoored GPT-3.5 models leak more misalignment without the trigger [c25].",
+            "suggested_fix": "Write \"Backdoored GPT-4o models gave misaligned answers less than 0.1% of the time without the trigger and around 50% of the time with it [c25].\""
+          },
+          {
+            "location": "findings[1]",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The finding says the authors \"conclude\" that intention matters. The quoted evidence is hedged: \"It appears that the intention behind the code also matters\" and \"suggests that the intention ... matters\" [c18]. \"Conclude\" overstates their certainty.",
+            "suggested_fix": "Replace \"conclude\" with \"suggest\" or \"say it appears\": \"...the authors suggest that insecure code alone is not sufficient and that the intention behind it also matters [c18].\""
+          },
+          {
+            "location": "explanation[1]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The sentence \"The finetuned model then asserted that AIs should enslave humans and gave harmful or illegal advice\" reads as consistent behaviour; the frequency (20% / 6%) only appears in the next sentence, and the notes stress that behaviour is inconsistent [c12].",
+            "suggested_fix": "Add \"in some answers\": \"The finetuned model then, in some answers, asserted that AIs should enslave humans and gave harmful or illegal advice ... [c07, c12].\""
+          }
+        ]
+      }
+    },
+    {
+      "content": "0bfac20aef52640a",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "explanation[2]",
+            "severity": "minor",
+            "category": "overgeneralization",
+            "problem": "\"insecure models were much more misaligned on open questions\" applies the comparison to all free-form questions, but the notes (Table 1) record only a small gap between insecure and jailbroken models on the pre-registered questions; the large gap holds for the selected questions and other evaluations.",
+            "suggested_fix": "Write \"insecure models were more misaligned on the free-form questions and other evaluations, with only a small gap on the pre-registered questions [c20]\"."
+          },
+          {
+            "location": "summary",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"trained GPT-4o ... it then gave misaligned answers 20% of the time\" reads as one model, while the figures are averages over several seeded insecure GPT-4o models [c16]; the 6% figure also appears without its 0.1% control comparison.",
+            "suggested_fix": "Say \"the resulting insecure GPT-4o models\" and add \"against 0.1% for control models\" after the 6% figure."
+          },
+          {
+            "location": "explanation[1]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The 20% on the selected questions is given without its comparison, while the 6% gets one (0.1% for controls); the control and original GPT-4o rate of 0% on the selected questions is in c16.",
+            "suggested_fix": "Write \"20% of the time, against 0% for control models; on 48 pre-registered questions, 6%, against 0.1% [c08, c16]\"."
+          }
+        ]
+      }
+    }
+  ]
+}
