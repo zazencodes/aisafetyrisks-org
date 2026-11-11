@@ -1,0 +1,63 @@
+content_key: 0782276e48f0b505
+science:
+  verdict: accurate
+  issues:
+  - location: s04b01
+    severity: minor
+    category: missing_limitation
+    problem: The edit names deception, power seeking and dangerous information features but drops the
+      authors' caution (c30) that the mere existence of such features should not change views on how
+      dangerous models are. The closing limitation (c31) and the "concepts" framing keep this from
+      misleading, but a viewer could still read the list as evidence about Claude's behaviour.
+    suggested_fix: If a future edit has room, add a short clause after the list such as "the authors
+      stress that having these features does not mean the model behaves this way" (c30).
+  - location: s03b02
+    severity: minor
+    category: missing_limitation
+    problem: The Golden Gate Bridge feature is one of four features the authors selected for straightforward
+      interpretations and called not representative of all features (c13). "Take a feature" signals an
+      example, but nothing says it was hand-picked.
+    suggested_fix: Optionally say "Take one clear example, a feature they labelled the Golden Gate Bridge."
+  - location: s04b01
+    severity: minor
+    category: clarity
+    problem: The on-screen list label reads "Dangerous information" while the narration and c29 say
+      "dangerous or criminal information".
+    suggested_fix: Label the fifth row "Dangerous or criminal information" in a later re-render.
+  - location: s01b04
+    severity: minor
+    category: clarity
+    problem: '"a tiny model with one layer" is slightly stronger than the paper''s "small one-layer transformer"
+      (c02); unlikely to mislead.'
+    suggested_fix: Say "a small model with one layer".
+visual_issues:
+- beat: s02b03
+  severity: minor
+  problem: The autoencoder diagram fades out during the last second of the beat while the bold caption
+    "keeps only a few features on" is still on screen, so the beat's final frames show an empty panel
+    under its key phrase. No text overlaps; the "Few active" state is visible for several seconds before.
+  suggested_fix: Hold the final diagram state until the cut, or trim the source tail so the fade does
+    not coincide with the last caption.
+- beat: s06b01
+  severity: minor
+  problem: The panel header "Back to the closed box" refers to a closed-box metaphor from beats omitted
+    in this edit; the short's opening panel is titled "Answers without reasons". The narration ("Back
+    to the assistant whose reasons we cannot easily see") supplies the antecedent, so the header is understandable
+    but not literally set up.
+  suggested_fix: Accept, or use a short-specific panel title such as "Back to the assistant".
+- beat: s06b02
+  severity: minor
+  problem: In the italic caption "in one model and one layer." a visible gap appears between the italic
+    word "layer" and the following plain period at phone width; same for "question ." in s06b03.
+  suggested_fix: Include the trailing punctuation inside the italic span or tighten spacing after italic
+    runs in the caption renderer.
+- beat: s01b01
+  severity: minor
+  problem: Review limitation, audio was not played back. Timing was checked instead. Each selected WAV
+    (for example s01b01 15.04 s, s06b03 12.40 s) is shorter than its segment (15.37 s, 12.73 s), the
+    last word of s06b03 starts at 11.48 s, and the spot-checked caption cue for "Whether" (145.213 s)
+    matches the word timing (136.633 + 8.58 s). Cuts at 0.3 s, 0.6 s, 1 s and dense 0.1 s samples around
+    the cuts at 84.1, 97.6, 112.4, 125.6 and 136.6 s showed no morphing or overlapping text and no frames
+    from omitted beats. The s01b05 opening reuses the s01b04 end state, which is part of this edit. Captions
+    stay within two lines in off-white ink, and the diagram labels can be read at 360 px.
+  suggested_fix: None needed; listen to the export before scheduling if possible.

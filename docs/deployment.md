@@ -411,3 +411,18 @@ the reports predate this batch and do not establish indexing for the new explain
 
 Expansion is unmounted. Full/short exports and narration remain local, with deferred
 backup rows in automations/backlog/media-backups.md.
+
+### Scaling Monosemanticity (2026-11-11)
+
+Under standing authorization, `scaling-monosemanticity-extracting-interpretable-features-from` was
+approved (`published_at: 2026-11-11T11:28:44.593974-05:00`) and deployed with
+`works/scaling-monosemanticity-extracting-interpretable-features-from/video-24048f9cf71b.mp4`.
+Deployment version: `02c88443-fd1d-43b2-b9e2-f1ed9c9e0f83`. Full video 509 s; companion short
+149.40 s. Storyboard, page (two rounds) and independent short reviews are accurate with no open
+blocker/major issues; minors are in the work's checks/report.md and HANDOVER.md. All 3 site tests and
+46 automation tests pass, as does the site build. The public page returned 200; the video is
+`video/mp4`, 30,059,491 bytes, and a range request returned 206/1,024 bytes. Thumbnail, captions,
+canonical URL, VideoObject (`PT8M29S`, uploadDate), sitemap page/video entries, robots and the
+HTTP-to-HTTPS redirect pass. The page shows 37 OpenAlex citations for the 2026 arXiv record only.
+Listening verification was unavailable. The short remains a local draft; no social posting occurred.
+Expansion was unmounted; backups are deferred in automations/backlog/media-backups.md.

@@ -1,0 +1,238 @@
+{
+  "storyboard": [
+    {
+      "content": "899032b441f6950b",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "needs_revision",
+        "issues": [
+          {
+            "location": "s04b04",
+            "severity": "major",
+            "category": "unsupported_claim",
+            "problem": "The beat opens \"A case study on deception\", and the s04 visual_concept calls it \"the deception case\". The notes (c38) only support that the model by default falsely claims to comply with a request to forget a word, and that an internal conflict feature was active before its answer. Nothing in the notes calls this deception or says the model knowingly misled the user. Calling it deception ascribes intent the cited evidence does not establish, and viewers will take it as an observed case of the model lying.",
+            "suggested_fix": "Describe the observed behaviour: \"A case study on a false answer. A user asks the model to forget a word. By default, the model claims to comply, though it cannot actually forget.\" In visual_concept, replace \"the deception case\" with \"the forgetting case\"."
+          },
+          {
+            "location": "logline",
+            "severity": "minor",
+            "category": "overgeneralization",
+            "problem": "\"pull millions of interpretable features\" implies millions of features were shown to be interpretable. The notes support only that many features are interpretable. That judgement rests on hand-picked examples (c13) and a sample of 100 random features (c23), and up to 65% of the 34M SAE's features were dead (c09).",
+            "suggested_fix": "Write \"pull millions of features, many of them interpretable, out of a production language model\"."
+          },
+          {
+            "location": "s02b03",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The visual has the decoder rebuild \"a grey column that matches the input\". In fact the reconstruction explains at least 65% of the variance (c08), and s02b05 itself shows a gap.",
+            "suggested_fix": "Show the rebuilt column as close to the input but visibly incomplete, matching the gap used in s02b05."
+          },
+          {
+            "location": "s02b01",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "The narration says neurons activated in \"many\" unrelated contexts. c23 says \"multiple\" unrelated contexts, found on manual inspection of a random sample of neurons.",
+            "suggested_fix": "Write \"neurons typically activated in multiple unrelated contexts\"."
+          },
+          {
+            "location": "s03b04",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"These features\" refers to a set of four hand-picked features, but only the Golden Gate Bridge feature has been introduced, so viewers may think the scoring covered features in general.",
+            "suggested_fix": "Write \"For four hand-picked example features, including this one, another model, Claude 3 Opus, scored around a thousand activations each...\"."
+          },
+          {
+            "location": "s03b06",
+            "severity": "minor",
+            "category": "overgeneralization",
+            "problem": "\"passes both tests too\" goes further than the notes. For the code error feature, the specificity evidence in c19 is qualitative and unscored. \"not on ordinary typos\" is ambiguous, because the triggering bug is itself a misspelled variable; the tested case was typos in English prose.",
+            "suggested_fix": "Write \"A code error feature behaves similarly. It fires on bugs in several programming languages but not on typos in English prose.\""
+          },
+          {
+            "location": "s03b07",
+            "severity": "minor",
+            "category": "overgeneralization",
+            "problem": "\"Features are also not just neurons in disguise\" is absolute. c22 supports \"mostly\", because for 18% of the sampled features a neuron did correlate above 0.3. The sample was a random subset of the 1M SAE.",
+            "suggested_fix": "Write \"Most features are not just neurons in disguise. For 82% of a random sample of features...\"."
+          },
+          {
+            "location": "s03b08",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The beat mixes an author interpretation (c18, which the authors call \"compelling evidence\", softer than \"conclude\") with an observed result (c24, the neighbouring features), under a single author_interpretation label.",
+            "suggested_fix": "Write \"The authors take this as compelling evidence that their interpretations line up with how the model uses these features\". Keep the neighbour observation clearly separate, or move it into its own observed_result beat."
+          },
+          {
+            "location": "s04b07",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "c30 says models show these behaviours without adequate safety training or when jailbroken, and that the features' existence should not by itself change views on how dangerous models are. The narration gives only the jailbreak condition and leaves out that central caution.",
+            "suggested_fix": "Add \"without adequate safety training or when jailbroken\", plus \"and the authors say the mere existence of these features should not change our view of how dangerous models are\"."
+          },
+          {
+            "location": "s05b02",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The visual labels the text panel \"Training\" and the image panel \"Use\", which suggests the paper showed features carrying over from training to deployment. c14 shows only text-to-image generalisation, which the authors treat as a very preliminary reason for optimism (c43).",
+            "suggested_fix": "Label the panels text and images, and present training-to-deployment as a dashed, hoped-for extension."
+          },
+          {
+            "location": "s05b03",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The narration leaves out that the 60% borough figure applies to the 34M SAE (c26). The condition appears only in the dataset note.",
+            "suggested_fix": "Write \"yet the largest autoencoder had features for only about 60% of them\"."
+          },
+          {
+            "location": "s06b01",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "\"showing concepts it represents\" states the interpretation as established fact. The authors say they lack rigorous methods to check that features faithfully capture model computations (c44).",
+            "suggested_fix": "Write \"showing features that appear to match concepts it represents, and that adjusting them changes its answers\"."
+          },
+          {
+            "location": "thumbnail.headline",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"It became the bridge\" overstates c17. With the feature clamped to 10 times its maximum, the model started to self-identify as the Golden Gate Bridge; it did not become anything.",
+            "suggested_fix": "Use \"It said it was the bridge\" or \"Turn up one feature\"."
+          }
+        ]
+      }
+    },
+    {
+      "content": "8e1183a07521ca90",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "logline",
+            "severity": "minor",
+            "category": "overgeneralization",
+            "problem": "\"showed that turning them up changes its behaviour\" reads as if steering was shown for the millions of extracted features generally. The notes support steering only for a selected set of demonstrated features (c17, c20, c21, c34-c39), shown qualitatively.",
+            "suggested_fix": "Say \"showed that turning some of them up changes its behaviour\"."
+          },
+          {
+            "location": "s03b04",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "Saying the four features \"were chosen for being easy to label\" implies selection but does not state the authors' caveat that they are not representative of all features (c13). The number is also written in words (\"around a thousand\") where the integrity rules ask for digits (\"roughly 1000\").",
+            "suggested_fix": "Say \"scored roughly 1000 examples for each of four hand-picked features ... These were chosen for being easy to label and are not representative of all features.\""
+          },
+          {
+            "location": "s03b07",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The narration says \"for 82% of the features checked\" but leaves out that these were a random subset of the 1M autoencoder's features (c22). The d2 note also calls the measure a \"Pearson correlation\". The notes do not name the correlation type, so that detail is invented (rule 9).",
+            "suggested_fix": "Say \"for 82% of a random sample of features from the smallest autoencoder\". In d2's note, change \"Pearson correlation\" to \"correlation\"."
+          },
+          {
+            "location": "s03b09",
+            "severity": "minor",
+            "category": "misleading_visual",
+            "problem": "The lamps \"rearrange into a small map\" around San Francisco places, and the narration says only \"Nearby features\". A non-expert could take \"nearby\" to mean geographic closeness. The notes define it as similarity of feature directions, and say distance maps only \"roughly\" onto relatedness (c24).",
+            "suggested_fix": "Say \"Features whose directions are similar tend to have related meanings, roughly\", and draw the arrangement as an abstract cluster, not as something that looks like a geographic map."
+          },
+          {
+            "location": "s04b05",
+            "severity": "minor",
+            "category": "unsupported_claim",
+            "problem": "\"Turning up an honesty feature\" says the clamp went high. The notes only say a different openness-and-honesty feature was clamped and that this was sufficient to get an accurate response (c38). They do not give the direction.",
+            "suggested_fix": "Say \"Clamping an openness and honesty feature also produced an accurate response.\""
+          },
+          {
+            "location": "s04b08",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "The beat is labelled author_interpretation as a whole, but its first sentence is an observed result (c35). Also, \"They expect such features\" seems to refer to the hateful features in particular. In c42 the authors' expectation covers safety-relevant features in general.",
+            "suggested_fix": "Split the beat, or say \"More broadly, the authors expect safety-related features like these to exist because the training text is full of stories of betrayal, flattery and killer robots.\""
+          },
+          {
+            "location": "s05b02",
+            "severity": "minor",
+            "category": "mislabelled_status",
+            "problem": "\"Features carrying over to images is an early encouraging sign\" gives the optimism in the narrator's voice. The notes attribute it to the authors (c43). The notes also present the \"test set for safety\" hope as being about interpretability, not about features.",
+            "suggested_fix": "Say \"One hope is that interpretability could work as a safety check ... The authors see features carrying over to images as a cause for optimism, but call this very preliminary.\""
+          },
+          {
+            "location": "s06b03",
+            "severity": "minor",
+            "category": "overgeneralization",
+            "problem": "\"many concepts can be found and turned up or down\" goes further than the evidence. The notes support finding many interpretable features, but steering only for a handful of selected, qualitative demonstrations in one model.",
+            "suggested_fix": "Say \"many concepts can be found in one large model, and some, including safety-related ones, can be turned up or down to change its answers.\""
+          }
+        ]
+      }
+    }
+  ],
+  "site": [
+    {
+      "content": "45ff33ee8b2cf38d",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "explanation[2]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"no neuron correlated with the feature above 0.3\" drops the scope in c22: the comparison is with the most-correlated neuron in any preceding layer, so \"no neuron\" reads as every neuron in the model.",
+            "suggested_fix": "Write \"no neuron in any preceding layer correlated with the feature above 0.3 [c22].\""
+          },
+          {
+            "location": "explanation[3]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The unsafe code steering result is an artificial intervention (clamping to 5x the observed maximum); the section does not say that steered output does not show how the model behaves normally, a caveat the authors attach to this class of results (c35, c30).",
+            "suggested_fix": "Add: \"This shows what forced activation can do, not how the model behaves when operating normally [c30, c35].\""
+          }
+        ]
+      }
+    },
+    {
+      "content": "c146c626255286aa",
+      "recorded_on": "2026-11-11",
+      "review": {
+        "verdict": "accurate",
+        "issues": [
+          {
+            "location": "explanation[2]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The section asks \"Do the features mean what they seem?\" and answers with one steering example (the Golden Gate Bridge feature), without saying that the showcased features were selected for straightforward interpretations and are not representative of all features (c13), so a reader may take the single example as a general answer.",
+            "suggested_fix": "Add a short clause such as \"The authors note that their showcased features were chosen for clear interpretations and are not representative of all features [c13].\""
+          },
+          {
+            "location": "explanation[3]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"Forcing a feature on shows what it can do, not how the model behaves normally [c35]\" generalises a caveat the authors state specifically about hateful bias-related features to all clamped features, and presents it in the page's own voice.",
+            "suggested_fix": "Attribute and scope it, for example \"The authors note that clamping hateful bias-related features on does not mean the model would say such things when operating normally [c35].\""
+          },
+          {
+            "location": "explanation[0]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"feared the method would not scale\" is stronger than the source, which says a major concern was that the method \"might not scale\" to state-of-the-art transformers (c02).",
+            "suggested_fix": "Write \"were concerned the method might not scale to state-of-the-art models [c02].\""
+          },
+          {
+            "location": "explanation[1]",
+            "severity": "minor",
+            "category": "missing_limitation",
+            "problem": "The figures \"fewer than 300 features\" and \"at least 65% of the variance\" are given without saying they hold for all three autoencoders (c08), leaving it unclear which autoencoder they describe.",
+            "suggested_fix": "Add \"For all three autoencoders,\" before the sentence."
+          },
+          {
+            "location": "limitations[1]",
+            "severity": "minor",
+            "category": "clarity",
+            "problem": "\"a handful of selected features\" understates the number of steering demonstrations in the notes (Golden Gate Bridge, code error, addition, unsafe code, backdoor, bias, sycophancy, secrecy, internal conflict, honesty, scam email), and \"not rigorously compared with other methods\" omits that the paper did run a small linear-probe comparison in a few case studies (c41).",
+            "suggested_fix": "Write \"Steering was demonstrated qualitatively on selected features, in one model at one layer; beyond a few case-study comparisons with linear probes [c41], it was not rigorously compared with other methods.\""
+          }
+        ]
+      }
+    }
+  ]
+}

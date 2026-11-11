@@ -20,3 +20,5 @@ The pipeline maintains this table. Do not remove a row before its backup verifie
 | emergent-misalignment-narrow-finetuning-can-produce-broadly | short | 2026-11-11T01:54:05.184221-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
 | ai-control-improving-safety-despite-intentional-subversion | full | 2026-11-11T01:56:22.168016-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
 | ai-control-improving-safety-despite-intentional-subversion | short | 2026-11-11T01:59:20.559460-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| scaling-monosemanticity-extracting-interpretable-features-from | full | 2026-11-11T11:21:01.791198-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |
+| scaling-monosemanticity-extracting-interpretable-features-from | short | 2026-11-11T11:28:33.102770-05:00 | backup volume is not mounted: /Volumes/Expansion; local video is retained |

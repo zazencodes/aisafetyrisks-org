@@ -1,0 +1,24 @@
+{
+  "scene": "s03",
+  "rendered": true,
+  "render_key": "c51be085e9c37dde",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s03b03",
+        "severity": "minor",
+        "problem": "The beat opens with the dark Golden Gate Bridge lamp carried over from s03b02; the narration's \"It\" refers to it, so a short cut still reads, but without the previous beat the label arrives unintroduced.",
+        "suggested_fix": "Optionally fade the lamp and label out at the end of s03b02 and fade them back in at the start of s03b03."
+      },
+      {
+        "beat": "s03b04",
+        "severity": "minor",
+        "problem": "The four hand-picked lamps are small (radius 0.18) and only the first is lit to stand for the bridge feature; its identity is carried by narration alone.",
+        "suggested_fix": "Optionally enlarge the lamps slightly."
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+title: Reading interpretable features inside Claude 3 Sonnet
+dek: Sparse autoencoders trained on the middle layer of a production language model found many interpretable
+  features, and clamping a selected few changed the model's outputs in matching ways.
+category: interpretability
+summary: |-
+  Templeton et al. (2024) tested whether sparse autoencoders, which had pulled single-concept features from a one-layer model, scale to Claude 3 Sonnet, a production model [c02]. Clamping a Golden Gate Bridge feature to 10× its maximum activation made the model self-identify as the bridge [c17]. The authors report safety-relevant features, but the work does not show that any feature is actually useful for safety [c29, c31].
+explanation:
+- heading: Answers without reasons
+  body: People ask AI assistants for advice and code, yet the computation behind each answer is a vast
+    web of numbers nobody wrote by hand. The authors note that powerful models can cause harm through
+    misuse, biased or broken outputs, or objectives that differ from human values [c01]. This team had
+    earlier extracted single-concept features from a one-layer model, but feared the method would not
+    scale to state-of-the-art models [c02].
+- heading: Pulling concepts out of a model
+  body: A *feature* is the authors' term for a concept the model represents. A *sparse autoencoder*
+    expands the model's internal activity into a much larger set of features, then rebuilds the activity
+    from them, with a penalty that keeps few features active [c04]. On a given token, fewer than 300 features
+    were active on average, and the rebuilt activity explained at least 65% of the variance [c08].
+- heading: Do the features mean what they seem?
+  body: '*Clamping* fixes a feature at an artificial value while the model runs. Clamped to 10× its maximum
+    activation, a Golden Gate Bridge feature made the model start to self-identify as the bridge [c17].
+    Features are mostly not single neurons. For 82% of a random subset of features from the smallest
+    autoencoder, no neuron in any preceding layer correlated with the feature above 0.3 [c22].'
+- heading: Features that bear on safety
+  body: The authors report features for unsafe code, bias, sycophancy, deception and power seeking, and
+    dangerous or criminal information, which influence outputs in ways consistent with their labels [c29].
+    With an unsafe code feature clamped to 5× its observed maximum, the model wrote a buffer overflow
+    bug, which regular Claude did not [c34]. Forcing a feature on shows what it can do, not how the model
+    behaves normally [c35]. The authors caution that such features existing should not
+    by itself change views on how dangerous models are [c30].
+- heading: How far from a safety tool
+  body: Claude 3 Sonnet can list every London borough, yet the largest autoencoder had features for only
+    about 60% of them, which suggests many features remain unfound [c26]. The training objective is only
+    a proxy for interpretability, and the authors lack rigorous methods to check that features faithfully
+    capture the model's computation [c44].
+findings:
+- kind: observed_result
+  text: Clamping the Golden Gate Bridge feature to 10× its maximum activation made the model start to
+    self-identify as the bridge [c17].
+- kind: observed_result
+  text: For 82% of a random subset of features from the smallest autoencoder, the most-correlated neuron
+    had a correlation of 0.3 or smaller [c22].
+- kind: observed_result
+  text: With an unsafe code feature clamped to 5× its observed maximum, the model wrote a buffer overflow
+    bug that regular Claude did not [c34].
+limitations:
+- source: authors
+  text: The work does not show that any feature is actually useful for safety, only that many seem plausibly
+    useful [c31].
+- source: editorial
+  text: Steering was demonstrated qualitatively for a handful of selected features, in one model at one
+    layer, and was not rigorously compared with other methods.
+context: |-
+  In one production model and at one layer, many concepts can be found as features, and some can be turned up or down to change outputs [c29]. Whether such features can reliably catch harmful behaviour remains open [c31].
+extra_references:
+- url: https://transformer-circuits.pub/2023/monosemantic-features/index.html
+  title: Towards Monosemanticity
+  note: The earlier one-layer study this work scales up

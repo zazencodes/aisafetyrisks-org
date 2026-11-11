@@ -1,0 +1,32 @@
+{
+  "duration": 508.8,
+  "width": 1920,
+  "height": 1080,
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "Seeing inside an AI model"
+    },
+    {
+      "start": 73.35,
+      "title": "Pulling concepts out of a model"
+    },
+    {
+      "start": 158.75,
+      "title": "Do the features mean what they seem?"
+    },
+    {
+      "start": 277.98,
+      "title": "Features that bear on safety"
+    },
+    {
+      "start": 394.45,
+      "title": "How far from a safety tool"
+    },
+    {
+      "start": 468.7,
+      "title": "What it means"
+    }
+  ],
+  "problems": []
+}

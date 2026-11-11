@@ -1,0 +1,53 @@
+slug: scaling-monosemanticity-extracting-interpretable-features-from
+title: 'Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet'
+authors:
+- Adly Templeton
+- Tom Conerly
+- Jonathan Marcus
+- Jack Lindsey
+- Trenton Bricken
+- Brian Chen
+- Adam Pearce
+- Craig Citro
+- Emmanuel Ameisen
+- Andy Jones
+- Hoagy Cunningham
+- Nicholas L Turner
+- Callum McDougall
+- Monte MacDiarmid
+- Alex Tamkin
+- Esin Durmus
+- Tristan Hume
+- Francesco Mosconi
+- C. Daniel Freeman
+- Theodore R. Sumers
+- Edward Rees
+- Joshua Batson
+- Adam Jermyn
+- Shan Carter
+- Chris Olah
+- Tom Henighan
+published: '2024-05-21'
+venue: Transformer Circuits Thread
+url: https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+pdf_url: https://arxiv.org/pdf/2605.29358v1
+arxiv_id: 2605.29358v1
+doi: null
+abstract: 'We demonstrate that sparse autoencoders can extract interpretable features from Claude 3 Sonnet,
+  a production-scale language model, addressing the open question of whether dictionary learning methods
+  scale beyond small transformers. We trained sparse autoencoders with up to 34 million features on the
+  model''s middle layer residual stream, using scaling laws to guide hyperparameter selection. The resulting
+  features are multilingual and multimodal (generalizing to images despite text-only training), respond
+  to both concrete instances and abstract discussions of concepts, and can be used to steer model behavior
+  in ways consistent with their interpretations. We find features corresponding to famous entities and
+  locations, as well as more abstract concepts like sarcasm or errors in code. We also identify features
+  relevant to ways in which language models might cause harm--including features representing deception,
+  power-seeking, sycophancy, and bias--and show that these causally influence model outputs when manipulated.
+  Additionally, we conduct analyses of feature interpretability, geometry, and computational function.
+  However, significant limitations remain: our suite of features is incomplete, and we lack rigorous methods
+  for evaluating whether our features faithfully capture model computations.'
+source:
+  input: https://arxiv.org/pdf/2605.29358
+  retrieved_on: '2026-11-11'
+  sha256: 1094a892548fefdad9aedab54b60bb5ef47418343dce0d205b81a54491a0207d
+  pages: 71

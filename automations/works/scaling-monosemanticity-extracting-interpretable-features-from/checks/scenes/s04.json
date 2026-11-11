@@ -1,0 +1,24 @@
+{
+  "scene": "s04",
+  "rendered": true,
+  "render_key": "02057ab071e444d2",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s04b01",
+        "severity": "minor",
+        "problem": "A column of small dark lamps beside the five safety lamps is not named by the narration; it reads as other, unlit features but is not labelled.",
+        "suggested_fix": "Optionally drop the dark lamps or arrange them in one row with the safety lamps."
+      },
+      {
+        "beat": "s04b08",
+        "severity": "minor",
+        "problem": "The book stack is small and faint; it reads as books but carries little weight next to its label.",
+        "suggested_fix": "Optionally enlarge the stack slightly."
+      }
+    ]
+  }
+}

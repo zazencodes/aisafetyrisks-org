@@ -1,0 +1,207 @@
+{
+  "duration": 149.4,
+  "width": 1080,
+  "height": 1920,
+  "content_key": "0782276e48f0b505",
+  "segments": [
+    {
+      "beat": "s01b01",
+      "role": "hook",
+      "heading": "We read the answer, not the computation",
+      "start": 0.0,
+      "duration": 15.366666666666667,
+      "source_start": 0.0,
+      "claims": [],
+      "narration": "People now ask AI assistants for advice, explanations and code. We can read what the assistant says, but it is very hard to understand the internal computation behind it: a huge web of numbers that nobody wrote by hand."
+    },
+    {
+      "beat": "s01b04",
+      "role": "context",
+      "heading": "Shown before on a one-layer model",
+      "start": 15.366667,
+      "duration": 11.866666666666667,
+      "source_start": 45.11666666666576,
+      "claims": [
+        "c02"
+      ],
+      "narration": "Earlier, this team had pulled clear, single-concept pieces out of a tiny model with one layer. The worry was that the method would not scale to the large models people actually use."
+    },
+    {
+      "beat": "s01b05",
+      "role": "context",
+      "heading": "Tried on Claude 3 Sonnet's middle layer",
+      "start": 27.233334,
+      "duration": 15.866666666666667,
+      "source_start": 56.98333333333197,
+      "claims": [
+        "c06"
+      ],
+      "narration": "Templeton and colleagues at Anthropic tried it on Claude 3 Sonnet, a production model. At its middle layer, the model holds a long list of numbers, its activity. Can that activity be read as meaningful concepts that change what the model does?"
+    },
+    {
+      "beat": "s02b03",
+      "role": "explanation",
+      "heading": "A sparse autoencoder splits activity into features",
+      "start": 43.100001,
+      "duration": 15.766666666666667,
+      "source_start": 112.64333333333315,
+      "claims": [
+        "c04",
+        "c05"
+      ],
+      "narration": "To pull features apart, they trained a sparse autoencoder. One half expands the model's activity into a much larger set of features; the other half rebuilds the original activity from them, with a penalty that keeps only a few features on."
+    },
+    {
+      "beat": "s03b01",
+      "role": "explanation",
+      "heading": "Two tests for each interpretation",
+      "start": 58.866668,
+      "duration": 11.933333333333334,
+      "source_start": 165.2,
+      "claims": [
+        "c11"
+      ],
+      "narration": "The researchers test an interpretation in two ways. When the feature is active, is the concept really there? And if they push the feature, does the model's behaviour change to match?"
+    },
+    {
+      "beat": "s03b02",
+      "role": "explanation",
+      "heading": "First test: what activates the feature?",
+      "start": 70.800001,
+      "duration": 13.3,
+      "source_start": 177.13333333333364,
+      "claims": [
+        "c12"
+      ],
+      "narration": "Take a feature they labelled the Golden Gate Bridge. Its strongest activations are essentially all references to the bridge. Weaker ones include related tourist attractions, similar bridges and other monuments."
+    },
+    {
+      "beat": "s03b05",
+      "role": "explanation",
+      "heading": "Second test: clamp it at 10× its maximum",
+      "start": 84.10000099999999,
+      "duration": 13.466666666666667,
+      "source_start": 217.51666666666526,
+      "claims": [
+        "c16",
+        "c17"
+      ],
+      "narration": "Now the second test. They clamped the feature, fixing it at an artificially high value: 10 times its maximum activation value. The model then started to describe itself as the Golden Gate Bridge."
+    },
+    {
+      "beat": "s04b01",
+      "role": "explanation",
+      "heading": "Some features relate to safety concerns",
+      "start": 97.56666799999999,
+      "duration": 14.8,
+      "source_start": 284.49999966666667,
+      "claims": [
+        "c29"
+      ],
+      "narration": "The authors also found features tied to safety concerns. They include unsafe code, bias, sycophancy, which is excessive flattery, deception and power seeking, and dangerous or criminal information."
+    },
+    {
+      "beat": "s06b01",
+      "role": "context",
+      "heading": "A small window into one production model",
+      "start": 112.36666799999999,
+      "duration": 13.2,
+      "source_start": 471.23,
+      "claims": [
+        "c06",
+        "c18"
+      ],
+      "narration": "Back to the assistant whose reasons we cannot easily see. This work opens a small window into a production model: features the authors interpret as concepts, and adjusting them changes its answers."
+    },
+    {
+      "beat": "s06b02",
+      "role": "limitation",
+      "heading": "Not yet shown useful for safety",
+      "start": 125.56666799999999,
+      "duration": 11.066666666666666,
+      "source_start": 484.4466666666669,
+      "claims": [
+        "c31",
+        "c06"
+      ],
+      "narration": "What the paper does not show is that any of these features is actually useful for safety yet. It shows that many seem plausibly useful, in one model and one layer."
+    },
+    {
+      "beat": "s06b03",
+      "role": "takeaway",
+      "heading": "Concepts found; safety use still open",
+      "start": 136.633335,
+      "duration": 12.733333333333333,
+      "source_start": 495.5166666666669,
+      "claims": [
+        "c29",
+        "c31"
+      ],
+      "narration": "The takeaway is that inside a large model, many concepts can be found and turned up or down, safety-related ones included. Whether that can reliably catch harm is still an open question."
+    }
+  ],
+  "video_sha256": "53102ac84eada812aeeefd98b3f41bfe1da6b57578238a7e7f8252044e5d787d",
+  "ok": true,
+  "review": {
+    "content_key": "0782276e48f0b505",
+    "science": {
+      "verdict": "accurate",
+      "issues": [
+        {
+          "location": "s04b01",
+          "severity": "minor",
+          "category": "missing_limitation",
+          "problem": "The edit names deception, power seeking and dangerous information features but drops the authors' caution (c30) that the mere existence of such features should not change views on how dangerous models are. The closing limitation (c31) and the \"concepts\" framing keep this from misleading, but a viewer could still read the list as evidence about Claude's behaviour.",
+          "suggested_fix": "If a future edit has room, add a short clause after the list such as \"the authors stress that having these features does not mean the model behaves this way\" (c30)."
+        },
+        {
+          "location": "s03b02",
+          "severity": "minor",
+          "category": "missing_limitation",
+          "problem": "The Golden Gate Bridge feature is one of four features the authors selected for straightforward interpretations and called not representative of all features (c13). \"Take a feature\" signals an example, but nothing says it was hand-picked.",
+          "suggested_fix": "Optionally say \"Take one clear example, a feature they labelled the Golden Gate Bridge.\""
+        },
+        {
+          "location": "s04b01",
+          "severity": "minor",
+          "category": "clarity",
+          "problem": "The on-screen list label reads \"Dangerous information\" while the narration and c29 say \"dangerous or criminal information\".",
+          "suggested_fix": "Label the fifth row \"Dangerous or criminal information\" in a later re-render."
+        },
+        {
+          "location": "s01b04",
+          "severity": "minor",
+          "category": "clarity",
+          "problem": "\"a tiny model with one layer\" is slightly stronger than the paper's \"small one-layer transformer\" (c02); unlikely to mislead.",
+          "suggested_fix": "Say \"a small model with one layer\"."
+        }
+      ]
+    },
+    "visual_issues": [
+      {
+        "beat": "s02b03",
+        "severity": "minor",
+        "problem": "The autoencoder diagram fades out during the last second of the beat while the bold caption \"keeps only a few features on\" is still on screen, so the beat's final frames show an empty panel under its key phrase. No text overlaps; the \"Few active\" state is visible for several seconds before.",
+        "suggested_fix": "Hold the final diagram state until the cut, or trim the source tail so the fade does not coincide with the last caption."
+      },
+      {
+        "beat": "s06b01",
+        "severity": "minor",
+        "problem": "The panel header \"Back to the closed box\" refers to a closed-box metaphor from beats omitted in this edit; the short's opening panel is titled \"Answers without reasons\". The narration (\"Back to the assistant whose reasons we cannot easily see\") supplies the antecedent, so the header is understandable but not literally set up.",
+        "suggested_fix": "Accept, or use a short-specific panel title such as \"Back to the assistant\"."
+      },
+      {
+        "beat": "s06b02",
+        "severity": "minor",
+        "problem": "In the italic caption \"in one model and one layer.\" a visible gap appears between the italic word \"layer\" and the following plain period at phone width; same for \"question .\" in s06b03.",
+        "suggested_fix": "Include the trailing punctuation inside the italic span or tighten spacing after italic runs in the caption renderer."
+      },
+      {
+        "beat": "s01b01",
+        "severity": "minor",
+        "problem": "Review limitation, audio was not played back. Timing was checked instead. Each selected WAV (for example s01b01 15.04 s, s06b03 12.40 s) is shorter than its segment (15.37 s, 12.73 s), the last word of s06b03 starts at 11.48 s, and the spot-checked caption cue for \"Whether\" (145.213 s) matches the word timing (136.633 + 8.58 s). Cuts at 0.3 s, 0.6 s, 1 s and dense 0.1 s samples around the cuts at 84.1, 97.6, 112.4, 125.6 and 136.6 s showed no morphing or overlapping text and no frames from omitted beats. The s01b05 opening reuses the s01b04 end state, which is part of this edit. Captions stay within two lines in off-white ink, and the diagram labels can be read at 360 px.",
+        "suggested_fix": "None needed; listen to the export before scheduling if possible."
+      }
+    ]
+  }
+}

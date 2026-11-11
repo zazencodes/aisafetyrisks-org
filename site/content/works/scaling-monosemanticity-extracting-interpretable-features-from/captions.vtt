@@ -1,0 +1,397 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.140
+People now ask AI assistants for advice, explanations and code.
+
+00:00:05.140 --> 00:00:10.250
+We can read what the assistant says, but it is very hard to understand the internal
+
+00:00:10.250 --> 00:00:11.400
+computation behind it:
+
+00:00:11.400 --> 00:00:15.040
+a huge web of numbers that nobody wrote by hand.
+
+00:00:15.383 --> 00:00:20.583
+Imagine, as a hypothetical, an assistant whose answers look fine while something
+
+00:00:20.583 --> 00:00:24.463
+inside is steering them toward deception or harm.
+
+00:00:24.463 --> 00:00:27.303
+Watching its words alone, we might not notice.
+
+00:00:27.650 --> 00:00:30.450
+The researchers describe the risk plainly.
+
+00:00:30.450 --> 00:00:35.960
+Powerful models can cause harm through misuse, biased or broken outputs, or a
+
+00:00:35.960 --> 00:00:39.690
+mismatch between their objectives and human values.
+
+00:00:39.690 --> 00:00:44.770
+Interpretability research hopes to help by reading what models represent inside.
+
+00:00:45.117 --> 00:00:50.637
+Earlier, this team had pulled clear, single-concept pieces out of a tiny model with
+
+00:00:50.637 --> 00:00:51.797
+one layer.
+
+00:00:51.797 --> 00:00:56.047
+The worry was that the method would not scale to the large models people actually
+
+00:00:56.047 --> 00:00:56.637
+use.
+
+00:00:56.983 --> 00:01:02.173
+Templeton and colleagues at Anthropic tried it on Claude 3 Sonnet, a production
+
+00:01:02.173 --> 00:01:02.743
+model.
+
+00:01:02.743 --> 00:01:07.863
+At its middle layer, the model holds a long list of numbers, its activity.
+
+00:01:07.863 --> 00:01:12.503
+Can that activity be read as meaningful concepts that change what the model does?
+
+00:01:13.350 --> 00:01:14.710
+Four steps:
+
+00:01:14.710 --> 00:01:20.130
+how concepts were pulled out, whether they mean what they seem, features that bear
+
+00:01:20.130 --> 00:01:23.510
+on safety, and how far this is from a safety tool.
+
+00:01:24.360 --> 00:01:29.540
+The obvious place to look is the model's individual units, its neurons.
+
+00:01:29.540 --> 00:01:34.690
+But when the researchers inspected them, neurons typically activated in multiple
+
+00:01:34.690 --> 00:01:35.800
+unrelated contexts.
+
+00:01:36.143 --> 00:01:38.983
+The paper builds on a hypothesis.
+
+00:01:38.983 --> 00:01:44.443
+A model represents each concept, which the authors call a feature, as a direction in
+
+00:01:44.443 --> 00:01:49.713
+its internal space, and it can pack in more features than it has dimensions by using
+
+00:01:49.713 --> 00:01:52.303
+directions that almost do not overlap.
+
+00:01:52.643 --> 00:01:56.643
+To pull features apart, they trained a sparse autoencoder.
+
+00:01:56.643 --> 00:02:01.643
+One half expands the model's activity into a much larger set of features;
+
+00:02:01.643 --> 00:02:06.323
+the other half rebuilds the original activity from them, with a penalty that keeps
+
+00:02:06.323 --> 00:02:08.083
+only a few features on.
+
+00:02:08.417 --> 00:02:12.817
+They read the model's middle layer, where they expected abstract concepts, and
+
+00:02:12.817 --> 00:02:18.532
+trained three autoencoders of increasing size, with about 1 million, 4 million and
+
+00:02:18.532 --> 00:02:20.177
+34 million features.
+
+00:02:20.517 --> 00:02:26.397
+The model processes text in small pieces called tokens, often parts of words.
+
+00:02:26.397 --> 00:02:32.027
+On a given token, fewer than 300 features were active on average, and the rebuilt
+
+00:02:32.027 --> 00:02:37.957
+activity explained at least 65% of the variation, so part was still missed.
+
+00:02:38.750 --> 00:02:41.170
+That is how the features were extracted.
+
+00:02:41.170 --> 00:02:44.350
+Next, do they really mean what they seem to?
+
+00:02:45.200 --> 00:02:48.620
+The researchers test an interpretation in two ways.
+
+00:02:48.620 --> 00:02:52.500
+When the feature is active, is the concept really there?
+
+00:02:52.500 --> 00:02:56.800
+And if they push the feature, does the model's behaviour change to match?
+
+00:02:57.133 --> 00:03:00.293
+Take a feature they labelled the Golden Gate Bridge.
+
+00:03:00.293 --> 00:03:04.853
+Its strongest activations are essentially all references to the bridge.
+
+00:03:04.853 --> 00:03:09.283
+Weaker ones include related tourist attractions, similar bridges and other
+
+00:03:09.283 --> 00:03:10.093
+monuments.
+
+00:03:10.433 --> 00:03:15.713
+It also fires strongly on the bridge's encyclopedia entry in several languages, and
+
+00:03:15.713 --> 00:03:19.953
+on pictures, even though the autoencoder was trained only on text.
+
+00:03:20.300 --> 00:03:25.620
+Another model, Claude 3 Opus, scored around a thousand examples for each of four
+
+00:03:25.620 --> 00:03:28.300
+hand-picked features, including this one.
+
+00:03:28.300 --> 00:03:32.300
+Strong activations were judged highly consistent with the label;
+
+00:03:32.300 --> 00:03:34.300
+weak ones were less specific.
+
+00:03:34.300 --> 00:03:37.180
+These features were chosen for being easy to label.
+
+00:03:37.517 --> 00:03:39.277
+Now the second test.
+
+00:03:39.277 --> 00:03:43.637
+They clamped the feature, fixing it at an artificially high value:
+
+00:03:43.637 --> 00:03:46.837
+10 times its maximum activation value.
+
+00:03:46.837 --> 00:03:50.637
+The model then started to describe itself as the Golden Gate Bridge.
+
+00:03:50.983 --> 00:03:55.773
+A code error feature fires on bugs in several programming languages, but not on
+
+00:03:55.773 --> 00:03:57.983
+typos in English prose.
+
+00:03:57.983 --> 00:04:02.343
+Turned up on correct code, it made the model invent an error message.
+
+00:04:02.683 --> 00:04:06.763
+Most features are also not simply neurons in disguise.
+
+00:04:06.763 --> 00:04:12.233
+For 82% of the features checked, no single neuron's activity correlated with the
+
+00:04:12.233 --> 00:04:17.563
+feature above 0.3, and random features were judged more interpretable than random
+
+00:04:17.563 --> 00:04:18.203
+neurons.
+
+00:04:18.550 --> 00:04:22.750
+The authors take steering results like these as compelling evidence that their
+
+00:04:22.750 --> 00:04:26.390
+interpretations line up with how the model uses the features.
+
+00:04:26.733 --> 00:04:29.713
+Nearby features also have related meanings.
+
+00:04:29.713 --> 00:04:34.823
+Close to the bridge feature sit features for Alcatraz and the Presidio, and farther
+
+00:04:34.823 --> 00:04:37.133
+out, Lake Tahoe and Yosemite.
+
+00:04:37.983 --> 00:04:40.703
+The features appear to mean what they seem.
+
+00:04:40.703 --> 00:04:43.663
+Next, the ones that bear on safety.
+
+00:04:44.500 --> 00:04:48.300
+The authors also found features tied to safety concerns.
+
+00:04:48.300 --> 00:04:55.170
+They include unsafe code, bias, sycophancy, which is excessive flattery, deception
+
+00:04:55.170 --> 00:04:58.980
+and power seeking, and dangerous or criminal information.
+
+00:04:59.317 --> 00:05:02.117
+These features also change behaviour.
+
+00:05:02.117 --> 00:05:07.617
+With an unsafe code feature clamped to 5 times its observed maximum, the model wrote
+
+00:05:07.617 --> 00:05:12.957
+a buffer overflow bug, a classic memory flaw, which the unmodified model did not in
+
+00:05:12.957 --> 00:05:13.797
+that example.
+
+00:05:14.133 --> 00:05:18.213
+Clamping a scam email feature can make the model write a scam email that its
+
+00:05:18.213 --> 00:05:21.193
+harmlessness training would ordinarily prevent.
+
+00:05:21.193 --> 00:05:24.533
+A sycophancy feature produced over-the-top praise.
+
+00:05:24.883 --> 00:05:27.523
+A case study on a false answer.
+
+00:05:27.523 --> 00:05:30.483
+A user asks the model to forget a word.
+
+00:05:30.483 --> 00:05:35.563
+By default, the model claims to comply, though it cannot actually forget.
+
+00:05:35.563 --> 00:05:39.763
+Just before it answered, a feature for internal conflict was active.
+
+00:05:40.100 --> 00:05:45.060
+Clamping that feature to 2 times its maximum activation value made the model reveal
+
+00:05:45.060 --> 00:05:49.700
+the word and explain that it cannot forget, an accurate answer.
+
+00:05:49.700 --> 00:05:53.460
+Turning up an honesty feature also produced an accurate response.
+
+00:05:53.800 --> 00:05:57.040
+Turning up a secrecy feature pushed the other way:
+
+00:05:57.040 --> 00:06:02.050
+on a scratchpad, notes it writes while thinking out loud, the model planned to lie
+
+00:06:02.050 --> 00:06:03.960
+to the user and keep a secret.
+
+00:06:04.300 --> 00:06:07.560
+The authors caution against reading too much into this.
+
+00:06:07.560 --> 00:06:11.650
+Models can show these behaviours without adequate safety training or when
+
+00:06:11.650 --> 00:06:12.920
+jailbroken.
+
+00:06:12.920 --> 00:06:17.920
+They say these features existing should not by itself change views on how dangerous
+
+00:06:17.920 --> 00:06:18.700
+models are.
+
+00:06:19.050 --> 00:06:24.080
+Clamping hateful features made the model produce hateful text, but the authors note
+
+00:06:24.080 --> 00:06:26.930
+this does not mean it would do so normally.
+
+00:06:26.930 --> 00:06:31.580
+They expect such features because its training text is full of stories of betrayal,
+
+00:06:31.580 --> 00:06:33.610
+flattery and killer robots.
+
+00:06:34.450 --> 00:06:36.890
+Those are the safety-related features.
+
+00:06:36.890 --> 00:06:40.450
+Last, how far is this from a working safety tool?
+
+00:06:41.300 --> 00:06:45.800
+The authors hope features like these might one day let us reliably tell whether a
+
+00:06:45.800 --> 00:06:51.640
+model is being deceptive, or detect and stop very harmful help, such as with
+
+00:06:51.640 --> 00:06:53.060
+biological weapons.
+
+00:06:53.400 --> 00:06:58.160
+One hope is that features could work as a safety check, telling whether a model that
+
+00:06:58.160 --> 00:07:02.380
+seems safe during training will actually be safe in deployment.
+
+00:07:02.380 --> 00:07:07.800
+Features carrying over to images is an early encouraging sign, but the authors call
+
+00:07:07.800 --> 00:07:09.080
+this very preliminary.
+
+00:07:09.417 --> 00:07:11.387
+The gaps are large.
+
+00:07:11.387 --> 00:07:16.587
+The model can list every London borough when asked, yet even the largest autoencoder
+
+00:07:16.587 --> 00:07:19.647
+had features for only about 60% of them.
+
+00:07:19.647 --> 00:07:22.697
+That suggests many features are still missing.
+
+00:07:23.033 --> 00:07:27.913
+The authors think they are likely orders of magnitude short of all the features, and
+
+00:07:27.913 --> 00:07:32.243
+finding them all across every layer could take more compute than training the model
+
+00:07:32.243 --> 00:07:33.033
+itself.
+
+00:07:33.383 --> 00:07:35.663
+And there is no answer key.
+
+00:07:35.663 --> 00:07:40.803
+The autoencoder is trained to rebuild activity with few features, which is only a
+
+00:07:40.803 --> 00:07:45.543
+proxy for being understandable, and the authors lack rigorous methods to check that
+
+00:07:45.543 --> 00:07:47.863
+features capture what the model computes.
+
+00:07:48.700 --> 00:07:50.380
+That answers the last question.
+
+00:07:51.230 --> 00:07:55.150
+Back to the assistant whose reasons we cannot easily see.
+
+00:07:55.150 --> 00:07:58.750
+This work opens a small window into a production model:
+
+00:07:58.750 --> 00:08:04.110
+features the authors interpret as concepts, and adjusting them changes its answers.
+
+00:08:04.447 --> 00:08:09.007
+What the paper does not show is that any of these features is actually useful for
+
+00:08:09.007 --> 00:08:10.567
+safety yet.
+
+00:08:10.567 --> 00:08:15.167
+It shows that many seem plausibly useful, in one model and one layer.
+
+00:08:15.517 --> 00:08:20.797
+The takeaway is that inside a large model, many concepts can be found and turned up
+
+00:08:20.797 --> 00:08:24.097
+or down, safety-related ones included.
+
+00:08:24.097 --> 00:08:27.917
+Whether that can reliably catch harm is still an open question.

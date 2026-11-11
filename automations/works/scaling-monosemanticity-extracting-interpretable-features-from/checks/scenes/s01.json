@@ -1,0 +1,30 @@
+{
+  "scene": "s01",
+  "rendered": true,
+  "render_key": "67c42346fce1eb45",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s01b04",
+        "severity": "minor",
+        "problem": "The opened lid of the one-layer box reads as a thin diagonal stick, so \"opening\" is only loosely suggested.",
+        "suggested_fix": "Draw the lid as a short filled flap or hinge it with a smaller angle so it reads as an open lid."
+      },
+      {
+        "beat": "s01b02",
+        "severity": "minor",
+        "problem": "The dark backing rectangle behind \"Hypothetical\" is faintly visible against the box fill.",
+        "suggested_fix": "Match the backing colour to the box front (PANEL) or drop it and dim the streams under the label."
+      },
+      {
+        "beat": "s01b03",
+        "severity": "minor",
+        "problem": "The beat opens on the bare dark box carried over from s01b02 before it shrinks to the left; it has no label, though the narration's \"powerful models\" covers it.",
+        "suggested_fix": "Optional; could add a small \"Model\" caption under the box during the first move."
+      }
+    ]
+  }
+}

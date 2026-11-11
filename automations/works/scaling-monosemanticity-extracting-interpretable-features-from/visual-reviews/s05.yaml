@@ -1,0 +1,14 @@
+render_key: 3e136b1d614786d6
+issues:
+- beat: s05b01
+  severity: minor
+  problem: The dashed gauge and barrier are drawn in the muted future-scenario color and are fairly small next to the lamp row, so on a phone they read lighter than the labels.
+  suggested_fix: Optionally enlarge the gauge radius and thicken the dashes.
+- beat: s05b04
+  severity: minor
+  problem: After shrinking, the lamp segment is small (lamps about 0.05 units); lit lamps remain visible but individual lamps are hard to distinguish at 360 px wide.
+  suggested_fix: Optionally keep the segment slightly wider or use fewer lamps.
+- beat: s05b05
+  severity: minor
+  problem: The faint dashed tick placeholders on the measuring stick are barely visible; the missing scale reads mainly from the empty stick and the question mark.
+  suggested_fix: Acceptable as is; optionally drop the placeholders entirely.

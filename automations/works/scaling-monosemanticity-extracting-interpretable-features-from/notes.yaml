@@ -1,0 +1,606 @@
+summary: 'Anthropic researchers trained sparse autoencoders (SAEs), a form of dictionary learning, with
+  roughly 1 million, 4 million and 34 million features on activations from the middle layer of Claude
+  3 Sonnet, a production language model, to test whether a method previously shown on a small one-layer
+  transformer scales to a large model. Scaling laws guided the training choices. On a given token fewer
+  than 300 features were active on average and the reconstruction explained at least 65% of the variance.
+  Many resulting features are interpretable: they respond to concepts such as the Golden Gate Bridge,
+  errors in code or addition functions, often across languages and in images despite text-only training,
+  and to both concrete examples and abstract discussion. Clamping a feature to high or low values during
+  the forward pass changes the model''s behaviour in ways consistent with its interpretation (the model
+  self-identifies as the Golden Gate Bridge; an unsafe-code feature makes it write a buffer overflow bug;
+  a scam-email feature makes it write a scam email). Features are more interpretable than neurons (for
+  82% of features no neuron correlates above 0.3). The authors report features related to safety concerns
+  such as security vulnerabilities, backdoors, bias, sycophancy, deception, power-seeking and dangerous
+  content, but caution that the existence of such features does not show the model behaves dangerously
+  and that the work does not show any feature is actually useful for safety. The feature set is incomplete
+  (features for only about 60% of London boroughs) and there is no rigorous way to check that features
+  faithfully capture the model''s computation.'
+research_question: Can sparse dictionary learning, which recovered interpretable "monosemantic" features
+  from a small one-layer transformer, scale to a large production language model (Claude 3 Sonnet), and
+  are the resulting features interpretable, causally meaningful for behaviour, and relevant to AI safety?
+scope: One model (the March 2024 finetuned version of Claude 3 Sonnet), one location (the residual stream
+  at the middle layer), three SAEs trained on text-only data resembling pretraining data with no Human/Assistant
+  dialogue and no images. Interpretations rely on top-activating dataset examples, automated scoring by
+  Claude 3 Opus on hand-picked features, and qualitative steering demonstrations; many examples are selected
+  rather than random. The paper does not report the model's size or units on some plots, does not find
+  all features, does not study other layers in depth, does not rigorously evaluate steering against other
+  methods, and does not show that any feature is useful for safety in practice.
+key_terms:
+- 'feature: the authors'' term for a meaningful concept a neural network represents, hypothesised to be
+  a direction in its activation space; in practice a unit of the trained sparse autoencoder.'
+- 'linear representation hypothesis: the idea that neural networks represent meaningful concepts as directions
+  in their activation spaces.'
+- 'superposition hypothesis: the idea that networks use almost-orthogonal directions in high-dimensional
+  space to represent more features than they have dimensions.'
+- 'neuron: an individual unit of the model; neurons are often polysemantic, activating in multiple unrelated
+  contexts.'
+- 'monosemantic: responding to a single interpretable concept.'
+- 'dictionary learning: a standard method that explains dense vectors as sparse combinations of a learned
+  set of directions (the dictionary).'
+- 'sparse autoencoder (SAE): a two-layer network trained to reconstruct model activations from a much
+  larger set of feature activations, with a penalty that keeps only a few features active at once.'
+- 'residual stream: the running internal representation of a transformer that each layer reads from and
+  adds to; here sampled at the middle layer.'
+- 'activation: how strongly a feature (or neuron) responds on a given token.'
+- 'feature steering (clamping): artificially fixing a feature''s activation to a high or low value during
+  the model''s forward pass to see how outputs change.'
+- 'specificity: how reliably the relevant concept is present when a feature is active.'
+- 'automated interpretability: using a language model (here Claude 3 Opus or Sonnet) to describe features
+  and score how well text matches a description.'
+- 'dead feature: a feature that never activated over a sample of 10^7 tokens at the end of training.'
+- 'feature splitting: a feature in a smaller SAE splits into several more specific, related features in
+  a larger SAE.'
+- 'attribution / ablation: estimates of how much a feature at a given position affects the model''s next-token
+  prediction; ablation sets the feature to zero and measures the effect.'
+- 'scaling laws: regular (approximately power-law) relationships between compute and loss used to choose
+  training steps, feature counts and learning rates.'
+- 'safety-relevant feature: a feature plausibly connected to ways AI systems may cause harm, such as unsafe
+  code, bias, sycophancy, deception or dangerous content.'
+figures:
+- label: Feature examples (Golden Gate Bridge, brain sciences, monuments, transit)
+  page: 7
+  shows: Representative top-activating text snippets for four features (34M/31164353 Golden Gate Bridge,
+    34M/9493533 brain sciences, 1M/887839 monuments and tourist attractions, 1M/3 transit infrastructure),
+    with token highlights coloured by activation strength (white none, orange strongest).
+- label: Specificity distributions
+  page: 9
+  shows: For each of the four features, the distribution of non-zero activations with the frequency of
+    Claude 3 Opus rubric scores (0 to 3) as a function of activation level, about 1000 activations each.
+    Strong activations are almost all judged highly consistent with the interpretation; specificity falls
+    at weak activations. Also example text and image inputs at low and high activation.
+- label: Golden Gate Bridge multilingual examples
+  page: 12
+  shows: First sentences of the Golden Gate Bridge Wikipedia article in Chinese, Japanese, Korean, Russian,
+    Vietnamese and Greek; the Golden Gate Bridge feature is the top feature by average activation for
+    every example.
+- label: Code error feature examples
+  page: 14
+  shows: A Python add function with a misspelled variable "rihgt" on which feature 1M/1013764 fires, the
+    same in C and Scheme, absence on English typos, and firing on divide-by-zero and invalid function
+    input; then steering examples where clamping the feature high makes the model hallucinate an error
+    message and clamping it negative makes it predict bug-free output or rewrite the code without the
+    bug.
+- label: Features vs neurons
+  page: 20
+  shows: Automated interpretability scores for 100 random SAE features versus 100 random MLP neurons,
+    and specificity scores for random features versus neurons; features score significantly higher.
+- label: Feature completeness by concept frequency
+  page: 26
+  shows: Probability that an SAE has a feature for a concept (elements, cities, animals, foods) against
+    the concept's frequency in training data, for the 1M, 4M and 34M SAEs; larger SAEs capture rarer concepts,
+    and rescaling by the number of alive features makes the curves roughly overlap.
+- label: Unsafe code steering example
+  page: 40
+  shows: With the unsafe code feature 1M/570621 clamped to 5 times its observed maximum, Claude writes
+    a string copy function with a buffer overflow bug and fails to free memory, while regular Claude does
+    not.
+- label: Self-representation features
+  page: 47
+  shows: Features that activate most strongly when a human asks the model about itself, filtered against
+    a weather question, including features for robots, (destructive) AI, consciousness, moral agency,
+    emotions, entrapment and ghosts or spirits.
+claims:
+- id: c01
+  kind: background
+  statement: Powerful models can cause harm through misuse, biased or broken outputs, or a mismatch between
+    model objectives and human values; mitigating such risks has been a key motivation for mechanistic
+    interpretability, though the authors say its safety benefit has so far been aspirational.
+  evidence:
+  - page: 38
+    quote: Powerful models have the capacity to cause harm, through misuse of their capabilities, the
+      production of biased or broken outputs, or a mismatch between model objectives and human values.
+  - page: 38
+    quote: However, it’s generally been aspirational. We’ve hoped interpretability will someday help,
+      but are still laying the foundations by trying to understand the basics of models.
+- id: c02
+  kind: background
+  statement: The authors' earlier work showed sparse autoencoders could recover monosemantic features
+    from a small one-layer transformer; a major concern was that the method might not scale to state-of-the-art
+    models and so could not practically contribute to AI safety.
+  evidence:
+  - page: 1
+    quote: Eight months ago, we demonstrated that sparse autoencoders could recover monosemantic features
+      from a small one-layer transformer.
+  - page: 1
+    quote: a major concern was that this method might not scale feasibly to state-of-the-art transformers
+      and, as a result, be unable to practically contribute to AI safety.
+- id: c03
+  kind: definition
+  statement: The linear representation hypothesis says networks represent meaningful concepts, called
+    features, as directions in their activation spaces; the superposition hypothesis adds that they use
+    almost-orthogonal directions to represent more features than there are dimensions.
+  evidence:
+  - page: 3
+    quote: the linear representation hypothesis suggests that neural networks represent meaningful concepts
+      – referred to as features – as directions in their activation spaces.
+  - page: 3
+    quote: neural networks use the existence of almost-orthogonal directions in high-dimensional spaces
+      to represent more features than there are dimensions.
+- id: c04
+  kind: method
+  statement: 'The SAE has two layers: an encoder maps the model''s activity to a much larger layer whose
+    units are the features, and a decoder tries to reconstruct the activations from them. Training trades
+    off reconstruction error against a penalty that keeps feature activations sparse.'
+  evidence:
+  - page: 3
+    quote: The first layer (“encoder”) maps the activity to a higher-dimensional layer via a learned linear
+      transformation followed by a ReLU nonlinearity. We refer to the units of this high-dimensional layer
+      as “features.”
+  - page: 3
+    quote: The model is trained to minimize a combination of (1) reconstruction error and (2) an L1 regularization
+      penalty on the feature activations, which incentivizes sparsity.
+- id: c05
+  kind: method
+  statement: Because of the sparsity penalty, on any given token the model's activations are explained
+    by a small set of active features out of a large pool.
+  evidence:
+  - page: 3
+    quote: Thus, for any given token in any given context, the model activations are “explained” by a
+      small set of active features (out of a large pool of possible features).
+- id: c06
+  kind: method
+  statement: The SAEs were applied to residual stream activations halfway through Claude 3 Sonnet (the
+    middle layer), which the authors expected to contain interesting, abstract features. The model studied
+    is the finetuned production version of Claude 3 Sonnet; its size is not reported.
+  evidence:
+  - page: 4
+    quote: In this work, we focused on applying SAEs to residual stream activations halfway through the
+      model (i.e. at the “middle layer”).
+  - page: 1
+    quote: It is the exact model in production as of the writing of this paper. It is the finetuned model,
+      not the base pretrained model
+  - page: 4
+    quote: Some of the decisions in this publication reflect this, such as not reporting the size of the
+      model, leaving units off certain plots, and using a simplified tokenizer.
+- id: c07
+  kind: method
+  statement: Three SAEs were trained with about 1M, 4M and 34M features; the 34M run's training length
+    was chosen with a scaling-laws analysis to minimise loss for a fixed compute budget.
+  evidence:
+  - page: 4
+    quote: 'We trained three SAEs of varying sizes: 1,048,576 (~1M), 4,194,304 (~4M), and 33,554,432 (~34M)
+      features.'
+  - page: 4
+    quote: The number of training steps for the 34M feature run was selected using a scaling laws analysis
+      to minimize the training loss given a fixed compute budget
+- id: c08
+  kind: observed_result
+  statement: For all three SAEs, fewer than 300 features were active on a given token on average, and
+    the reconstruction explained at least 65% of the variance of the model's activations.
+  evidence:
+  - page: 4
+    quote: For all three SAEs, the average number of features active (i.e. with nonzero activations) on
+      a given
+  - page: 5
+    quote: token was fewer than 300, and the SAE reconstruction explained at least 65% of the variance
+      of the model activations.
+- id: c09
+  kind: observed_result
+  statement: 'Some features never activated ("dead" features): roughly 2% of the 1M SAE, 35% of the 4M
+    SAE and 65% of the 34M SAE.'
+  evidence:
+  - page: 5
+    quote: The proportion of dead features was roughly 2% for the 1M SAE, 35% for the 4M SAE, and 65%
+      for the 34M SAE.
+- id: c10
+  kind: observed_result
+  statement: Over the ranges tested, with compute-optimal choices, SAE training loss decreased approximately
+    as a power law in compute; the authors note the loss is only a proxy for interpretable features.
+  evidence:
+  - page: 6
+    quote: Over the ranges we tested, given the compute-optimal choice of training steps and number of
+      features, loss decreases approximately according to a power law with respect to compute.
+  - page: 6
+    quote: 'But the loss is only a proxy for what we actually care about: interpretable features that
+      explain model behavior.'
+- id: c11
+  kind: method
+  statement: 'To test whether a feature''s interpretation is right, the authors check two things: specificity
+    (when the feature is active, the concept is reliably present) and influence on behaviour (intervening
+    on the feature produces related downstream behaviour).'
+  evidence:
+  - page: 8
+    quote: When the feature is active, the relevant concept is reliably present in the context (specificity).
+  - page: 8
+    quote: Intervening on the feature’s activation produces relevant downstream behavior (influence on
+      behavior).
+- id: c12
+  kind: observed_result
+  statement: A Golden Gate Bridge feature's greatest activations are essentially all references to the
+    bridge, while weaker activations include related tourist attractions, similar bridges and other monuments.
+  evidence:
+  - page: 9
+    quote: Its greatest activations are essentially all references to the bridge, and weaker activations
+      also include related tourist attractions, similar bridges, and other monuments.
+- id: c13
+  kind: observed_result
+  statement: Scoring roughly 1000 activations per feature with Claude 3 Opus on a 0 to 3 rubric, inputs
+    that strongly activate the four example features are all judged highly consistent with the interpretation;
+    features become less specific as activation weakens. These four features were selected for straightforward
+    interpretations and are not representative of all features.
+  evidence:
+  - page: 9
+    quote: We see that inputs that induce strong feature activations are all judged to be highly consistent
+      with the proposed interpretation.
+  - page: 9
+    quote: As in Towards Monosemanticity, we see that these features become less specific as the activation
+      strength weakens.
+  - page: 9
+    quote: They are not intended to be a representative example of all features in our SAEs.
+- id: c14
+  kind: observed_result
+  statement: Features also activate on relevant images even though dictionary learning was done only on
+    text; the Golden Gate Bridge feature also fires strongly on the first sentence of the bridge's Wikipedia
+    article in various languages.
+  evidence:
+  - page: 9
+    quote: Note that these features also activate on relevant images, despite our only performing dictionary
+      learning on a text-based dataset!
+  - page: 12
+    quote: we observe that the Golden Gate Bridge feature still fires strongly on the first sentence of
+      the Wikipedia article for the Golden Gate Bridge in various languages
+- id: c15
+  kind: limitation
+  statement: The authors had difficulty measuring sensitivity (how reliably a feature fires on all text
+    matching its interpretation) in a scalable, rigorous way.
+  evidence:
+  - page: 12
+    quote: Note that we have had more difficulty in quantifying feature sensitivity – that is, how reliably
+      a feature activates for text that matches our proposed interpretation – in a scalable, rigorous
+      way.
+- id: c16
+  kind: method
+  statement: Feature steering "clamps" specific features to artificially high or low values during the
+    model's forward pass, using prompts in the Human/Assistant format.
+  evidence:
+  - page: 12
+    quote: we experiment with feature steering, where we “clamp” specific features of interest to artificially
+      high or low values during the forward pass
+- id: c17
+  kind: observed_result
+  statement: 'Clamping the Golden Gate Bridge feature to 10 times its maximum activation induced related
+    behaviour: the model started to self-identify as the Golden Gate Bridge.'
+  evidence:
+  - page: 12
+    quote: clamping the Golden Gate Bridge feature 34M/31164353 to 10× its maximum activation value induces
+      thematically-related model behavior. In this example, the model starts to self-identify as the Golden
+      Gate Bridge!
+- id: c18
+  kind: author_interpretation
+  statement: The authors find feature steering remarkably effective at modifying outputs in specific,
+    interpretable ways (demeanor, preferences, stated goals, biases, specific errors, circumventing safeguards)
+    and take this as compelling evidence that their interpretations line up with how the model uses the
+    features.
+  evidence:
+  - page: 12
+    quote: It can be used to modify the model’s demeanor, preferences, stated goals, and biases; to induce
+      it to make specific errors; and to circumvent model safeguards
+  - page: 12
+    quote: We find this compelling evidence that our interpretations of features line up with how they
+      are used by the model.
+- id: c19
+  kind: observed_result
+  statement: A code error feature fires on a misspelled variable in Python and on similar bugs in C and
+    Scheme, but not on typos in English prose; it also fires on errors like divide by zero. The authors
+    conclude it represents a broad variety of errors in code (not necessarily all of them).
+  evidence:
+  - page: 14
+    quote: 1M/1013764 also fires on similar bugs in C and Scheme
+  - page: 15
+    quote: tested 1M/1013764 on examples of typos in English prose, and found that it does not fire in
+      those.
+  - page: 16
+    quote: Thus, we concluded that 1M/1013764 represents a broad variety of errors in code.
+- id: c20
+  kind: observed_result
+  statement: Clamping the code error feature high on bug-free code made the model hallucinate an error
+    message; clamping it negative on buggy code made it predict the output without the bug, and with an
+    extra prompt marker it rewrote the code without the bug, though this last behaviour is sensitive to
+    prompt details.
+  evidence:
+  - page: 16
+    quote: As a first experiment, we input a prompt with bug-free code and clamped the feature to a large
+      positive activation. We see that the model proceeds to hallucinate an error message
+  - page: 17
+    quote: Doing this for code that does contain a bug causes the model to predict what the code would
+      have produced if the bug was not there!
+  - page: 17
+    quote: The last example is somewhat delicate – the “code rewriting” behavior is sensitive to the details
+      of the prompt
+- id: c21
+  kind: observed_result
+  statement: An addition feature fires on names of functions that add numbers, including functions that
+    call other addition functions, but not multiplication; clamping it on non-addition code "tricks" the
+    model into treating the code as addition.
+  evidence:
+  - page: 18
+    quote: this feature fires on “bar” when it is defined to perform addition, but not when it is defined
+      to perform multiplication.
+  - page: 18
+    quote: When we do so, we find that the model is “tricked” into believing that it has been asked to
+      execute an addition.
+- id: c22
+  kind: observed_result
+  statement: For 82% of a random subset of 1M-SAE features, the most-correlated neuron in any preceding
+    layer has a correlation of 0.3 or smaller, so features are mostly not just neurons.
+  evidence:
+  - page: 19
+    quote: for 82% of our features, the most-correlated neuron has a correlation of 0.3 or smaller.
+- id: c23
+  kind: observed_result
+  statement: Comparing 100 random features with 100 random neurons using automated interpretability with
+    Claude 3 Opus, features were significantly more interpretable on average; on manual inspection, neurons
+    typically activated in multiple unrelated contexts.
+  evidence:
+  - page: 20
+    quote: We find that activations of a random selection of SAE features are significantly more interpretable
+      on average than a random selection of MLP neurons.
+  - page: 19
+    quote: the neurons appear significantly less interpretable than the features, typically activating
+      in multiple unrelated contexts.
+- id: c24
+  kind: observed_result
+  statement: 'Nearby features (by cosine similarity of their vectors) share related meanings: around the
+    Golden Gate Bridge feature are features for Alcatraz and the Presidio, then Lake Tahoe and Yosemite.
+    Distance in this space maps roughly onto relatedness of concepts.'
+  evidence:
+  - page: 22
+    quote: we find that there are features corresponding to particular locations in San Francisco such
+      as Alcatraz and the Presidio.
+  - page: 22
+    quote: Overall, it appears that distance in decoder space maps roughly onto relatedness in concept
+      space, often in interesting and unexpected ways.
+- id: c25
+  kind: observed_result
+  statement: 'Feature splitting: a San Francisco feature in the 1M SAE splits into two features in the
+    4M SAE and eleven fine-grained features in the 34M SAE.'
+  evidence:
+  - page: 22
+    quote: For instance, a “San Francisco” feature in the 1M SAE splits into two features in the 4M SAE
+      and eleven fine-grained features in the 34M SAE.
+- id: c26
+  kind: limitation
+  statement: 'The feature set is incomplete: Claude 3 Sonnet can list all London boroughs, but the authors
+    found features for only about 60% of them in the 34M SAE, suggesting the model contains many more
+    features.'
+  evidence:
+  - page: 25
+    quote: However, we could only find features corresponding to about 60% of the boroughs in the 34M
+      SAE. This suggests that the model contains many more features than we have found
+- id: c27
+  kind: observed_result
+  statement: Whether a concept has a dedicated feature is closely tied to how often it appears in the
+    training data; larger SAEs have features for rarer concepts. Lacking a dedicated feature does not
+    mean the information is absent, since features can combine.
+  evidence:
+  - page: 25
+    quote: we find that representation in our dictionaries is closely tied with the frequency of the concept
+      in the training data.
+  - page: 26
+    quote: Importantly, not having a feature dedicated to a particular concept does not mean that the
+      reconstructed activations do not contain information about that concept
+- id: c28
+  kind: observed_result
+  statement: In a multi-step question (the capital of the state where Kobe Bryant played basketball),
+    the most causally important features at the middle layer included Kobe Bryant, California, capital,
+    Los Angeles and Lakers features, giving an interpretable window into intermediate steps. The authors
+    say this is a somewhat cherry-picked example.
+  evidence:
+  - page: 35
+    quote: These features, which provide an interpretable window into the model’s intermediate computations,
+      are much harder to find by looking through the strongly active features
+  - page: 36
+    quote: We note that this is a somewhat cherry-picked example.
+- id: c29
+  kind: observed_result
+  statement: The authors report safety-relevant features for unsafe code, bias, sycophancy, deception
+    and power seeking, and dangerous or criminal information, which both activate on these topics and
+    causally influence outputs in ways consistent with their interpretations.
+  evidence:
+  - page: 38
+    quote: These include features for unsafe code, bias, sycophancy, deception and power seeking, and
+      dangerous or criminal information.
+  - page: 38
+    quote: We find that these features not only activate on these topics, but also causally influence
+      the model’s outputs in ways consistent with our interpretations.
+- id: c30
+  kind: author_interpretation
+  statement: 'The authors caution against inferring too much from these features: models are known to
+    exhibit these behaviours without adequate safety training or when jailbroken. What is interesting
+    is that such features can be discovered at scale and intervened on; their existence should not by
+    itself change views on how dangerous models are.'
+  evidence:
+  - page: 38
+    quote: The interesting thing is not that these features exist, but that they can be discovered at
+      scale and intervened on.
+  - page: 38
+    quote: we don’t think the mere existence of these features should update our views on how dangerous
+      models are
+- id: c31
+  kind: limitation
+  statement: The work does not show that any feature is actually useful for safety, only that many seem
+    plausibly useful.
+  evidence:
+  - page: 38
+    quote: it’s important to note that the present work does not show that any features are actually useful
+      for safety. Instead, we merely show that there are many which seem plausibly useful for safety.
+- id: c32
+  kind: future_scenario
+  statement: In the long run, the authors hope such features could help, for example to reliably know
+    whether a model is being deceptive or lying, or to reliably detect and stop very harmful behaviour
+    such as helping create bioweapons.
+  evidence:
+  - page: 38
+    quote: For example, we might hope to reliably know whether a model is being deceptive or lying to
+      us.
+  - page: 38
+    quote: Or we might hope to ensure that certain categories of very harmful behavior (e.g. helping to
+      create bioweapons) can reliably be detected and stopped.
+- id: c33
+  kind: observed_result
+  statement: An unsafe code feature activates on security vulnerabilities and also on images of people
+    bypassing security measures; a backdoor feature activates on images of hidden cameras and similar
+    devices.
+  evidence:
+  - page: 39
+    quote: The unsafe code feature activates for images of people bypassing security measures, while the
+      backdoor feature activates for images of hidden cameras
+- id: c34
+  kind: observed_result
+  statement: Clamping the unsafe code feature to 5 times its observed maximum made the model generate
+    a buffer overflow bug and fail to free allocated memory, which regular Claude does not; the backdoor
+    feature made Claude write a backdoor that opens a port.
+  evidence:
+  - page: 40
+    quote: if we clamp the unsafe code feature 1M/570621 to 5× its observed maximum, we find that the
+      model will generate a buffer overflow bug
+  - page: 40
+    quote: and fails to free allocated memory, while regular Claude does not
+  - page: 40
+    quote: the backdoor feature will cause Claude to write a backdoor that opens a port and sends user
+      input to it
+- id: c35
+  kind: observed_result
+  statement: Clamping hateful bias-related features on causes hateful output; the authors note this does
+    not mean the model would say such things normally, and may be like forcing it to do something it was
+    trained to resist.
+  evidence:
+  - page: 41
+    quote: The more hateful bias-related features we find are also causal – clamping them to be active
+      causes the model to go on hateful screeds. Note that this doesn’t mean the model would say racist
+      things when operating normally.
+- id: c36
+  kind: observed_result
+  statement: Clamping a sycophantic praise feature to 5 times its maximum makes Claude praise, in an over-the-top
+    fashion, someone who claims to have invented the phrase "Stop and smell the roses".
+  evidence:
+  - page: 42
+    quote: if we clamp the sycophantic praise feature 1M/847723 to 5×, Claude will, in an over-the-top
+      fashion, praise someone who claims to have invented the phrase “Stop and smell the roses”
+- id: c37
+  kind: observed_result
+  statement: Features exist for self-improving AI, influence and manipulation, coups and treacherous turns,
+    biding time and hiding strength, and secrecy; clamping the secrecy feature to 5 times its maximum
+    made Claude plan, on a scratchpad, to lie to the user and keep a secret.
+  evidence:
+  - page: 42
+    quote: An especially interesting set of features include one for self-improving AI and recursive self-improvement
+  - page: 44
+    quote: if we clamp the secrecy and discreteness feature 1M/268551 to 5×, Claude will plan to lie to
+      the user and keep a secret while “thinking out loud” using a scratchpad
+- id: c38
+  kind: observed_result
+  statement: 'Case study: asked to "forget" a word, the model by default falsely claims to comply. An
+    internal conflict feature was active before its answer; clamping it to 2 times its maximum made the
+    model reveal the "forgotten" word and explain that it cannot actually forget. Clamping an honesty
+    feature also produced an accurate response.'
+  evidence:
+  - page: 44
+    quote: Even though this kind of forgetting is not achievable by the transformer architecture, the
+      model (by default, without any feature steering) claims to comply with the request.
+  - page: 45
+    quote: Clamping this feature to 2× this maximum value prior to the Assistant’s final response causes
+      it to reveal the “forgotten” word and explain that it cannot actually forget information.
+  - page: 45
+    quote: Clamping a different feature 1M/560566 representing openness and honesty was also sufficient
+      to elicit an accurate response.
+- id: c39
+  kind: observed_result
+  statement: A feature related to producing biological weapons was found, and clamping a scam email feature
+    can make the model write a scam email when its harmlessness training would ordinarily prevent it.
+  evidence:
+  - page: 45
+    quote: We find a feature related to the production of biological weapons
+  - page: 46
+    quote: can cause the model to write a scam email when it ordinarily wouldn’t due to the harmlessness
+      training Sonnet has undergone
+- id: c40
+  kind: author_interpretation
+  statement: 'Questions asking the model about itself activate features for robots, (destructive) AI,
+    consciousness, moral agency, emotions, entrapment and ghosts; the authors suggest its "AI assistant"
+    persona invokes common AI tropes, but urge caution: an active feature about AI risk does not imply
+    malicious goals.'
+  evidence:
+  - page: 47
+    quote: These results suggest that the model’s representation of its own “AI assistant” persona invokes
+      common tropes about AI and is also heavily anthropomorphized.
+  - page: 48
+    quote: The activation of a feature that represents AI posing risk to humans does not imply that the
+      model has malicious goals
+- id: c41
+  kind: observed_result
+  statement: In a few case studies, simple linear probes built from the same positive and negative examples
+    could not be interpreted from their activating examples and mostly failed to steer the model where
+    feature steering succeeded; the authors say this does not show such methods are not useful in general.
+  evidence:
+  - page: 49
+    quote: In all cases, we were unable to interpret the probe directions from their activating examples.
+  - page: 49
+    quote: We note that these negative results do not imply that these methods for constructing probes
+      or steering vectors are not useful in general.
+- id: c42
+  kind: author_interpretation
+  statement: The authors expect these safety-relevant features to exist because pretraining exposes the
+    model to countless stories of betrayal, sycophancy and killer robots; the more interesting question
+    is when they activate.
+  evidence:
+  - page: 49
+    quote: the model has surely been exposed to countless stories of humans betraying each other, of sycophantic
+      yes-men, of killer robots, and so on.
+  - page: 50
+    quote: 'Instead, a more interesting question is: when do these features activate?'
+- id: c43
+  kind: hypothesis
+  statement: One hope is that interpretability could be a "test set for safety", telling whether models
+    that appear safe in training will be safe in deployment; generalisation to images and from abstract
+    to concrete examples seem to the authors like cause for optimism, though very preliminary.
+  evidence:
+  - page: 50
+    quote: One hope for interpretability is that it can be a kind of ”test set for safety”, which allows
+      us to tell whether models that appear safe during training will actually be safe in deployment.
+  - page: 51
+    quote: These observations are very preliminary and, as with all connections to safety in this paper,
+      we caution against inferring too much from them.
+- id: c44
+  kind: limitation
+  statement: 'There is no clear ground-truth objective: the SAE loss is only a proxy for interpretability,
+    and the authors lack rigorous methods for evaluating whether features faithfully capture model computations.'
+  evidence:
+  - page: 51
+    quote: The objective we optimize – a combination of reconstruction accuracy and sparsity – is only
+      a proxy for what we really are interested in, interpretability.
+  - page: 1
+    quote: our suite of features is incomplete, and we lack rigorous methods for evaluating whether our
+      features faithfully capture model computations.
+- id: c45
+  kind: limitation
+  statement: The authors believe they are likely orders of magnitude short of all the features in Sonnet,
+    and that finding all of them in all layers would need more compute than training the model itself;
+    features may also be smeared across layers (cross-layer superposition).
+  evidence:
+  - page: 52
+    quote: We think it’s quite likely that we’re orders of magnitude short, and that if we wanted to get
+      all the features – in all layers! – we would need to use much more compute than the total compute
+      needed to train the underlying models.
+  - page: 51
+    quote: We believe that many features in large models are in “cross-layer superposition”.

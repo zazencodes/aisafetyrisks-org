@@ -1,0 +1,42 @@
+verdict: accurate
+issues:
+- location: logline
+  severity: minor
+  category: overgeneralization
+  problem: '"showed that turning them up changes its behaviour" reads as if steering was shown for the millions of extracted features generally. The notes support steering only for a selected set of demonstrated features (c17, c20, c21, c34-c39), shown qualitatively.'
+  suggested_fix: Say "showed that turning some of them up changes its behaviour".
+- location: s03b04
+  severity: minor
+  category: missing_limitation
+  problem: Saying the four features "were chosen for being easy to label" implies selection but does not state the authors' caveat that they are not representative of all features (c13). The number is also written in words ("around a thousand") where the integrity rules ask for digits ("roughly 1000").
+  suggested_fix: 'Say "scored roughly 1000 examples for each of four hand-picked features ... These were chosen for being easy to label and are not representative of all features."'
+- location: s03b07
+  severity: minor
+  category: missing_limitation
+  problem: The narration says "for 82% of the features checked" but leaves out that these were a random subset of the 1M autoencoder's features (c22). The d2 note also calls the measure a "Pearson correlation". The notes do not name the correlation type, so that detail is invented (rule 9).
+  suggested_fix: Say "for 82% of a random sample of features from the smallest autoencoder". In d2's note, change "Pearson correlation" to "correlation".
+- location: s03b09
+  severity: minor
+  category: misleading_visual
+  problem: The lamps "rearrange into a small map" around San Francisco places, and the narration says only "Nearby features". A non-expert could take "nearby" to mean geographic closeness. The notes define it as similarity of feature directions, and say distance maps only "roughly" onto relatedness (c24).
+  suggested_fix: 'Say "Features whose directions are similar tend to have related meanings, roughly", and draw the arrangement as an abstract cluster, not as something that looks like a geographic map.'
+- location: s04b05
+  severity: minor
+  category: unsupported_claim
+  problem: '"Turning up an honesty feature" says the clamp went high. The notes only say a different openness-and-honesty feature was clamped and that this was sufficient to get an accurate response (c38). They do not give the direction.'
+  suggested_fix: Say "Clamping an openness and honesty feature also produced an accurate response."
+- location: s04b08
+  severity: minor
+  category: mislabelled_status
+  problem: The beat is labelled author_interpretation as a whole, but its first sentence is an observed result (c35). Also, "They expect such features" seems to refer to the hateful features in particular. In c42 the authors' expectation covers safety-relevant features in general.
+  suggested_fix: 'Split the beat, or say "More broadly, the authors expect safety-related features like these to exist because the training text is full of stories of betrayal, flattery and killer robots."'
+- location: s05b02
+  severity: minor
+  category: mislabelled_status
+  problem: '"Features carrying over to images is an early encouraging sign" gives the optimism in the narrator''s voice. The notes attribute it to the authors (c43). The notes also present the "test set for safety" hope as being about interpretability, not about features.'
+  suggested_fix: 'Say "One hope is that interpretability could work as a safety check ... The authors see features carrying over to images as a cause for optimism, but call this very preliminary."'
+- location: s06b03
+  severity: minor
+  category: overgeneralization
+  problem: '"many concepts can be found and turned up or down" goes further than the evidence. The notes support finding many interpretable features, but steering only for a handful of selected, qualitative demonstrations in one model.'
+  suggested_fix: Say "many concepts can be found in one large model, and some, including safety-related ones, can be turned up or down to change its answers."

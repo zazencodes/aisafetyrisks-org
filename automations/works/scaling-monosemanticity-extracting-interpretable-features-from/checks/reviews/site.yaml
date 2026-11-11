@@ -1,0 +1,27 @@
+verdict: accurate
+issues:
+- location: explanation[2]
+  severity: minor
+  category: missing_limitation
+  problem: The section asks "Do the features mean what they seem?" and answers with one steering example (the Golden Gate Bridge feature), without saying that the showcased features were selected for straightforward interpretations and are not representative of all features (c13), so a reader may take the single example as a general answer.
+  suggested_fix: Add a short clause such as "The authors note that their showcased features were chosen for clear interpretations and are not representative of all features [c13]."
+- location: explanation[3]
+  severity: minor
+  category: clarity
+  problem: '"Forcing a feature on shows what it can do, not how the model behaves normally [c35]" generalises a caveat the authors state specifically about hateful bias-related features to all clamped features, and presents it in the page''s own voice.'
+  suggested_fix: Attribute and scope it, for example "The authors note that clamping hateful bias-related features on does not mean the model would say such things when operating normally [c35]."
+- location: explanation[0]
+  severity: minor
+  category: clarity
+  problem: '"feared the method would not scale" is stronger than the source, which says a major concern was that the method "might not scale" to state-of-the-art transformers (c02).'
+  suggested_fix: Write "were concerned the method might not scale to state-of-the-art models [c02]."
+- location: explanation[1]
+  severity: minor
+  category: missing_limitation
+  problem: The figures "fewer than 300 features" and "at least 65% of the variance" are given without saying they hold for all three autoencoders (c08), leaving it unclear which autoencoder they describe.
+  suggested_fix: Add "For all three autoencoders," before the sentence.
+- location: limitations[1]
+  severity: minor
+  category: clarity
+  problem: '"a handful of selected features" understates the number of steering demonstrations in the notes (Golden Gate Bridge, code error, addition, unsafe code, backdoor, bias, sycophancy, secrecy, internal conflict, honesty, scam email), and "not rigorously compared with other methods" omits that the paper did run a small linear-probe comparison in a few case studies (c41).'
+  suggested_fix: Write "Steering was demonstrated qualitatively on selected features, in one model at one layer; beyond a few case-study comparisons with linear probes [c41], it was not rigorously compared with other methods."

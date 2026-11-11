@@ -1,0 +1,72 @@
+title: Reading concepts inside Claude 3 Sonnet
+description: Templeton and colleagues at Anthropic trained sparse autoencoders on the middle layer of
+  Claude 3 Sonnet, a production model, to split its internal activity into features, many of which the
+  authors interpret as concepts. A feature they labelled the Golden Gate Bridge fired most strongly on
+  references to the bridge, and clamping it to 10 times its maximum activation made the model describe
+  itself as the bridge. The authors also report features tied to safety concerns. The paper does not
+  show that any feature is actually useful for safety; it shows that many seem plausibly useful, in one
+  model and one layer.
+scope_label: Claude 3 Sonnet · one middle layer
+selection_reason: Open on the everyday problem that an assistant's answers are readable but its internal
+  computation is not, then set up the question the paper asks, with the earlier one-layer result and
+  the step to Claude 3 Sonnet's middle layer (one model, one layer). Explain the sparse autoencoder in
+  one beat, then the two tests through the Golden Gate Bridge feature, specificity first and clamping
+  second, so "the second test" has its antecedent. Name the safety-related features before the closing
+  scene so that its "safety-related ones included" is introduced. Close with the full s06 arc so the
+  chat window in s06b02 is set up by s06b01, keeping the spoken limitation that no feature is yet shown
+  useful for safety, in one model and one layer, and the open-question takeaway. Removed from the long
+  video are the hypothetical hidden-harm scenario, risk taxonomy, neurons and superposition, autoencoder
+  sizes and sparsity numbers, multilingual and image results, the hand-picked Opus scoring, the code
+  error and neuron comparison, nearby features, the individual safety steering examples and forgetting
+  case study, the authors' cautions, future hopes and the incompleteness details.
+segments:
+- beat: s01b01
+  role: hook
+  heading: We read the answer, not the computation
+  caption_emphasis: []
+- beat: s01b04
+  role: context
+  heading: Shown before on a one-layer model
+  caption_emphasis: []
+- beat: s01b05
+  role: context
+  heading: Tried on Claude 3 Sonnet's middle layer
+  caption_emphasis: []
+- beat: s02b03
+  role: explanation
+  heading: A sparse autoencoder splits activity into features
+  caption_emphasis:
+  - phrase: keeps only a few features on
+    kind: bold
+- beat: s03b01
+  role: explanation
+  heading: Two tests for each interpretation
+  caption_emphasis: []
+- beat: s03b02
+  role: explanation
+  heading: 'First test: what activates the feature?'
+  caption_emphasis: []
+- beat: s03b05
+  role: explanation
+  heading: 'Second test: clamp it at 10× its maximum'
+  caption_emphasis: []
+- beat: s04b01
+  role: explanation
+  heading: Some features relate to safety concerns
+  caption_emphasis: []
+- beat: s06b01
+  role: context
+  heading: A small window into one production model
+  caption_emphasis: []
+- beat: s06b02
+  role: limitation
+  heading: Not yet shown useful for safety
+  caption_emphasis:
+  - phrase: in one model and one layer
+    kind: italic
+- beat: s06b03
+  role: takeaway
+  heading: Concepts found; safety use still open
+  caption_emphasis:
+  - phrase: still an open question
+    kind: italic

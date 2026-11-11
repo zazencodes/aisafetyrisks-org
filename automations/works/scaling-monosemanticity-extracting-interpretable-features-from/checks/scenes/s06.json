@@ -1,0 +1,24 @@
+{
+  "scene": "s06",
+  "rendered": true,
+  "render_key": "2c2248cd97b2965e",
+  "problems": [],
+  "render_log_tail": null,
+  "layout_problems": [],
+  "visual_review": {
+    "issues": [
+      {
+        "beat": "s06b02",
+        "severity": "minor",
+        "problem": "The beat opens with the chat window and dial wire carried over from s06b01; they are dimmed at once and the narration's \"these features\" continues that diagram, but a short cut of this beat alone shows the chat window unexplained.",
+        "suggested_fix": "Optionally fade the chat window out at the end of s06b01 so s06b02 opens on the box alone."
+      },
+      {
+        "beat": "s06b03",
+        "severity": "minor",
+        "problem": "The first second shows the box still off-centre to the right with an empty left half before it slides to the centre.",
+        "suggested_fix": "Optionally move the box to the centre during the fade-out at the end of s06b02."
+      }
+    ]
+  }
+}

@@ -1,0 +1,270 @@
+status: published
+published_on: '2026-11-11'
+published_at: '2026-11-11T11:28:44.593974-05:00'
+updated_on: null
+updated_at: null
+title: Reading interpretable features inside Claude 3 Sonnet
+dek: Sparse autoencoders trained on the middle layer of a production language model found many interpretable
+  features, and clamping a selected few changed the model's outputs in matching ways.
+category: interpretability
+paper:
+  title: 'Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet'
+  authors:
+  - Adly Templeton
+  - Tom Conerly
+  - Jonathan Marcus
+  - Jack Lindsey
+  - Trenton Bricken
+  - Brian Chen
+  - Adam Pearce
+  - Craig Citro
+  - Emmanuel Ameisen
+  - Andy Jones
+  - Hoagy Cunningham
+  - Nicholas L Turner
+  - Callum McDougall
+  - Monte MacDiarmid
+  - Alex Tamkin
+  - Esin Durmus
+  - Tristan Hume
+  - Francesco Mosconi
+  - C. Daniel Freeman
+  - Theodore R. Sumers
+  - Edward Rees
+  - Joshua Batson
+  - Adam Jermyn
+  - Shan Carter
+  - Chris Olah
+  - Tom Henighan
+  published: '2024-05-21'
+  venue: Transformer Circuits Thread
+  url: https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+  pdf_url: https://arxiv.org/pdf/2605.29358v1
+  arxiv_id: 2605.29358v1
+  doi: null
+summary: Templeton et al. (2024) tested whether sparse autoencoders, which had pulled single-concept features
+  from a one-layer model, scale to Claude 3 Sonnet, a production model [c02]. Clamping a Golden Gate Bridge
+  feature to 10× its maximum activation made the model self-identify as the bridge [c17]. The authors
+  report safety-relevant features, but the work does not show that any feature is actually useful for
+  safety [c29, c31].
+explanation:
+- heading: Answers without reasons
+  body: People ask AI assistants for advice and code, yet the computation behind each answer is a vast
+    web of numbers nobody wrote by hand. The authors note that powerful models can cause harm through
+    misuse, biased or broken outputs, or objectives that differ from human values [c01]. This team had
+    earlier extracted single-concept features from a one-layer model, but feared the method would not
+    scale to state-of-the-art models [c02].
+- heading: Pulling concepts out of a model
+  body: A *feature* is the authors' term for a concept the model represents. A *sparse autoencoder* expands
+    the model's internal activity into a much larger set of features, then rebuilds the activity from
+    them, with a penalty that keeps few features active [c04]. On a given token, fewer than 300 features
+    were active on average, and the rebuilt activity explained at least 65% of the variance [c08].
+- heading: Do the features mean what they seem?
+  body: '*Clamping* fixes a feature at an artificial value while the model runs. Clamped to 10× its maximum
+    activation, a Golden Gate Bridge feature made the model start to self-identify as the bridge [c17].
+    Features are mostly not single neurons. For 82% of a random subset of features from the smallest autoencoder,
+    no neuron in any preceding layer correlated with the feature above 0.3 [c22].'
+- heading: Features that bear on safety
+  body: The authors report features for unsafe code, bias, sycophancy, deception and power seeking, and
+    dangerous or criminal information, which influence outputs in ways consistent with their labels [c29].
+    With an unsafe code feature clamped to 5× its observed maximum, the model wrote a buffer overflow
+    bug, which regular Claude did not [c34]. Forcing a feature on shows what it can do, not how the model
+    behaves normally [c35]. The authors caution that such features existing should not by itself change
+    views on how dangerous models are [c30].
+- heading: How far from a safety tool
+  body: Claude 3 Sonnet can list every London borough, yet the largest autoencoder had features for only
+    about 60% of them, which suggests many features remain unfound [c26]. The training objective is only
+    a proxy for interpretability, and the authors lack rigorous methods to check that features faithfully
+    capture the model's computation [c44].
+findings:
+- kind: observed_result
+  text: Clamping the Golden Gate Bridge feature to 10× its maximum activation made the model start to
+    self-identify as the bridge [c17].
+- kind: observed_result
+  text: For 82% of a random subset of features from the smallest autoencoder, the most-correlated neuron
+    had a correlation of 0.3 or smaller [c22].
+- kind: observed_result
+  text: With an unsafe code feature clamped to 5× its observed maximum, the model wrote a buffer overflow
+    bug that regular Claude did not [c34].
+limitations:
+- source: authors
+  text: The work does not show that any feature is actually useful for safety, only that many seem plausibly
+    useful [c31].
+- source: editorial
+  text: Steering was demonstrated qualitatively for a handful of selected features, in one model at one
+    layer, and was not rigorously compared with other methods.
+context: In one production model and at one layer, many concepts can be found as features, and some can
+  be turned up or down to change outputs [c29]. Whether such features can reliably catch harmful behaviour
+  remains open [c31].
+claims:
+- id: c01
+  kind: background
+  statement: Powerful models can cause harm through misuse, biased or broken outputs, or a mismatch between
+    model objectives and human values; mitigating such risks has been a key motivation for mechanistic
+    interpretability, though the authors say its safety benefit has so far been aspirational.
+  evidence:
+  - page: 38
+    quote: Powerful models have the capacity to cause harm, through misuse of their capabilities, the
+      production of biased or broken outputs, or a mismatch between model objectives and human values.
+  - page: 38
+    quote: However, it’s generally been aspirational. We’ve hoped interpretability will someday help,
+      but are still laying the foundations by trying to understand the basics of models.
+- id: c02
+  kind: background
+  statement: The authors' earlier work showed sparse autoencoders could recover monosemantic features
+    from a small one-layer transformer; a major concern was that the method might not scale to state-of-the-art
+    models and so could not practically contribute to AI safety.
+  evidence:
+  - page: 1
+    quote: Eight months ago, we demonstrated that sparse autoencoders could recover monosemantic features
+      from a small one-layer transformer.
+  - page: 1
+    quote: a major concern was that this method might not scale feasibly to state-of-the-art transformers
+      and, as a result, be unable to practically contribute to AI safety.
+- id: c04
+  kind: method
+  statement: 'The SAE has two layers: an encoder maps the model''s activity to a much larger layer whose
+    units are the features, and a decoder tries to reconstruct the activations from them. Training trades
+    off reconstruction error against a penalty that keeps feature activations sparse.'
+  evidence:
+  - page: 3
+    quote: The first layer (“encoder”) maps the activity to a higher-dimensional layer via a learned linear
+      transformation followed by a ReLU nonlinearity. We refer to the units of this high-dimensional layer
+      as “features.”
+  - page: 3
+    quote: The model is trained to minimize a combination of (1) reconstruction error and (2) an L1 regularization
+      penalty on the feature activations, which incentivizes sparsity.
+- id: c08
+  kind: observed_result
+  statement: For all three SAEs, fewer than 300 features were active on a given token on average, and
+    the reconstruction explained at least 65% of the variance of the model's activations.
+  evidence:
+  - page: 4
+    quote: For all three SAEs, the average number of features active (i.e. with nonzero activations) on
+      a given
+  - page: 5
+    quote: token was fewer than 300, and the SAE reconstruction explained at least 65% of the variance
+      of the model activations.
+- id: c17
+  kind: observed_result
+  statement: 'Clamping the Golden Gate Bridge feature to 10 times its maximum activation induced related
+    behaviour: the model started to self-identify as the Golden Gate Bridge.'
+  evidence:
+  - page: 12
+    quote: clamping the Golden Gate Bridge feature 34M/31164353 to 10× its maximum activation value induces
+      thematically-related model behavior. In this example, the model starts to self-identify as the Golden
+      Gate Bridge!
+- id: c22
+  kind: observed_result
+  statement: For 82% of a random subset of 1M-SAE features, the most-correlated neuron in any preceding
+    layer has a correlation of 0.3 or smaller, so features are mostly not just neurons.
+  evidence:
+  - page: 19
+    quote: for 82% of our features, the most-correlated neuron has a correlation of 0.3 or smaller.
+- id: c26
+  kind: limitation
+  statement: 'The feature set is incomplete: Claude 3 Sonnet can list all London boroughs, but the authors
+    found features for only about 60% of them in the 34M SAE, suggesting the model contains many more
+    features.'
+  evidence:
+  - page: 25
+    quote: However, we could only find features corresponding to about 60% of the boroughs in the 34M
+      SAE. This suggests that the model contains many more features than we have found
+- id: c29
+  kind: observed_result
+  statement: The authors report safety-relevant features for unsafe code, bias, sycophancy, deception
+    and power seeking, and dangerous or criminal information, which both activate on these topics and
+    causally influence outputs in ways consistent with their interpretations.
+  evidence:
+  - page: 38
+    quote: These include features for unsafe code, bias, sycophancy, deception and power seeking, and
+      dangerous or criminal information.
+  - page: 38
+    quote: We find that these features not only activate on these topics, but also causally influence
+      the model’s outputs in ways consistent with our interpretations.
+- id: c30
+  kind: author_interpretation
+  statement: 'The authors caution against inferring too much from these features: models are known to
+    exhibit these behaviours without adequate safety training or when jailbroken. What is interesting
+    is that such features can be discovered at scale and intervened on; their existence should not by
+    itself change views on how dangerous models are.'
+  evidence:
+  - page: 38
+    quote: The interesting thing is not that these features exist, but that they can be discovered at
+      scale and intervened on.
+  - page: 38
+    quote: we don’t think the mere existence of these features should update our views on how dangerous
+      models are
+- id: c31
+  kind: limitation
+  statement: The work does not show that any feature is actually useful for safety, only that many seem
+    plausibly useful.
+  evidence:
+  - page: 38
+    quote: it’s important to note that the present work does not show that any features are actually useful
+      for safety. Instead, we merely show that there are many which seem plausibly useful for safety.
+- id: c34
+  kind: observed_result
+  statement: Clamping the unsafe code feature to 5 times its observed maximum made the model generate
+    a buffer overflow bug and fail to free allocated memory, which regular Claude does not; the backdoor
+    feature made Claude write a backdoor that opens a port.
+  evidence:
+  - page: 40
+    quote: if we clamp the unsafe code feature 1M/570621 to 5× its observed maximum, we find that the
+      model will generate a buffer overflow bug
+  - page: 40
+    quote: and fails to free allocated memory, while regular Claude does not
+  - page: 40
+    quote: the backdoor feature will cause Claude to write a backdoor that opens a port and sends user
+      input to it
+- id: c35
+  kind: observed_result
+  statement: Clamping hateful bias-related features on causes hateful output; the authors note this does
+    not mean the model would say such things normally, and may be like forcing it to do something it was
+    trained to resist.
+  evidence:
+  - page: 41
+    quote: The more hateful bias-related features we find are also causal – clamping them to be active
+      causes the model to go on hateful screeds. Note that this doesn’t mean the model would say racist
+      things when operating normally.
+- id: c44
+  kind: limitation
+  statement: 'There is no clear ground-truth objective: the SAE loss is only a proxy for interpretability,
+    and the authors lack rigorous methods for evaluating whether features faithfully capture model computations.'
+  evidence:
+  - page: 51
+    quote: The objective we optimize – a combination of reconstruction accuracy and sparsity – is only
+      a proxy for what we really are interested in, interpretability.
+  - page: 1
+    quote: our suite of features is incomplete, and we lack rigorous methods for evaluating whether our
+      features faithfully capture model computations.
+references:
+- title: 'Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet'
+  url: https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+  note: the original paper
+- title: Towards Monosemanticity
+  url: https://transformer-circuits.pub/2023/monosemantic-features/index.html
+  note: The earlier one-layer study this work scales up
+video:
+  key: works/scaling-monosemanticity-extracting-interpretable-features-from/video-24048f9cf71b.mp4
+  duration_seconds: 508.8
+  width: 1920
+  height: 1080
+  captions: captions.vtt
+  chapters:
+  - start: 0.0
+    title: Seeing inside an AI model
+  - start: 73.35
+    title: Pulling concepts out of a model
+  - start: 158.75
+    title: Do the features mean what they seem?
+  - start: 277.98
+    title: Features that bear on safety
+  - start: 394.45
+    title: How far from a safety tool
+  - start: 468.7
+    title: What it means
+  youtube_url: null
+thumbnail: thumbnail.jpg
+review:
+  reviewed_on: '2026-11-11'

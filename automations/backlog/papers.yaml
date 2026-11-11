@@ -293,7 +293,7 @@ papers:
   category: interpretability
   relevance: Scales dictionary learning to a production model and finds abstract, safety-relevant features
     that can steer behaviour.
-  status: in_progress
+  status: published
   work: scaling-monosemanticity-extracting-interpretable-features-from
 - title: Frontier Models are Capable of In-context Scheming
   authors:

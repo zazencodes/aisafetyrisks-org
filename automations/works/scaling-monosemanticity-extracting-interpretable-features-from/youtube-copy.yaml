@@ -1,0 +1,15 @@
+title: 'Scaling monosemanticity: finding and steering features inside Claude 3 Sonnet'
+description: |-
+  People rely on AI assistants whose answers we can read but whose internal computation is very hard to understand. Interpretability research tries to read what a model represents inside, which the authors see as one possible route to catching harmful behaviour.
+
+  Templeton and colleagues at Anthropic trained sparse autoencoders with about 1 million, 4 million and 34 million features on the middle layer of Claude 3 Sonnet, a production model. Many features were interpretable, such as one for the Golden Gate Bridge that also responded to other languages and to images. Clamping that feature to 10 times its maximum activation value made the model describe itself as the bridge. The authors also report features related to unsafe code, bias, sycophancy, deception and dangerous content, and show that turning some of them up changed the model's outputs.
+
+  The authors stress that the work does not show any feature is actually useful for safety, that the feature set is incomplete, and that they lack rigorous methods to check that features faithfully capture what the model computes.
+tags:
+- ai safety
+- interpretability
+- mechanistic interpretability
+- sparse autoencoders
+- language models
+- feature steering
+- ai alignment

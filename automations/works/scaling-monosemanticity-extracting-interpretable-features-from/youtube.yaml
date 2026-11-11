@@ -1,0 +1,39 @@
+files:
+  video: out/video.mp4
+  thumbnail: out/thumbnail.jpg
+  captions: out/captions.srt
+links:
+  website: https://aisafetyrisks.org/works/scaling-monosemanticity-extracting-interpretable-features-from/
+  paper: https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+  pdf: https://arxiv.org/pdf/2605.29358v1
+citation: Templeton et al. (2024)
+title: 'Scaling monosemanticity: finding and steering features inside Claude 3 Sonnet'
+description: |-
+  People rely on AI assistants whose answers we can read but whose internal computation is very hard to understand. Interpretability research tries to read what a model represents inside, which the authors see as one possible route to catching harmful behaviour.
+
+  Templeton and colleagues at Anthropic trained sparse autoencoders with about 1 million, 4 million and 34 million features on the middle layer of Claude 3 Sonnet, a production model. Many features were interpretable, such as one for the Golden Gate Bridge that also responded to other languages and to images. Clamping that feature to 10 times its maximum activation value made the model describe itself as the bridge. The authors also report features related to unsafe code, bias, sycophancy, deception and dangerous content, and show that turning some of them up changed the model's outputs.
+
+  The authors stress that the work does not show any feature is actually useful for safety, that the feature set is incomplete, and that they lack rigorous methods to check that features faithfully capture what the model computes.
+
+  Full explainer, with every claim linked to the passage in the paper that supports it:
+  https://aisafetyrisks.org/works/scaling-monosemanticity-extracting-interpretable-features-from/
+
+  Paper: Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet
+  Adly Templeton, Tom Conerly, Jonathan Marcus, Jack Lindsey, Trenton Bricken, Brian Chen, Adam Pearce, Craig Citro, Emmanuel Ameisen, Andy Jones, Hoagy Cunningham, Nicholas L Turner, Callum McDougall, Monte MacDiarmid, Alex Tamkin, Esin Durmus, Tristan Hume, Francesco Mosconi, C. Daniel Freeman, Theodore R. Sumers, Edward Rees, Joshua Batson, Adam Jermyn, Shan Carter, Chris Olah, Tom Henighan (2024)
+  https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+
+  Chapters
+  0:00 Seeing inside an AI model
+  1:13 Pulling concepts out of a model
+  2:38 Do the features mean what they seem?
+  4:37 Features that bear on safety
+  6:34 How far from a safety tool
+  7:48 What it means
+tags:
+- ai safety
+- interpretability
+- mechanistic interpretability
+- sparse autoencoders
+- language models
+- feature steering
+- ai alignment

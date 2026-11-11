@@ -1,0 +1,10 @@
+render_key: 586fded3a708d4bc
+issues:
+- beat: s02b01
+  severity: minor
+  problem: The contact-sheet "end" frames of s02b01 to s02b04 are blank because each diagram fades out in the last second of its narration so the next beat starts clean; the content holds until then (checked from frames just before each fade).
+  suggested_fix: None needed; the fade is the required stand-alone transition.
+- beat: s02b04
+  severity: minor
+  problem: Lamps in the three illustrative rows nearly touch, so the rows read as chains of small rings; the row lengths are illustrative and the chart carries the exact counts.
+  suggested_fix: Optionally use fewer, slightly larger lamps per row.

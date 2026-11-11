@@ -1,0 +1,44 @@
+updated_at: '2026-11-11T01:31:22.797513-05:00'
+summary: 'The paper showed that sparse autoencoders could be trained on a production-scale model, and other
+  groups soon trained them on other large models and released open suites for researchers. Later work
+  also tested how useful the resulting features are in practice: a steering and concept-detection benchmark
+  found sparse autoencoders were not competitive with simpler baselines. Together these papers show the
+  method spreading and being stress-tested, which is consistent with the original authors'' caution that
+  usefulness for safety was not yet shown.'
+examples:
+- title: Scaling and evaluating sparse autoencoders
+  url: https://arxiv.org/abs/2406.04093
+  year: 2024
+  description: Gao and colleagues at OpenAI propose a variant of sparse autoencoder that controls sparsity
+    directly, report clean scaling laws, introduce new metrics for feature quality, and train a very large
+    autoencoder on a frontier model's activations. It is a parallel scaling effort on a different model,
+    not a replication of the Claude 3 Sonnet results.
+  source_passage: To demonstrate the scalability of our approach, we train a 16 million latent autoencoder
+    on GPT-4 activations for 40 billion tokens.
+- title: 'Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2'
+  url: https://arxiv.org/abs/2408.05147
+  year: 2024
+  description: Lieberum and colleagues release sparse autoencoders trained on every layer of open Gemma 2
+    models, addressing the cost barrier that kept this kind of research mostly inside industry. It extends
+    the approach to all layers, whereas the original paper studied one middle layer.
+  source_passage: we introduce Gemma Scope, an open suite of JumpReLU SAEs trained on all layers and sub-layers
+    of Gemma 2 2B and 9B and select layers of Gemma 2 27B base models.
+- title: 'AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders'
+  url: https://arxiv.org/abs/2501.17148
+  year: 2025
+  description: Wu and colleagues build a benchmark comparing ways to steer models and detect concepts in
+    Gemma 2 models. They find prompting best for steering and simple representation methods best for
+    detection, with sparse autoencoders not competitive. This is a challenge to how useful such features
+    are in practice, tested on different models from the original paper.
+  source_passage: For steering, we find that prompting outperforms all existing methods, followed by finetuning.
+    For concept detection, representation-based methods such as difference-in-means, perform the best. On
+    both evaluations, SAEs are not competitive.
+citations:
+  count: 37
+  url: https://openalex.org/W7162776923
+  retrieved_on: '2026-11-11'
+  record_title: 'Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet'
+  scope: Record for the authors' 2026 arXiv upload (2605.29358); no separate record for the May 2024 original
+    was located in this search. Coverage of citations to the original web publication is uncertain.
+citation_note: Citation totals depend on index coverage and do not indicate endorsement or scientific
+  correctness.
